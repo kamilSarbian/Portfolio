@@ -35,7 +35,12 @@ def _normalize_lang(payload_lang: str | None, accept_language: str | None) -> st
 
 
 class ContactIn(BaseModel):
-    name: str = Field(min_length=2, max_length=80, description="Sender name.")
+    name: str = Field(
+        min_length=2,
+        max_length=80,
+        pattern=r"^[^\r\n]+$",
+        description="Sender name. Line breaks are rejected because the name is used in email headers.",
+    )
     email: EmailStr = Field(description="Sender email address.")
     message: str = Field(min_length=20, max_length=4000, description="Contact message body.")
     company: str | None = Field(default=None, max_length=120, description="Optional company name.")
@@ -47,7 +52,10 @@ class ContactIn(BaseModel):
     )
     ask_ai_direction: bool = Field(
         default=False,
-        description="Whether to include an AI-assisted technical direction in the autoresponder.",
+        description=(
+            "Whether JARVIS should prepare an AI-assisted technical direction. "
+            "The direction is emailed only to the site owner, never to the sender."
+        ),
     )
 
 
@@ -57,7 +65,8 @@ class ContactIn(BaseModel):
     summary="Submit contact form",
     description=(
         "Sends the owner notification before confirming success. "
-        "The optional autoresponder and AI direction run as best-effort follow-up work."
+        "A static autoresponder and the optional owner-only AI direction run as "
+        "best-effort follow-up work."
     ),
     responses={
         422: {"model": ErrorResponse, "description": "Validation error."},
@@ -73,7 +82,7 @@ def send_contact(payload: ContactIn, bg: BackgroundTasks, request: Request) -> d
 
     Args:
         payload: Validated contact form payload.
-        bg: FastAPI background task manager used for the optional autoresponder.
+        bg: FastAPI background task manager used for the follow-up emails.
         request: Incoming request used to infer the preferred language.
 
     Raises:

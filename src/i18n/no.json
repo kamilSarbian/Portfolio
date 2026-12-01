@@ -1013,7 +1013,7 @@
     "successWithAi": "E-postserveren har godkjent meldingen for levering til Kamil. Den valgfrie AI-oppfølgingen forsøkes separat og er ikke garantert.",
     "aiDirection": {
       "label": "Innledende teknisk retning støttet av AI",
-      "help": "Etter at e-postserveren har godkjent meldingen for levering til Kamil, prøver JARVIS å lage et innledende teknisk forslag i et eget steg. Hvis analysen og e-postleveringen lykkes, mottar både du og Kamil forslaget."
+      "help": "Etter at e-postserveren har godkjent meldingen for levering til Kamil, prøver JARVIS å lage et innledende teknisk forslag til Kamil i et eget steg. Forslaget hjelper ham å forberede svaret og sendes ikke til deg på e-post."
     },
     "labels": {
       "name": "Navn",

@@ -1,5 +1,6 @@
 import logging
 import smtplib
+import ssl
 from email.message import EmailMessage
 
 from core.config import settings
@@ -31,50 +32,42 @@ def _pick_lang(lang: str | None) -> str:
     return base if base in SUPPORTED_LANGS else "en"
 
 
-TEMPLATES = {
+_SIGNATURE = (
+    "Kamil Sarbian\n"
+    "Backend Developer\n"
+    "Email: sarbian.kamil@gmail.com\n"
+    "Phone: +47 92 51 16 61\n"
+)
+
+# The autoresponder is sent to an address typed into a public form. It is static on
+# purpose: it never echoes the submitted name, message, or AI output, so the form
+# cannot be used to send attacker-controlled content from the owner's mailbox.
+AUTORESPONDER_TEMPLATES = {
     "pl": {
-        "subject": "Dziekuje za wiadomosc",
-        "intro": lambda name: (
-            f"Czesc {name},\n\n"
-            "Dziekuje za wiadomosc i zainteresowanie moim profilem. "
-            "Otrzymalem Twoja wiadomosc i postaram sie odpowiedziec jak najszybciej.\n\n"
-        ),
-        "closing": (
-            "Pozdrawiam,\n"
-            "Kamil Sarbian\n"
-            "Backend Developer\n"
-            "Email: sarbian.kamil@gmail.com\n"
-            "Phone: +47 92 51 16 61\n"
+        "subject": "Dziękuję za wiadomość",
+        "body": (
+            "Cześć,\n\n"
+            "Dziękuję za wiadomość i zainteresowanie moim profilem. "
+            "Otrzymałem Twoją wiadomość i postaram się odpowiedzieć jak najszybciej.\n\n"
+            "Pozdrawiam,\n" + _SIGNATURE
         ),
     },
     "en": {
         "subject": "Thanks for your message",
-        "intro": lambda name: (
-            f"Hi {name},\n\n"
+        "body": (
+            "Hi,\n\n"
             "Thanks for reaching out and for your interest in my portfolio. "
             "I have received your message and I will get back to you as soon as possible.\n\n"
-        ),
-        "closing": (
-            "Best regards,\n"
-            "Kamil Sarbian\n"
-            "Backend Developer\n"
-            "Email: sarbian.kamil@gmail.com\n"
-            "Phone: +47 92 51 16 61\n"
+            "Best regards,\n" + _SIGNATURE
         ),
     },
     "no": {
         "subject": "Takk for meldingen",
-        "intro": lambda name: (
-            f"Hei {name},\n\n"
-            "Takk for meldingen og interessen for portefoljen min. "
-            "Jeg har mottatt meldingen din og svarer sa snart som mulig.\n\n"
-        ),
-        "closing": (
-            "Vennlig hilsen,\n"
-            "Kamil Sarbian\n"
-            "Backend Developer\n"
-            "Email: sarbian.kamil@gmail.com\n"
-            "Phone: +47 92 51 16 61\n"
+        "body": (
+            "Hei,\n\n"
+            "Takk for meldingen og interessen for porteføljen min. "
+            "Jeg har mottatt meldingen din og svarer så snart som mulig.\n\n"
+            "Vennlig hilsen,\n" + _SIGNATURE
         ),
     },
 }
@@ -83,7 +76,7 @@ TEMPLATES = {
 def _send_smtp(msg: EmailMessage) -> None:
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as server:
         server.ehlo()
-        server.starttls()
+        server.starttls(context=ssl.create_default_context())
         server.ehlo()
         server.login(settings.smtp_user, settings.smtp_password)
         server.send_message(msg)
@@ -123,30 +116,6 @@ def _get_ai_direction_safely(message: str) -> str | None:
         return None
 
 
-def _format_ai_direction_section(direction: str | None) -> str:
-    """Format the optional JARVIS section for contact emails.
-
-    Args:
-        direction: AI-assisted technical direction, when available.
-
-    Returns:
-        Email text block with either the direction or fallback copy.
-    """
-
-    if not direction:
-        return (
-            "JARVIS was unable to generate a suggestion at this moment. "
-            "I will review your message personally.\n"
-        )
-
-    return (
-        "In the meantime, JARVIS, my AI assistant, prepared an initial technical direction "
-        "based on your message:\n\n"
-        f"{direction}\n\n"
-        "This is an automated suggestion, not a final estimate or commitment.\n"
-    )
-
-
 def send_owner_contact_email(
     name: str,
     email: str,
@@ -174,12 +143,6 @@ def send_owner_contact_email(
     owner_addr = (settings.owner_email or "").strip()
     sender_addr = email.strip()
 
-    owner_msg = EmailMessage()
-    owner_msg["Subject"] = f"[Portfolio] Message from: {name}"
-    owner_msg["From"] = from_addr
-    owner_msg["To"] = owner_addr
-    owner_msg["Reply-To"] = sender_addr
-
     meta_lines = []
     if company:
         meta_lines.append(f"Company: {company}")
@@ -188,6 +151,11 @@ def send_owner_contact_email(
 
     meta_block = ("\n".join(meta_lines) + "\n\n") if meta_lines else ""
     try:
+        owner_msg = EmailMessage()
+        owner_msg["Subject"] = f"[Portfolio] Message from: {name}"
+        owner_msg["From"] = from_addr
+        owner_msg["To"] = owner_addr
+        owner_msg["Reply-To"] = sender_addr
         owner_msg.set_content(
             f"Sender: {name} <{sender_addr}>\n\n" f"{meta_block}" f"Message:\n{message}\n"
         )
@@ -205,18 +173,19 @@ def send_contact_follow_up(
     lang: str | None = None,
     ask_ai_direction: bool = False,
 ) -> None:
-    """Send best-effort autoresponder and AI follow-up after owner delivery.
+    """Send the static autoresponder and the optional owner-only AI follow-up.
 
     Args:
-        name: Sender display name from the contact form.
-        email: Sender email address receiving the autoresponder.
+        name: Sender display name, used only in the owner's AI follow-up.
+        email: Sender email address receiving the static autoresponder.
         message: Message body used for optional AI-assisted direction.
         lang: Optional language code used to select autoresponder copy.
-        ask_ai_direction: Whether to send AI-assisted direction to the sender and owner.
+        ask_ai_direction: Whether to prepare an AI-assisted direction for the owner.
 
-    The function logs predictable AI, configuration, and SMTP failures instead of
-    changing the already completed owner-delivery result. The AI direction is
-    generated once and, when available, sent separately to both participants.
+    The autoresponder never contains submitted content or AI output. The AI
+    direction is sent only to the owner. Predictable AI, configuration, and SMTP
+    failures are logged instead of changing the already completed owner-delivery
+    result.
     """
 
     try:
@@ -228,27 +197,25 @@ def send_contact_follow_up(
     from_addr = (getattr(settings, "smtp_from", None) or settings.smtp_user).strip()
     owner_addr = (settings.owner_email or "").strip()
     sender_addr = email.strip()
-    ai_direction = _get_ai_direction_safely(message=message) if ask_ai_direction else None
-    ai_direction_body = _format_ai_direction_section(ai_direction) if ask_ai_direction else ""
     chosen = _pick_lang(lang)
-    tpl = TEMPLATES[chosen]
+    tpl = AUTORESPONDER_TEMPLATES[chosen]
 
     try:
         auto = EmailMessage()
         auto["Subject"] = tpl["subject"]
         auto["From"] = from_addr
         auto["To"] = sender_addr
-        auto.set_content(
-            tpl["intro"](name)
-            + (ai_direction_body + "\n" if ai_direction_body else "")
-            + tpl["closing"]
-        )
+        auto.set_content(tpl["body"])
 
         logger.info("Sending contact autoresponder in lang=%s.", chosen)
         _send_smtp(auto)
     except (smtplib.SMTPException, OSError, ValueError):
         logger.exception("Contact autoresponder email failed.")
 
+    if not ask_ai_direction:
+        return
+
+    ai_direction = _get_ai_direction_safely(message=message)
     if not ai_direction:
         return
 
