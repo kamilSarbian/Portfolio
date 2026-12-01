@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 
+from core.concurrency import BoundedWorkers, WorkerBusyError
 from core.config import settings
 from core.errors import ApiError, ErrorCode
 from core.rate_limit import upload_rate_limit
@@ -9,16 +10,28 @@ from fastapi import APIRouter, Depends, File, Query, UploadFile
 from pydantic import BaseModel
 from schemas.common import ErrorResponse
 from services.clip_classifier import get_classifier
+from services.image_safety import InvalidImageError
 from services.upload_service import UploadTooLargeError, read_upload_limited
 from services.vision_taxonomy import SMART_LABELS
 
 router = APIRouter(prefix="/backend/ml", tags=["ml"], dependencies=[Depends(upload_rate_limit)])
 logger = logging.getLogger(__name__)
 SMART_CLASSIFY_LABELS = SMART_LABELS[:250]
+MAX_MANUAL_LABELS = 50
+MAX_LABEL_LENGTH = 64
+BUSY_RETRY_AFTER_S = 10
+
+ml_workers = BoundedWorkers(settings.ml_max_concurrency, settings.ml_queue_timeout_s)
 
 
 def _parse_labels(raw: str) -> list[str]:
     return [x.strip() for x in (raw or "").split(",") if x.strip()]
+
+
+def _classify(data: bytes, labels: list[str], top_k: int, min_score: float) -> dict[str, object]:
+    """Load the classifier if needed and classify; runs in a worker thread."""
+
+    return get_classifier().classify_bytes(data, labels=labels, top_k=top_k, min_score=min_score)
 
 
 class MlInfoResponse(BaseModel):
@@ -182,15 +195,19 @@ def ml_examples() -> dict[str, object]:
     summary="Classify an uploaded image",
     description="Runs CLIP-based classification using either the backend smart taxonomy or custom user-provided labels.",
     responses={
-        400: {"model": ErrorResponse, "description": "Uploaded file was empty."},
+        400: {"model": ErrorResponse, "description": "Empty file or unreadable image."},
         413: {
             "model": ErrorResponse,
             "description": "Uploaded file exceeds the configured size limit.",
         },
         415: {"model": ErrorResponse, "description": "Unsupported file type."},
-        422: {"model": ErrorResponse, "description": "Validation error or missing manual labels."},
+        422: {
+            "model": ErrorResponse,
+            "description": "Validation error, missing manual labels, or too many labels.",
+        },
         429: {"model": ErrorResponse, "description": "Upload rate limit exceeded."},
         500: {"model": ErrorResponse, "description": "Classification pipeline failed."},
+        503: {"model": ErrorResponse, "description": "All classification workers are busy."},
     },
 )
 async def classify_image(
@@ -199,7 +216,14 @@ async def classify_image(
     smart: bool = Query(
         True, description="Use the backend smart taxonomy instead of manual labels."
     ),
-    labels: str = Query("", description="Comma-separated labels used only when smart=false."),
+    labels: str = Query(
+        "",
+        max_length=4000,
+        description=(
+            "Comma-separated labels used only when smart=false "
+            f"(at most {MAX_MANUAL_LABELS} labels of up to {MAX_LABEL_LENGTH} characters)."
+        ),
+    ),
     top_k: int = Query(3, ge=1, le=3, description="Number of top predictions to return."),
     min_score: float = Query(
         0.15,
@@ -251,10 +275,18 @@ async def classify_image(
                 error_code=ErrorCode.LABELS_REQUIRED,
                 detail="Labels are required in manual mode.",
             )
+        if len(lbls) > MAX_MANUAL_LABELS or any(len(lbl) > MAX_LABEL_LENGTH for lbl in lbls):
+            raise ApiError(
+                status_code=422,
+                error_code=ErrorCode.LABELS_LIMIT_EXCEEDED,
+                detail=(
+                    f"Use at most {MAX_MANUAL_LABELS} labels "
+                    f"of up to {MAX_LABEL_LENGTH} characters."
+                ),
+            )
 
     try:
-        clf = get_classifier()
-        result = clf.classify_bytes(data, labels=lbls, top_k=top_k, min_score=min_score)
+        result = await ml_workers.run(_classify, data, lbls, top_k, min_score)
         return {
             "predictions": result["predictions"],
             "unknown": result["unknown"],
@@ -263,6 +295,19 @@ async def classify_image(
             "smart": smart,
             "labels_count": len(lbls),
         }
+    except WorkerBusyError as exc:
+        raise ApiError(
+            status_code=503,
+            error_code=ErrorCode.SERVER_BUSY,
+            detail="Classification is busy. Please try again shortly.",
+            headers={"Retry-After": str(BUSY_RETRY_AFTER_S)},
+        ) from exc
+    except InvalidImageError as exc:
+        raise ApiError(
+            status_code=400,
+            error_code=ErrorCode.INVALID_IMAGE,
+            detail="Invalid image.",
+        ) from exc
     except (OSError, RuntimeError, ValueError) as exc:
         logger.exception("CLIP classification failed.")
         raise ApiError(

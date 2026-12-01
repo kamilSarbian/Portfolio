@@ -90,6 +90,8 @@
     "emptyFile": "Wybrany plik jest pusty.",
     "missingFile": "Wybierz plik i spróbuj ponownie.",
     "labelsRequired": "W trybie ręcznym dodaj co najmniej jedną etykietę.",
+    "labelsLimitExceeded": "Użyj maksymalnie 50 etykiet, każda do 64 znaków.",
+    "serverBusy": "Serwer jest teraz zajęty. Spróbuj ponownie za chwilę.",
     "imageClassificationFailed": "Nie udało się sklasyfikować obrazu.",
     "passwordRequired": "Wpisz hasło.",
     "hibpUnavailable": "Usługa sprawdzania wycieków haseł jest tymczasowo niedostępna.",

@@ -19,6 +19,14 @@ class Settings(BaseSettings):
     # Upload
     max_upload_mb: int = 10
     allowed_mime: set[str] = {"image/jpeg", "image/png", "image/webp"}
+    max_image_pixels: int = 50_000_000
+
+    # Bounded CPU-heavy work. Requests wait up to the timeout for a free slot,
+    # then receive 503 server_busy instead of piling up in memory.
+    ml_max_concurrency: int = 1
+    ml_queue_timeout_s: float = 20.0
+    image_max_concurrency: int = 2
+    image_queue_timeout_s: float = 10.0
 
     # Email
     email_enabled: bool = True

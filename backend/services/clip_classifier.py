@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-import io
-import os
 import threading
 from dataclasses import dataclass
 
 import open_clip
 import torch
+from core.config import settings
 from PIL import Image
+from services.image_safety import open_image
 
 MAX_IMAGE_SIDE = 512
 
@@ -97,9 +97,12 @@ class ClipClassifier:
 
         Returns:
             RGB image with a bounded longest side.
+
+        Raises:
+            InvalidImageError: If the bytes are not an allowed image of acceptable size.
         """
 
-        img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        img = open_image(image_bytes, draft_size=(MAX_IMAGE_SIDE, MAX_IMAGE_SIDE)).convert("RGB")
         if max(img.size) > MAX_IMAGE_SIDE:
             img.thumbnail((MAX_IMAGE_SIDE, MAX_IMAGE_SIDE), Image.Resampling.LANCZOS)
         return img
@@ -193,9 +196,10 @@ def get_classifier() -> ClipClassifier:
         if _classifier is not None:
             return _classifier
 
-        model_name = os.getenv("CLIP_MODEL", "ViT-B-32")
-        pretrained = os.getenv("CLIP_PRETRAINED", "laion2b_s34b_b79k")
-        device = os.getenv("CLIP_DEVICE")
-
-        _classifier = ClipClassifier(model_name=model_name, pretrained=pretrained, device=device)
+        # Single configuration source: the same settings that /backend/ml/info reports.
+        _classifier = ClipClassifier(
+            model_name=settings.clip_model,
+            pretrained=settings.clip_pretrained,
+            device=settings.clip_device or None,
+        )
         return _classifier

@@ -24,7 +24,9 @@ class ErrorCode(StrEnum):
     EMPTY_FILE = "empty_file"
     MISSING_FILE = "missing_file"
     LABELS_REQUIRED = "labels_required"
+    LABELS_LIMIT_EXCEEDED = "labels_limit_exceeded"
     IMAGE_CLASSIFICATION_FAILED = "image_classification_failed"
+    SERVER_BUSY = "server_busy"
     PASSWORD_REQUIRED = "password_required"
     HIBP_UNAVAILABLE = "hibp_unavailable"
     EMAIL_SERVICE_UNAVAILABLE = "email_service_unavailable"
@@ -65,6 +67,7 @@ def _default_error_code(status_code: int) -> ErrorCode:
         422: ErrorCode.VALIDATION_ERROR,
         429: ErrorCode.RATE_LIMIT_EXCEEDED,
         500: ErrorCode.INTERNAL_ERROR,
+        503: ErrorCode.SERVER_BUSY,
     }.get(status_code, ErrorCode.HTTP_ERROR)
 
 

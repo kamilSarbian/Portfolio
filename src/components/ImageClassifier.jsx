@@ -1,18 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Button from "./Button";
 import JsonViewer from "./JsonViewer";
 import { useTranslation } from "react-i18next";
 import { API } from "../api";
 import { getApiErrorMessage } from "../apiErrors";
+import { buildClassifyParams, clamp, parsePresets } from "../classifier";
+import { ACCEPTED_IMAGE_TYPES, getImageFileErrorKey } from "../imageUpload";
 
 const API_CLASSIFY = API.ml.classify;
 const API_INFO = API.ml.info;
 const API_EXAMPLES = API.ml.examples;
-
-function clamp(n, min, max) {
-  const v = Number.isFinite(n) ? n : min;
-  return Math.max(min, Math.min(max, v));
-}
+const FILE_INPUT_ID = "image-classifier-file";
 
 export default function ImageClassifier() {
   const { t } = useTranslation();
@@ -36,7 +34,19 @@ export default function ImageClassifier() {
   const [info, setInfo] = useState(null);
   const [examples, setExamples] = useState([]);
 
+  const abortRef = useRef(null);
+  const fileInputRef = useRef(null);
   const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : ""), [file]);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -55,8 +65,7 @@ export default function ImageClassifier() {
 
         if (!cancelled && exRes && exRes.ok) {
           const data = await exRes.json().catch(() => null);
-          const list = Array.isArray(data?.examples) ? data.examples : [];
-          setExamples(list);
+          setExamples(parsePresets(data));
         }
       } catch {
         // Metadata is optional; keep the demo usable if the backend is cold.
@@ -69,17 +78,36 @@ export default function ImageClassifier() {
     };
   }, []);
 
+  function cancelPending() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+  }
+
   function onPick(e) {
+    cancelPending();
     setError("");
     setPreds([]);
     setUnknown(false);
     setApiResponse(null);
+
     const f = e.target.files?.[0] || null;
+    const errorKey = getImageFileErrorKey(f);
+    if (errorKey) {
+      setFile(null);
+      setError(t(errorKey));
+      e.target.value = "";
+      return;
+    }
     setFile(f);
   }
 
   async function classify() {
     if (!file) return;
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     setBusy(true);
     setError("");
@@ -91,44 +119,35 @@ export default function ImageClassifier() {
       const fd = new FormData();
       fd.append("file", file);
 
-      const params = new URLSearchParams();
-      params.set("top_k", String(clamp(topK, 1, 3)));
-      params.set("min_score", String(clamp(minScore, 0, 1)));
-
-      if (!smartMode) {
-        params.set("labels", labels);
-      }
-
-      const res = await fetch(`${API_CLASSIFY}?${params.toString()}`, { method: "POST", body: fd });
+      const params = buildClassifyParams({ smartMode, labels, topK, minScore });
+      const res = await fetch(`${API_CLASSIFY}?${params.toString()}`, {
+        method: "POST",
+        body: fd,
+        signal: controller.signal,
+      });
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        throw new Error(
-          getApiErrorMessage(data, t, "imageClassifier.error"),
-        );
+        throw new Error(getApiErrorMessage(data, t, "imageClassifier.error"));
       }
 
       const data = await res.json();
-      const predictions = Array.isArray(data?.predictions) ? data.predictions : [];
-      const primary = predictions[0] || null;
-
-      setPreds(predictions);
+      setPreds(Array.isArray(data?.predictions) ? data.predictions : []);
       setUnknown(!!data?.unknown);
-      setApiResponse({
-        prediction: primary?.label || (data?.unknown ? t("imageClassifier.unknown") : null),
-        confidence: primary?.score ? Number(primary.score.toFixed(3)) : null,
-        alternatives: predictions.slice(1).map((item) => item.label),
-        unknown: !!data?.unknown,
-        predictions,
-      });
+      // Show exactly what the API returned, so the panel matches the API docs.
+      setApiResponse(data);
     } catch (e) {
+      if (e?.name === "AbortError") return;
       setError(
         e instanceof TypeError
           ? t("imageClassifier.error")
           : e?.message || t("imageClassifier.error"),
       );
     } finally {
-      setBusy(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setBusy(false);
+      }
     }
   }
 
@@ -141,6 +160,8 @@ export default function ImageClassifier() {
   }
 
   function reset() {
+    cancelPending();
+    if (fileInputRef.current) fileInputRef.current.value = "";
     setFile(null);
     setPreds([]);
     setError("");
@@ -151,9 +172,17 @@ export default function ImageClassifier() {
   return (
     <div className="classifier-demo">
       <div className="file-upload classifier-upload-row">
-        <label className="file-button">
+        <input
+          ref={fileInputRef}
+          id={FILE_INPUT_ID}
+          className="visually-hidden"
+          type="file"
+          accept={ACCEPTED_IMAGE_TYPES.join(",")}
+          onChange={onPick}
+          disabled={busy}
+        />
+        <label htmlFor={FILE_INPUT_ID} className="file-button">
           {t("imageClassifier.pick")}
-          <input type="file" accept="image/*" onChange={onPick} hidden />
         </label>
         <span className="file-name">{file ? file.name : t("imageClassifier.noFile")}</span>
       </div>
