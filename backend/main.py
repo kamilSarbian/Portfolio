@@ -1,4 +1,6 @@
+from core.config import settings
 from core.errors import register_error_handlers
+from core.upload_limit import MULTIPART_OVERHEAD_BYTES, UploadSizeLimitMiddleware
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -45,6 +47,13 @@ app = FastAPI(
 )
 
 register_error_handlers(app)
+
+# Added before CORSMiddleware so CORS wraps it and early 413 responses keep CORS headers.
+app.add_middleware(
+    UploadSizeLimitMiddleware,
+    max_body_bytes=settings.max_upload_mb * 1024 * 1024 + MULTIPART_OVERHEAD_BYTES,
+    path_prefixes=("/backend/image/", "/backend/ml/classify"),
+)
 
 app.add_middleware(
     CORSMiddleware,

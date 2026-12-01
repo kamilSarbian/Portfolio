@@ -3,7 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from io import BytesIO
 
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, ImageOps
+from services.image_safety import InvalidImageError, open_image
 
 
 @dataclass(frozen=True)
@@ -40,14 +41,15 @@ def process_image_to_png(data: bytes, opts: ProcessOptions) -> bytes:
 
     _validate(opts)
 
+    max_side = SIZE_MAX[opts.size]
     try:
-        img = Image.open(BytesIO(data))
+        img = open_image(data, draft_size=(max_side, max_side))
         img = ImageOps.exif_transpose(img)
         img = img.convert("RGBA")
-    except (OSError, UnidentifiedImageError) as e:
+    except (InvalidImageError, OSError) as e:
         raise ImageProcessingError("Failed to decode image.") from e
 
-    img = _resize_keep_aspect(img, SIZE_MAX[opts.size])
+    img = _resize_keep_aspect(img, max_side)
 
     if opts.grayscale:
         gray = ImageOps.grayscale(img)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 
+from core.concurrency import BoundedWorkers, WorkerBusyError
 from core.config import settings
 from core.errors import ApiError, ErrorCode
 from core.rate_limit import upload_rate_limit
@@ -15,6 +16,9 @@ router = APIRouter(
     prefix="/backend/image", tags=["images"], dependencies=[Depends(upload_rate_limit)]
 )
 logger = logging.getLogger(__name__)
+BUSY_RETRY_AFTER_S = 5
+
+image_workers = BoundedWorkers(settings.image_max_concurrency, settings.image_queue_timeout_s)
 
 
 @router.post(
@@ -37,6 +41,7 @@ logger = logging.getLogger(__name__)
         415: {"model": ErrorResponse, "description": "Unsupported file type."},
         429: {"model": ErrorResponse, "description": "Upload rate limit exceeded."},
         500: {"model": ErrorResponse, "description": "Unexpected image processing failure."},
+        503: {"model": ErrorResponse, "description": "All image processing workers are busy."},
     },
 )
 async def process_image_endpoint(
@@ -66,10 +71,18 @@ async def process_image_endpoint(
         ) from exc
 
     try:
-        out_png = process_image_to_png(
+        out_png = await image_workers.run(
+            process_image_to_png,
             data,
             ProcessOptions(size=size, grayscale=grayscale, rotate=rotate),
         )
+    except WorkerBusyError as exc:
+        raise ApiError(
+            status_code=503,
+            error_code=ErrorCode.SERVER_BUSY,
+            detail="Image processing is busy. Please try again shortly.",
+            headers={"Retry-After": str(BUSY_RETRY_AFTER_S)},
+        ) from exc
     except ImageProcessingError as exc:
         raise ApiError(
             status_code=400,
