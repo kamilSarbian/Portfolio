@@ -412,7 +412,7 @@ Key production concepts demonstrated:
 - rate limiting and prompt safety rules on the AI service
 - infrastructure-aware deployment with Vercel, Render, VPS, and Cloudflare Tunnel
 
-Public API safeguards include explicit production CORS origins, process-local rate limits based on the trusted request client, strict upload byte limits, MIME allowlists, and generic upstream error responses. For multi-instance deployments, replace the process-local limiter with a shared store such as Redis.
+Public API safeguards include explicit production CORS origins, process-local rate limits based on the trusted request client, and generic upstream error responses. Upload endpoints reject oversized bodies before multipart parsing, check the real image format (JPEG, PNG, WebP) and pixel count before decoding, and run image processing and CLIP inference in bounded worker pools that answer `503 server_busy` instead of queueing without limit. For multi-instance deployments, replace the process-local limiter with a shared store such as Redis.
 
 ## GitHub Profile Checklist
 
