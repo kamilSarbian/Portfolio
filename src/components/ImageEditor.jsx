@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 
 import { API } from "../api";
 import { getApiErrorMessage } from "../apiErrors";
+import { ACCEPTED_IMAGE_TYPES, getImageFileErrorKey } from "../imageUpload";
 import Button from "./Button";
 
 const API_URL = API.image.process;
+const FILE_INPUT_ID = "image-editor-file";
 
 const SIZES = [
   { key: "S", label: "S (320px)" },
@@ -57,6 +59,13 @@ export default function ImageEditor() {
     setError("");
     setResultBlob(null);
     const nextFile = e.target.files?.[0] || null;
+    const errorKey = getImageFileErrorKey(nextFile);
+    if (errorKey) {
+      setFile(null);
+      setError(t(errorKey));
+      e.target.value = "";
+      return;
+    }
     setFile(nextFile);
     setSize("M");
     setGrayscale(false);
@@ -125,9 +134,15 @@ export default function ImageEditor() {
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <div className="file-upload">
-        <label className="file-button">
+        <input
+          id={FILE_INPUT_ID}
+          className="visually-hidden"
+          type="file"
+          accept={ACCEPTED_IMAGE_TYPES.join(",")}
+          onChange={onPick}
+        />
+        <label htmlFor={FILE_INPUT_ID} className="file-button">
           {t("imageEditor.pick")}
-          <input type="file" accept="image/*" onChange={onPick} hidden />
         </label>
 
         <span className="file-name">

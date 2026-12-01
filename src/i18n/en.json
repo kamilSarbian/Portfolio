@@ -91,6 +91,8 @@
     "emptyFile": "The selected file is empty.",
     "missingFile": "Select a file and try again.",
     "labelsRequired": "Add at least one label in manual mode.",
+    "labelsLimitExceeded": "Use at most 50 labels, each up to 64 characters.",
+    "serverBusy": "The server is busy right now. Please try again in a moment.",
     "imageClassificationFailed": "The image could not be classified.",
     "passwordRequired": "Enter a password.",
     "hibpUnavailable": "The password breach service is temporarily unavailable.",

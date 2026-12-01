@@ -90,6 +90,8 @@
     "emptyFile": "Den valgte filen er tom.",
     "missingFile": "Velg en fil og prøv igjen.",
     "labelsRequired": "Legg til minst én etikett i manuell modus.",
+    "labelsLimitExceeded": "Bruk høyst 50 etiketter, hver på opptil 64 tegn.",
+    "serverBusy": "Serveren er opptatt akkurat nå. Prøv igjen om litt.",
     "imageClassificationFailed": "Bildet kunne ikke klassifiseres.",
     "passwordRequired": "Skriv inn et passord.",
     "hibpUnavailable": "Tjenesten for kontroll av passordlekkasjer er midlertidig utilgjengelig.",
