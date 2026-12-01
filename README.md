@@ -75,7 +75,7 @@ External services:
 - DeepSeek API for AI-assisted inquiry direction
 ```
 
-The contact API confirms success only after SMTP accepts the owner notification. The autoresponder and optional AI direction run afterward as best-effort follow-up work, so their failure cannot create a false owner-delivery confirmation. When AI processing succeeds, the same direction is emailed separately to both the visitor and the owner. Only the inquiry message is sent to JARVIS, and disabled integration never presents a local mock as genuine JARVIS output.
+The contact API confirms success only after SMTP accepts the owner notification. The autoresponder and optional AI direction run afterward as best-effort follow-up work, so their failure cannot create a false owner-delivery confirmation. The visitor receives a static acknowledgement that never echoes the submitted name, message, or AI output, so the form cannot be used to send arbitrary content from the owner's mailbox. When AI processing succeeds, the direction is emailed only to the owner. Only the inquiry message is sent to JARVIS, and disabled integration never presents a local mock as genuine JARVIS output.
 
 ## Screenshots
 
@@ -349,7 +349,7 @@ npm install
 npm run dev
 ```
 
-Create `.env` from `.env.example` if the backend is not running on `http://127.0.0.1:8000`.
+In development the frontend sends `/backend/*` requests to the Vite dev server, which proxies them to the local backend at `http://127.0.0.1:8000`; production builds call `https://api.kamilsarbian.dev`. Set `VITE_API_BASE` in `.env` (see `.env.example`) only to override both.
 
 ## Quality Checks
 

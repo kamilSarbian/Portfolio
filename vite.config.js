@@ -30,4 +30,14 @@ function localLocaleApi() {
 
 export default defineConfig({
   plugins: [react(), localLocaleApi()],
+  server: {
+    proxy: {
+      // src/api.js uses same-origin /backend requests in development; forward them
+      // to the local FastAPI server so local work never reaches the production API.
+      "/backend": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
+    },
+  },
 });

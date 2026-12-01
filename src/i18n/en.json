@@ -1016,7 +1016,7 @@
     "successWithAi": "The mail server accepted your message for delivery to Kamil. The optional AI follow-up will be attempted separately and is not guaranteed.",
     "aiDirection": {
       "label": "Include AI-assisted technical direction",
-      "help": "After the mail server accepts your message for delivery to Kamil, JARVIS will try to prepare an initial technical direction in a separate step. If analysis and email delivery succeed, both you and Kamil will receive it."
+      "help": "After the mail server accepts your message for delivery to Kamil, JARVIS will try to prepare an initial technical direction for Kamil in a separate step. It helps him prepare his reply and is not emailed to you."
     },
     "labels": {
       "name": "Name",

@@ -1013,7 +1013,7 @@
     "successWithAi": "Serwer pocztowy przyjął wiadomość do wysłania do Kamila. Opcjonalny etap AI zostanie podjęty osobno i nie jest gwarantowany.",
     "aiDirection": {
       "label": "Wstępny kierunek techniczny wspierany przez AI",
-      "help": "Po przyjęciu wiadomości do wysłania do Kamila JARVIS spróbuje przygotować wstępny kierunek techniczny w osobnym etapie. Jeśli analiza i wysyłka się powiodą, sugestię otrzymacie e-mailem Ty i Kamil."
+      "help": "Po przyjęciu wiadomości do wysłania do Kamila JARVIS spróbuje w osobnym etapie przygotować dla Kamila wstępny kierunek techniczny. Pomoże mu on przygotować odpowiedź i nie jest wysyłany do Ciebie e-mailem."
     },
     "labels": {
       "name": "Imię",

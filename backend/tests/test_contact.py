@@ -1,3 +1,4 @@
+import pytest
 from core.errors import register_error_handlers
 from core.rate_limit import _BUCKETS, contact_rate_limit
 from fastapi import FastAPI
@@ -118,6 +119,32 @@ def test_send_contact_validates_payload():
     )
 
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize("name", ["Anna\r\nBcc: victim@example.com", "Anna\nX-Header: 1"])
+def test_send_contact_rejects_line_breaks_in_name(monkeypatch, name):
+    owner_called = False
+
+    def fake_send_owner_contact_email(*args, **kwargs):
+        nonlocal owner_called
+        owner_called = True
+
+    monkeypatch.setattr(contact_module, "send_owner_contact_email", fake_send_owner_contact_email)
+
+    client = make_client()
+    response = client.post(
+        "/backend/contact/send",
+        json={
+            "name": name,
+            "email": "anna@example.com",
+            "message": "This is a long enough message for the contact endpoint.",
+        },
+    )
+
+    assert response.status_code == 422
+    assert response.json()["error_code"] == "validation_error"
+    assert response.json()["fields"] == [{"field": "body.name", "type": "string_pattern_mismatch"}]
+    assert owner_called is False
 
 
 def test_send_contact_still_succeeds_when_follow_up_registration_fails(monkeypatch):
