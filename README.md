@@ -358,7 +358,7 @@ npm run check
 npm run test:backend
 ```
 
-`npm run check` runs ESLint, Git-visible JSON validation, translation parity and unused-key reporting, SEO validation, internal route and asset checks, a tracked and non-ignored file secret scan, frontend tests, the production build, route-specific HTML tests, and bundle reporting.
+`npm run check` runs ESLint, Git-visible JSON validation, translation parity and unused-key reporting, SEO validation, internal route and asset checks, a tracked and non-ignored file secret scan, a check that blocks committed PDF and office documents (the repository is public), frontend tests, the production build, route-specific HTML tests, and bundle reporting.
 
 The unused translation report is warning-only and classified in `qa/unused-i18n-review.json`. Bundle measurements are compared with `qa/bundle-baseline.json`; intentionally refresh the baseline after an accepted production-size change:
 
