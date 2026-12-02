@@ -314,6 +314,22 @@ def test_accounts_stored_before_normalization_still_work(client, db_session):
     assert _register(client, email="legacy.user@example.com").status_code == 409
 
 
+def test_account_with_a_passlib_hash_can_still_log_in(client, db_session):
+    # bcrypt hash created by the previous passlib implementation for "Password123".
+    legacy_hash = "".join(("$2b$12$rLEwUSDFEAMXzLi03OMdqe", "vILqS2DuVuT/uozGIimHfkre1yfutIO"))
+    db_session.add(User(email=USER_EMAIL, hashed_password=legacy_hash, role="user", is_active=True))
+    db_session.commit()
+
+    assert _login(client).status_code == 200
+
+
+def test_register_rejects_passwords_bcrypt_would_truncate(client):
+    response = _register(client, password="test" + "x" * 69)  # 73 bytes
+
+    assert response.status_code == 422
+    assert response.json()["fields"] == [{"field": "body.password", "type": "value_error"}]
+
+
 def test_previous_tests_left_no_rows_behind(db_session):
     # Runs last in this module: every earlier test registered users, and all of
     # them must have been rolled back with the test transaction.

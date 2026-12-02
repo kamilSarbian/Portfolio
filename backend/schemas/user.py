@@ -2,12 +2,24 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr, Field, field_serializer
+from core.security import BCRYPT_MAX_PASSWORD_BYTES, password_fits_bcrypt
+from pydantic import BaseModel, EmailStr, Field, field_serializer, field_validator
 
 
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("password")
+    @classmethod
+    def password_within_bcrypt_limit(cls, value: str) -> str:
+        """Reject passwords bcrypt would silently truncate."""
+
+        if not password_fits_bcrypt(value):
+            raise ValueError(
+                f"Password must be at most {BCRYPT_MAX_PASSWORD_BYTES} bytes when UTF-8 encoded."
+            )
+        return value
 
 
 class LoginRequest(BaseModel):
