@@ -1,8 +1,9 @@
 import bcrypt
 import jwt
 import pytest
-from core.config import settings
+from core.config import Settings, settings
 from core.security import create_access_token, hash_password, verify_password
+from pydantic import SecretStr, ValidationError
 
 # Hashes produced by the previous passlib implementation (bcrypt "2b", cost 12) for
 # public placeholder inputs. Salt and checksum are stored separately so the
@@ -13,23 +14,43 @@ LEGACY_SHORT_INPUT = "Password123"
 LEGACY_LONG_PASSPHRASE = "correct horse battery staple " * 3  # 87 bytes; passlib used 72
 
 
-def test_create_access_token_requires_jwt_secret(monkeypatch):
-    monkeypatch.setattr(settings, "jwt_secret", "")
-
-    with pytest.raises(RuntimeError, match="JWT_SECRET"):
-        create_access_token(sub="user@example.com", role="user")
+VALID_TEST_SECRET = "test-" + ("x" * 32)
 
 
-def test_create_access_token_contains_subject_and_role(monkeypatch):
-    test_secret = "test-" + ("x" * 32)
-    monkeypatch.setattr(settings, "jwt_secret", test_secret)
+def test_settings_require_a_jwt_secret(monkeypatch):
+    monkeypatch.delenv("JWT_SECRET", raising=False)
+
+    with pytest.raises(ValidationError, match="jwt_secret"):
+        Settings(_env_file=None)
+
+
+def test_settings_reject_a_jwt_secret_shorter_than_32_characters():
+    with pytest.raises(ValidationError, match="jwt_secret"):
+        Settings(_env_file=None, jwt_secret="test-too-short")
+
+
+@pytest.mark.parametrize("algorithm", ["none", "RS256", "hs256"])
+def test_settings_accept_only_hmac_algorithms(algorithm):
+    with pytest.raises(ValidationError, match="jwt_alg"):
+        Settings(_env_file=None, jwt_secret=VALID_TEST_SECRET, jwt_alg=algorithm)
+
+
+def test_jwt_secret_is_masked_in_settings_output():
+    configured = Settings(_env_file=None, jwt_secret=VALID_TEST_SECRET)
+
+    assert VALID_TEST_SECRET not in repr(configured)
+    assert configured.jwt_secret.get_secret_value() == VALID_TEST_SECRET
+
+
+def test_create_access_token_contains_subject_role_and_required_claims(monkeypatch):
+    monkeypatch.setattr(settings, "jwt_secret", SecretStr(VALID_TEST_SECRET))
 
     token = create_access_token(sub="user@example.com", role="admin", expires_minutes=5)
-    payload = jwt.decode(token, test_secret, algorithms=[settings.jwt_alg])
+    payload = jwt.decode(token, VALID_TEST_SECRET, algorithms=[settings.jwt_alg])
 
     assert payload["sub"] == "user@example.com"
     assert payload["role"] == "admin"
-    assert "exp" in payload
+    assert payload["exp"] > payload["iat"]
 
 
 def test_bcrypt_reproduces_the_passlib_hash_exactly():

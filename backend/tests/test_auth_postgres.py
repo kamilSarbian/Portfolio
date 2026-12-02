@@ -15,6 +15,7 @@ from core.security import create_access_token, hash_password, verify_password
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from models.user import User
+from pydantic import SecretStr
 from routers.auth import router as auth_router
 from routers.users import router as users_router
 from services import user_service
@@ -31,7 +32,7 @@ ADMIN_EMAIL = "admin@example.com"
 
 @pytest.fixture
 def client(db_session: Session, monkeypatch: pytest.MonkeyPatch) -> TestClient:
-    monkeypatch.setattr(settings, "jwt_secret", JWT_TEST_SECRET)
+    monkeypatch.setattr(settings, "jwt_secret", SecretStr(JWT_TEST_SECRET))
 
     app = FastAPI()
     register_error_handlers(app)
@@ -186,6 +187,19 @@ def _token_for_unknown_user() -> str:
     return create_access_token(sub="ghost@example.com", role="user")
 
 
+def _token_without_expiry() -> str:
+    issued_at = int(datetime.now(UTC).timestamp())
+    return jwt.encode(
+        {"sub": USER_EMAIL, "role": "user", "iat": issued_at}, JWT_TEST_SECRET, algorithm="HS256"
+    )
+
+
+def _token_without_issued_at() -> str:
+    return jwt.encode(
+        {"sub": USER_EMAIL, "role": "user", "exp": _future()}, JWT_TEST_SECRET, algorithm="HS256"
+    )
+
+
 def _unsigned_token() -> str:
     return jwt.encode({"sub": USER_EMAIL, "role": "user", "exp": _future()}, None, algorithm="none")
 
@@ -199,6 +213,8 @@ def _unsigned_token() -> str:
         lambda: _bearer(_token_signed_with_another_secret()),
         lambda: _bearer(_token_without_subject()),
         lambda: _bearer(_token_for_unknown_user()),
+        lambda: _bearer(_token_without_expiry()),
+        lambda: _bearer(_token_without_issued_at()),
         lambda: _bearer(_unsigned_token()),
     ],
     ids=[
@@ -208,6 +224,8 @@ def _unsigned_token() -> str:
         "wrong-secret",
         "no-subject",
         "unknown-user",
+        "no-expiry",
+        "no-issued-at",
         "alg-none",
     ],
 )

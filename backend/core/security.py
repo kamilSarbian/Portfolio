@@ -24,10 +24,11 @@ BCRYPT_MAX_PASSWORD_BYTES = 72
 _BCRYPT_HASH_PATTERN = re.compile(r"\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}")
 
 
-def _require_jwt_secret() -> str:
-    if not settings.jwt_secret:
-        raise RuntimeError("JWT_SECRET must be configured.")
-    return settings.jwt_secret
+REQUIRED_TOKEN_CLAIMS = ["exp", "iat", "sub"]
+
+
+def _jwt_key() -> str:
+    return settings.jwt_secret.get_secret_value()
 
 
 def password_fits_bcrypt(password: str) -> bool:
@@ -78,13 +79,22 @@ def create_access_token(*, sub: str, role: str, expires_minutes: int | None = No
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(minutes=exp_min)).timestamp()),
     }
-    return jwt.encode(payload, _require_jwt_secret(), algorithm=settings.jwt_alg)
+    return jwt.encode(payload, _jwt_key(), algorithm=settings.jwt_alg)
 
 
 def decode_token(token: str) -> dict[str, object]:
-    """Decode and validate a signed JWT access token."""
+    """Decode and validate a signed JWT access token.
 
-    return jwt.decode(token, _require_jwt_secret(), algorithms=[settings.jwt_alg])
+    Tokens without an expiry, issue time, or subject are rejected, so a validly
+    signed token can never be valid forever.
+    """
+
+    return jwt.decode(
+        token,
+        _jwt_key(),
+        algorithms=[settings.jwt_alg],
+        options={"require": REQUIRED_TOKEN_CLAIMS},
+    )
 
 
 def get_current_user(

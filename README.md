@@ -313,7 +313,7 @@ Install development and security-audit tools with `pip install -r requirements-d
 Create `backend/.env` from `backend/.env.example` and configure:
 
 - `DATABASE_URL`
-- `JWT_SECRET`
+- `JWT_SECRET` (required, at least 32 characters; the API refuses to start without it)
 - email settings if contact email is enabled
 - JARVIS settings if AI-assisted technical direction is enabled
 
