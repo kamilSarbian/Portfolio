@@ -102,9 +102,15 @@
     "notFound": "Ressursen ble ikke funnet.",
     "methodNotAllowed": "Denne handlingen støttes ikke.",
     "httpError": "Forespørselen kunne ikke fullføres.",
-    "internalError": "Det oppstod en uventet serverfeil."
+    "internalError": "Det oppstod en uventet serverfeil.",
+    "timeout": "Serveren brukte for lang tid på å svare. Prøv igjen."
   },
   "routeLoading": "Laster siden…",
+  "routeError": {
+    "title": "Siden kunne ikke lastes inn",
+    "body": "En nyere versjon av nettstedet kan ha blitt publisert, eller tilkoblingen ble brutt.",
+    "reload": "Last inn siden på nytt"
+  },
   "home": {
     "aboutLabel": "BACKEND · AI-AUTOMATISERING · INNSIKTSDREVNE DIGITALE PRODUKTER",
     "headline": "Jeg utvikler backend i Python, webapplikasjoner og API-integrasjoner",

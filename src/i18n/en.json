@@ -103,9 +103,15 @@
     "notFound": "The requested resource was not found.",
     "methodNotAllowed": "This action is not supported.",
     "httpError": "The request could not be completed.",
-    "internalError": "An unexpected server error occurred."
+    "internalError": "An unexpected server error occurred.",
+    "timeout": "The server took too long to respond. Please try again."
   },
   "routeLoading": "Loading page…",
+  "routeError": {
+    "title": "This page could not be loaded",
+    "body": "A newer version of the site may have been published, or the connection was interrupted.",
+    "reload": "Reload page"
+  },
   "home": {
     "aboutLabel": "BACKEND · AI AUTOMATION · RESEARCH-LED DIGITAL PRODUCTS",
     "headline": "Software developer building Python backends, web applications and API integrations",

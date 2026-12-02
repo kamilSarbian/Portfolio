@@ -102,9 +102,15 @@
     "notFound": "Nie znaleziono żądanego zasobu.",
     "methodNotAllowed": "Ta operacja nie jest obsługiwana.",
     "httpError": "Nie udało się wykonać żądania.",
-    "internalError": "Wystąpił nieoczekiwany błąd serwera."
+    "internalError": "Wystąpił nieoczekiwany błąd serwera.",
+    "timeout": "Serwer nie odpowiedział na czas. Spróbuj ponownie."
   },
   "routeLoading": "Wczytywanie strony…",
+  "routeError": {
+    "title": "Nie udało się wczytać strony",
+    "body": "Mogła zostać opublikowana nowsza wersja serwisu albo połączenie zostało przerwane.",
+    "reload": "Odśwież stronę"
+  },
   "home": {
     "aboutLabel": "BACKEND · AUTOMATYZACJA AI · PRODUKTY CYFROWE OPARTE NA BADANIACH",
     "headline": "Tworzę backendy w Pythonie, aplikacje webowe i integracje API",

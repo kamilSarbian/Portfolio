@@ -2,12 +2,26 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import en from "./en.json";
+import {
+  isSupportedLanguage,
+  readCachedGeoLanguage,
+  readChosenLanguage,
+  writeCachedGeoLanguage,
+  writeChosenLanguage,
+} from "./languageStorage";
 import no from "./no.json";
 import pl from "./pl.json";
 
-const SUPPORTED_LANGUAGES = new Set(["en", "no", "pl"]);
-const LANGUAGE_STORAGE_KEY = "lang";
+const DEFAULT_LANGUAGE = "en";
 const GEO_TIMEOUT_MS = 2000;
+
+function getLocalStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 function toHtmlLang(lng) {
   const base = (lng || "en").slice(0, 2);
@@ -31,25 +45,30 @@ async function getGeoLanguage() {
     }
 
     const data = await response.json();
-    return SUPPORTED_LANGUAGES.has(data?.language) ? data.language : "en";
+    return isSupportedLanguage(data?.language) ? data.language : null;
   } catch (error) {
     console.info("IP-based language detection unavailable; using English.", error);
-    return "en";
+    return null;
   } finally {
     window.clearTimeout(timeout);
   }
 }
 
-async function getInitialLanguage() {
-  const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  if (SUPPORTED_LANGUAGES.has(savedLanguage)) return savedLanguage;
-  return getGeoLanguage();
+async function getInitialLanguage(storage) {
+  const stored = readChosenLanguage(storage) ?? readCachedGeoLanguage(storage);
+  if (stored) return stored;
+
+  const detected = await getGeoLanguage();
+  // Only a successful lookup is cached; a failure is retried on the next visit.
+  if (detected) writeCachedGeoLanguage(storage, detected);
+  return detected ?? DEFAULT_LANGUAGE;
 }
 
 export async function initializeI18n() {
   if (i18n.isInitialized) return i18n;
 
-  const initialLang = await getInitialLanguage();
+  const storage = getLocalStorage();
+  const initialLang = await getInitialLanguage(storage);
 
   await i18n
     .use(initReactI18next)
@@ -60,14 +79,14 @@ export async function initializeI18n() {
         no: { translation: no },
       },
       lng: initialLang,
-      fallbackLng: "en",
+      fallbackLng: DEFAULT_LANGUAGE,
       interpolation: { escapeValue: false },
     });
 
   document.documentElement.lang = toHtmlLang(initialLang);
 
   i18n.on("languageChanged", (lng) => {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
+    writeChosenLanguage(storage, lng);
     document.documentElement.lang = toHtmlLang(lng);
   });
 

@@ -25,11 +25,23 @@ export const API_ERROR_KEYS = Object.freeze({
   internal_error: "apiErrors.internalError",
 });
 
+// Client-side failures that never reach the backend error contract.
+export const REQUEST_TIMEOUT_KEY = "apiErrors.timeout";
+
 export function resolveApiErrorKey(errorCode, fallbackKey) {
-  if (typeof errorCode !== "string") return fallbackKey;
-  return API_ERROR_KEYS[errorCode] || fallbackKey;
+  if (typeof errorCode !== "string" || !Object.hasOwn(API_ERROR_KEYS, errorCode)) {
+    return fallbackKey;
+  }
+  return API_ERROR_KEYS[errorCode];
 }
 
-export function getApiErrorMessage(payload, t, fallbackKey) {
-  return t(resolveApiErrorKey(payload?.error_code, fallbackKey));
+/**
+ * Translate a failed apiRequest into user-facing copy. Backend `detail` text is
+ * never shown; only the stable `error_code` is mapped. `networkKey` lets a demo
+ * keep its own "cannot reach the server" wording.
+ */
+export function getRequestErrorMessage(error, t, fallbackKey, networkKey = fallbackKey) {
+  if (error?.kind === "timeout") return t(REQUEST_TIMEOUT_KEY);
+  if (error?.kind === "network") return t(networkKey);
+  return t(resolveApiErrorKey(error?.data?.error_code, fallbackKey));
 }

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Button from "./Button";
 import JsonViewer from "./JsonViewer";
 import { useTranslation } from "react-i18next";
-import { API } from "../api";
-import { getApiErrorMessage } from "../apiErrors";
+import { API, apiRequest } from "../api";
+import { getRequestErrorMessage } from "../apiErrors";
 import { buildClassifyParams, clamp, parsePresets } from "../classifier";
 import { ACCEPTED_IMAGE_TYPES, getImageFileErrorKey } from "../imageUpload";
 
@@ -11,6 +11,9 @@ const API_CLASSIFY = API.ml.classify;
 const API_INFO = API.ml.info;
 const API_EXAMPLES = API.ml.examples;
 const FILE_INPUT_ID = "image-classifier-file";
+// Covers the backend's model queue wait plus CPU inference time.
+const CLASSIFY_TIMEOUT_MS = 45_000;
+const METADATA_TIMEOUT_MS = 10_000;
 
 export default function ImageClassifier() {
   const { t } = useTranslation();
@@ -49,33 +52,18 @@ export default function ImageClassifier() {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    const options = { signal: controller.signal, timeoutMs: METADATA_TIMEOUT_MS };
 
-    async function load() {
-      try {
-        const [infoRes, exRes] = await Promise.all([
-          fetch(API_INFO).catch(() => null),
-          fetch(API_EXAMPLES).catch(() => null),
-        ]);
+    // Metadata is optional: each request fails silently and the demo stays usable.
+    apiRequest(API_INFO, options)
+      .then((data) => setInfo(data || null))
+      .catch(() => {});
+    apiRequest(API_EXAMPLES, options)
+      .then((data) => setExamples(parsePresets(data)))
+      .catch(() => {});
 
-        if (!cancelled && infoRes && infoRes.ok) {
-          const data = await infoRes.json().catch(() => null);
-          setInfo(data || null);
-        }
-
-        if (!cancelled && exRes && exRes.ok) {
-          const data = await exRes.json().catch(() => null);
-          setExamples(parsePresets(data));
-        }
-      } catch {
-        // Metadata is optional; keep the demo usable if the backend is cold.
-      }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   function cancelPending() {
@@ -120,29 +108,21 @@ export default function ImageClassifier() {
       fd.append("file", file);
 
       const params = buildClassifyParams({ smartMode, labels, topK, minScore });
-      const res = await fetch(`${API_CLASSIFY}?${params.toString()}`, {
+      const data = await apiRequest(`${API_CLASSIFY}?${params.toString()}`, {
         method: "POST",
         body: fd,
         signal: controller.signal,
+        timeoutMs: CLASSIFY_TIMEOUT_MS,
       });
+      if (controller.signal.aborted) return;
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        throw new Error(getApiErrorMessage(data, t, "imageClassifier.error"));
-      }
-
-      const data = await res.json();
       setPreds(Array.isArray(data?.predictions) ? data.predictions : []);
       setUnknown(!!data?.unknown);
       // Show exactly what the API returned, so the panel matches the API docs.
       setApiResponse(data);
     } catch (e) {
-      if (e?.name === "AbortError") return;
-      setError(
-        e instanceof TypeError
-          ? t("imageClassifier.error")
-          : e?.message || t("imageClassifier.error"),
-      );
+      if (e.kind === "aborted") return;
+      setError(getRequestErrorMessage(e, t, "imageClassifier.error"));
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;
