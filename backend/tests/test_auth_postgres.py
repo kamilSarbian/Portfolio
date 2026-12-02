@@ -275,6 +275,45 @@ def test_concurrent_duplicate_registration_returns_409_not_500(client, monkeypat
     assert response.json()["error_code"] == "user_already_exists"
 
 
+def test_register_stores_the_email_in_lower_case(client, db_session):
+    response = _register(client, email="Mixed.Case@Example.COM")
+
+    assert response.status_code == 201
+    assert response.json()["email"] == "mixed.case@example.com"
+    stored = db_session.scalar(select(User.email))
+    assert stored == "mixed.case@example.com"
+
+
+def test_login_and_duplicates_ignore_email_case_and_spaces(client):
+    assert _register(client, email="Mixed.Case@Example.COM").status_code == 201
+
+    assert _login(client, email="  MIXED.case@example.com ").status_code == 200
+    duplicate = _register(client, email="mixed.CASE@example.com")
+    assert duplicate.status_code == 409
+    assert duplicate.json()["error_code"] == "user_already_exists"
+
+
+def test_accounts_stored_before_normalization_still_work(client, db_session):
+    db_session.add(
+        User(
+            email="Legacy.User@Example.com",
+            hashed_password=hash_password(DEMO_PASSWORD),
+            role="user",
+            is_active=True,
+        )
+    )
+    db_session.commit()
+
+    login = _login(client, email="legacy.user@example.com")
+    assert login.status_code == 200
+    profile = client.get("/backend/users/profile", headers=_bearer(login.json()["access_token"]))
+
+    assert profile.status_code == 200
+    # The response schema (EmailStr) lower-cases the domain; the account itself is unchanged.
+    assert profile.json()["user"]["email"].lower() == "legacy.user@example.com"
+    assert _register(client, email="legacy.user@example.com").status_code == 409
+
+
 def test_previous_tests_left_no_rows_behind(db_session):
     # Runs last in this module: every earlier test registered users, and all of
     # them must have been rolled back with the test transaction.
