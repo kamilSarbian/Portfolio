@@ -7,16 +7,20 @@ from core.config import settings
 from core.errors import ApiError, ErrorCode
 from core.rate_limit import upload_rate_limit
 from fastapi import APIRouter, Depends, File, Query, UploadFile
-from pydantic import BaseModel
 from schemas.common import ErrorResponse
+from schemas.ml import (
+    ClassificationResponse,
+    MlExamplesResponse,
+    MlInfoResponse,
+    MlTaxonomyResponse,
+)
 from services.clip_classifier import get_classifier
 from services.image_safety import InvalidImageError
 from services.upload_service import UploadTooLargeError, read_upload_limited
-from services.vision_taxonomy import SMART_LABELS
+from services.vision_taxonomy import SMART_CLASSIFY_LABELS, example_presets
 
 router = APIRouter(prefix="/backend/ml", tags=["ml"], dependencies=[Depends(upload_rate_limit)])
 logger = logging.getLogger(__name__)
-SMART_CLASSIFY_LABELS = SMART_LABELS[:250]
 MAX_MANUAL_LABELS = 50
 MAX_LABEL_LENGTH = 64
 BUSY_RETRY_AFTER_S = 10
@@ -32,41 +36,6 @@ def _classify(data: bytes, labels: list[str], top_k: int, min_score: float) -> d
     """Load the classifier if needed and classify; runs in a worker thread."""
 
     return get_classifier().classify_bytes(data, labels=labels, top_k=top_k, min_score=min_score)
-
-
-class MlInfoResponse(BaseModel):
-    model_name: str
-    device: str
-    smart_labels_count: int
-
-
-class MlTaxonomyResponse(BaseModel):
-    labels: list[str]
-    count: int
-
-
-class MlPreset(BaseModel):
-    id: str
-    name: str
-    labels: list[str]
-
-
-class MlExamplesResponse(BaseModel):
-    presets: list[MlPreset]
-
-
-class PredictionOut(BaseModel):
-    label: str
-    score: float
-
-
-class ClassificationResponse(BaseModel):
-    predictions: list[PredictionOut]
-    unknown: bool
-    top_k: int
-    min_score: float
-    smart: bool
-    labels_count: int
 
 
 @router.get(
@@ -106,87 +75,7 @@ def ml_taxonomy() -> dict[str, object]:
 def ml_examples() -> dict[str, object]:
     """Return curated classification presets for API clients."""
 
-    return {
-        "presets": [
-            {
-                "id": "smart",
-                "name": f"Smart ({len(SMART_CLASSIFY_LABELS)} labels)",
-                "labels": SMART_CLASSIFY_LABELS,
-            },
-            {
-                "id": "travel",
-                "name": "Travel / City",
-                "labels": [
-                    "city",
-                    "street",
-                    "bridge",
-                    "harbor",
-                    "museum",
-                    "monument",
-                    "statue",
-                    "building",
-                    "restaurant",
-                    "park",
-                    "night",
-                    "sunset",
-                    "hotel",
-                    "tower",
-                    "church",
-                    "beach",
-                    "mountain",
-                    "market",
-                ],
-            },
-            {
-                "id": "pets",
-                "name": "Pets",
-                "labels": [
-                    "cat",
-                    "dog",
-                    "rabbit",
-                    "bird",
-                    "hamster",
-                    "parrot",
-                    "kitten",
-                    "puppy",
-                    "pet",
-                    "animal",
-                ],
-            },
-            {
-                "id": "food",
-                "name": "Food / Drink",
-                "labels": [
-                    "food",
-                    "meal",
-                    "dessert",
-                    "coffee",
-                    "tea",
-                    "pizza",
-                    "burger",
-                    "salad",
-                    "cake",
-                    "fruit",
-                ],
-            },
-            {
-                "id": "nature",
-                "name": "Nature / Landscape",
-                "labels": [
-                    "forest",
-                    "mountain",
-                    "river",
-                    "waterfall",
-                    "ocean",
-                    "beach",
-                    "lake",
-                    "sunset",
-                    "snow",
-                    "landscape",
-                ],
-            },
-        ]
-    }
+    return {"presets": example_presets()}
 
 
 @router.post(

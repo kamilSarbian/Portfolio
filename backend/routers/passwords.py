@@ -5,8 +5,8 @@ from core.config import settings
 from core.errors import ApiError, ErrorCode
 from core.rate_limit import password_rate_limit
 from fastapi import APIRouter, Depends, Path
-from pydantic import BaseModel, Field
 from schemas.common import ErrorResponse
+from schemas.passwords import PasswordRangeResponse
 from services.hibp_service import fetch_range
 
 router = APIRouter(
@@ -14,16 +14,6 @@ router = APIRouter(
     tags=["passwords"],
     dependencies=[Depends(password_rate_limit)],
 )
-
-
-class PasswordRangeResponse(BaseModel):
-    prefix: str = Field(description="Uppercase 5-character SHA-1 prefix that was queried.")
-    suffixes: dict[str, int] = Field(
-        description=(
-            "Map of 35-character SHA-1 suffixes to breach counts. Zero-count padding "
-            "entries are included so the response size does not reveal the result."
-        )
-    )
 
 
 @router.get(
