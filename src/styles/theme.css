@@ -1,4 +1,4 @@
-/* ===== Reset (usuwa m.in. margin: 8px) ===== */
+/* ===== Reset (removes the default body margin, among others) ===== */
 * { box-sizing: border-box; }
 html, body, #root {
   min-height: 100%;
@@ -17,16 +17,17 @@ body {
 
 /* ===== Theme tokens ===== */
 :root{
-  --accent: #f5c518;   /* żółty */
-  --accent-2: #ffde59;
+  --accent: #f7c400;
+  --accent-2: #ffdd55;
   --bg1: #070b14;
   --bg2: #091329;
+  --fg: #eaf0ff;
   --card: rgba(255,255,255,0.06);
   --card2: rgba(255,255,255,0.08);
   --border: rgba(255,255,255,0.10);
   --text: rgba(255,255,255,0.92);
-  --muted: rgba(255,255,255,0.68);
-  --shadow: 0 18px 60px rgba(0,0,0,0.45);
+  --muted: rgba(234,240,255,0.75);
+  --shadow: 0 18px 60px rgba(0,0,0,0.55);
 }
 
 .app.dark{
@@ -42,12 +43,13 @@ body {
 .app.light{
   --bg1: #f6f7fb;
   --bg2: #eef2ff;
-  --card: rgba(0,0,0,0.05);
+  --fg: #101828;
+  --card: rgba(16,24,40,0.05);
   --card2: rgba(0,0,0,0.07);
-  --border: rgba(0,0,0,0.12);
+  --border: rgba(16,24,40,0.12);
   --text: rgba(0,0,0,0.88);
-  --muted: rgba(0,0,0,0.60);
-  --shadow: 0 18px 60px rgba(30,41,59,0.20);
+  --muted: rgba(16,24,40,0.70);
+  --shadow: 0 18px 60px rgba(16,24,40,0.18);
 }
 
 /* ===== Layout background ===== */
@@ -71,8 +73,6 @@ body {
 
 /* ===== Navbar ===== */
 .navbar{
-  position: relative;          /* ważne */
-  z-index: 100;                /* ⬅️ kluczowe */
   width: min(1100px, calc(100% - 48px));
   margin: 0 auto 16px;
   padding: 10px 14px;
@@ -85,29 +85,20 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  /* Sticky keeps the navbar visible; z-index keeps it and its menus above page content. */
   position: sticky;
   top: 16px;
   z-index: 100;
 }
-/* ZAPYTAJ IDE */
-.nav-avatar{
-  width:40px;
-  height:50px;
-  border-radius:10px;
-  object-fit:cover;
-  object-position:center 32%;
-  display:block;
-}
-/* ZAPYTAJ IDE */
 
-/* .nav-avatar{
-  width:40px;
-  height:40px;
-  border-radius:10px;
-  object-fit:cover;
-  display:block;
-  border:1px solid var(--border);
-} */
+.nav-avatar{
+  width: 40px;
+  height: 50px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 32%;
+  display: block;
+}
 
 .brand{
   appearance: none;
@@ -122,14 +113,11 @@ body {
   font: inherit;
   text-align: left;
   cursor: pointer;
-}
-.brand-badge{
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  user-select: none;
 }
 .brand-text{
+  display: flex;
+  flex-direction: column;
   line-height: 1.1;
 }
 .brand-text .title{
@@ -200,7 +188,7 @@ body {
   outline-offset: 1px;
 }
 
-/* Theme toggle – żółty jak prosiłeś */
+/* Theme toggle uses the accent gradient */
 .theme-btn{
   display: inline-flex;
   align-items: center;
@@ -243,11 +231,6 @@ body {
   width: min(980px, 100%);
   margin: 18px auto 0;
 }
-.right-col{
-  display: grid;
-  gap: 22px;
-}
-
 .home-full-row{
   grid-column: 1 / -1;
   min-width: 0;
@@ -278,90 +261,20 @@ body {
 
 /* ===== Home content ===== */
 .section-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
   color: var(--accent);
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  font-size: 12px;
-  margin-bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  line-height: normal;
 }
 
-.section-label .dot{
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--accent);
-}
-
-/* button ma wyglądać 1:1 jak section-label */
-/* "PROJEKTY" jako link (wygląda jak label, ale jest klikalne)
-   Nie ruszamy typografii z .section-label – tylko resetujemy style buttona. */
-.section-label.section-label-link{
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  text-align: left;
-  user-select: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  transition: filter 0.2s ease;
-}
-.section-label.section-label-link:hover{ filter: brightness(1.15); }
-.section-label.section-label-link:focus,
-.section-label.section-label-link:focus-visible{ outline: none; box-shadow: none; }
-
-/* wspólny odstęp od navbaru dla stron, które nie używają .grid */
+/* Shared spacing below the navbar for pages that do not use .grid */
 .page{ margin-top: 18px; }
 
-.section-label-link{
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  text-align: left;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--accent);
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-.section-label-link:hover{
-  color: #ffd84d;   
-
-  /* NIC nie nadpisujemy fontów */
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  line-height: inherit;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.section-label,
-.section-label.section-label-link{
-  font-family: Lato, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji" !important;
-  font-size: 12px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.12em !important;
-  line-height: normal !important;
-  color: var(--accent) !important;
-  -webkit-text-fill-color: currentColor !important;
-
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
- 
 .h1{
   margin: 0;
   font-size: 36px;
@@ -793,30 +706,10 @@ h3 {
   gap: 10px;
   margin-top: 8px;
 }
-.info-row{
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 12px;
-  align-items: start;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255,255,255,0.10);
-}
 .info h4 {
   margin-top: 1px;
   margin-bottom: 1px;
   color: var(--accent);
-}
-
-.app.light .info-row{
-  border-bottom: 1px solid rgba(0,0,0,0.10);
-}
-.info-row:last-child{ border-bottom: none; padding-bottom: 0; }
-.info-k{
-  color: var(--muted);
-  font-weight: 650;
-}
-.info-v{
-  font-weight: 500;
 }
 
 /* ===== Password checker ===== */
@@ -861,7 +754,7 @@ h3 {
   box-shadow: 0 0 0 4px rgba(245,197,24,0.18);
 }
 
-/* honeypot - ukryte pole anty-bot */
+/* Honeypot: a field hidden from people that only bots fill in */
 .hp{
   position: absolute;
   left: -10000px;
@@ -887,7 +780,7 @@ h3 {
   font-weight: 800;
 }
 .app.light .result{ background: rgba(0,0,0,0.03); }
-.result.good{ border-color: rgba(120,255,190,0.35); }
+.result.ok{ border-color: rgba(120,255,190,0.35); }
 .result.bad{ border-color: rgba(255,120,120,0.35); }
 
 .case-study-list{
@@ -950,17 +843,6 @@ h3 {
   outline-offset: 4px;
 }
 
-.case-study-preview{
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  margin-top: 14px;
-  background: rgba(255,255,255,0.025);
-}
-
 .case-study-grid{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1009,10 +891,6 @@ h3 {
   margin-top: 14px;
 }
 
-.case-study-stack{
-  margin: 0 0 10px;
-}
-
 .case-study-stack-text{
   color: var(--muted);
   font-size: 13px;
@@ -1049,21 +927,6 @@ h3 {
 .case-study-live-link span{
   font-size: 15px;
   line-height: 1;
-}
-
-.case-study-screenshot{
-  display: block;
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  margin: 16px 0 12px;
-}
-
-.case-study-media-note{
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 750;
-  margin-bottom: 2px;
 }
 
 .inline-link{
@@ -1312,58 +1175,12 @@ h3 {
   gap: 8px;
 }
 
-.demo-matrix{
-  display: grid;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.demo-matrix-row{
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr 0.7fr 1fr 0.45fr;
-  gap: 8px;
-  align-items: start;
-  border-bottom: 1px solid var(--border);
-  padding: 8px 0;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.demo-matrix-row:last-child{
-  border-bottom: 0;
-}
-
-.demo-matrix-head{
-  color: var(--text);
-  font-weight: 900;
-}
-
-.demo-matrix a{
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 900;
-}
-
-.demo-matrix a:hover{
-  color: #ffd84a;
-}
-
-.demo-matrix strong{
-  color: var(--accent);
-  font-size: 12px;
-}
-
 @media (max-width: 720px){
   .case-study-grid{ grid-template-columns: 1fr; }
   .case-study-header{ display: block; }
   .endpoint-grid{ grid-template-columns: 1fr; }
   .classifier-settings-row{ grid-template-columns: 1fr; }
   .image-editor-controls{ grid-template-columns: 1fr; }
-  .demo-matrix-row{
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
 }
 
 @media (max-width: 720px){
@@ -1410,52 +1227,7 @@ h3 {
 }
 .small-link:hover{ color: var(--text); }
 
-:root{
-  --bg: #0b1220;
-  --fg: #eaf0ff;
-
-  --card: rgba(255, 255, 255, 0.06);
-  --card-strong: rgba(255, 255, 255, 0.08);
-
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.16);
-
-  --muted: rgba(234, 240, 255, 0.75);
-
-  --shadow: 0 18px 60px rgba(0,0,0,0.55);
-
-  --accent: #f7c400;         /* żółty */
-  --accent-2: #ffdd55;       /* jaśniejszy żółty */
-  --accent-fg: #111318;      /* tekst na żółtym */
-
-  --btn: rgba(255, 255, 255, 0.06);
-  --btn-hover: rgba(255, 255, 255, 0.10);
-  --btn-active: rgba(255, 255, 255, 0.12);
-  --btn-fg: rgba(234, 240, 255, 0.92);
-}
-
-/* Jasny motyw */
-.app.light {
-  --bg: #f4f6fb;
-  --fg: #101828;
-
-  --card: rgba(16, 24, 40, 0.05);
-  --card-strong: rgba(16, 24, 40, 0.07);
-
-  --border: rgba(16, 24, 40, 0.12);
-  --border-strong: rgba(16, 24, 40, 0.18);
-
-  --muted: rgba(16, 24, 40, 0.70);
-
-  --shadow: 0 18px 60px rgba(16,24,40,0.18);
-
-  --btn: rgba(16, 24, 40, 0.06);
-  --btn-hover: rgba(16, 24, 40, 0.10);
-  --btn-active: rgba(16, 24, 40, 0.14);
-  --btn-fg: rgba(16, 24, 40, 0.92);
-}
-
-/* ===== FIX: link-button bez podkreślenia ===== */
+/* Links styled as buttons never show an underline */
 a.btn,
 a.btn:link,
 a.btn:visited,
@@ -1610,61 +1382,6 @@ a.btn:active {
   fill: currentColor;
 }
 
-/* Projects: right column */
-.right-col{
-  display: grid;
-  gap: 18px;
-}
-
-/* System focus list */
-.system-focus-list{
-  margin: 10px 0 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.system-focus-list li{
-  margin: 6px 0;
-}
-
-/* Other experiments list */
-.experiments-list{
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
-}
-
-.experiments-list li{
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 8px 0;
-  color: var(--text);
-  font-weight: 600;
-}
-
-.status{
-  width: 40px;
-  line-height: 1.2;
-  flex: 0 0 40px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.experiment-text{
-  color: var(--text);
-  font-weight: 600;
-}
-
-.subtle-title{
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
 /* ===============================
    Contact form – per-field feedback
 ================================ */
@@ -1698,18 +1415,11 @@ a.btn:active {
   line-height: 1.2;
 }
 
-/* Poświata błędu – tylko na danym polu */
+/* Error glow on the invalid field only; !important beats the :focus ring */
 .input--error,
 .textarea--error{
   border-color: rgba(255, 80, 80, 0.55) !important;
   box-shadow: 0 0 0 4px rgba(255, 80, 80, 0.18) !important;
-}
-
-/* Poświata OK – subtelna */
-.input--ok,
-.textarea--ok{
-  border-color: rgba(120, 255, 190, 0.45) !important;
-  box-shadow: 0 0 0 4px rgba(120, 255, 190, 0.14) !important;
 }
 
 .field-error{
@@ -1719,7 +1429,6 @@ a.btn:active {
   padding-left: 2px;
 }
 
-/* status ogólny (np. 429/502) – w obrębie formularza */
 .ai-direction-option{
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1761,6 +1470,7 @@ a.btn:active {
   font-weight: 650;
 }
 
+/* Form-level status, e.g. a 429 or 502 from the API */
 .contact-status{
   margin-top: 2px;
   padding: 12px 14px;
@@ -1800,13 +1510,13 @@ a.btn:active {
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
-  /* min-width: 160px; */
   padding: 8px;
   border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--card);
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
-  z-index: 110;   /* ⬅️ ważne */
+  /* Above the sticky navbar (z-index 100) */
+  z-index: 110;
 }
 
 .lang-item {
@@ -1832,29 +1542,6 @@ a.btn:active {
 .lang-item.active {
   border-color: rgba(255, 213, 79, 0.35);
   box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.12);
-}
-
-.tech-title {
-  margin-top: 10px;
-  font-size: 14px;
-  color: #9aa3b2;
-}
-
-.tech-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.tech-badge {
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.04);
-  color: var(--text);
 }
 
 /* JARVIS case study */
@@ -2824,7 +2511,7 @@ a.btn:active {
   }
 }
 
-/* drawer (menu rozwijane) */
+/* Mobile navigation drawer */
 .nav-drawer {
   margin-top: 10px;
   display: flex;
@@ -2837,7 +2524,7 @@ a.btn:active {
   gap: 10px;
 }
 
-/* mobile rules */
+/* Mobile rules */
 @media (max-width: 720px) {
 
   .jarvis-meta-grid,
@@ -2885,17 +2572,16 @@ a.btn:active {
     flex-direction: column;
   }
 
-  /* chowamy desktop */
+  /* Desktop actions give way to the hamburger menu */
   .nav-actions--desktop {
     display: none;
   }
 
-  /* pokazujemy hamburger */
   .nav-hamburger {
     display: inline-flex;
   }
 
-  /* navbar bardziej kompaktowy */
+  /* Compact navbar */
   .navbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
