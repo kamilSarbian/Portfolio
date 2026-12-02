@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { scanSource } from "../scripts/check-secrets.mjs";
 
-const deploymentReportPath = "docs/DEPLOYMENT_REPORT.md";
+const deploymentReportPath = "docs/releases/v1.0.0/DEPLOYMENT_REPORT.md";
 const nordicHearthContentPath = "src/content/nordicHearth.js";
 const nordicHearthActionsUrlPrefix = [
   "https://github.com/kamilSarbian/",

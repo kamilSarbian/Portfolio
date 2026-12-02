@@ -35,7 +35,7 @@ const tokenPatterns = [
 const assignmentPattern =
   /["']?(api[_-]?key|access[_-]?token|auth[_-]?token|jwt[_-]?secret|client[_-]?secret|password)["']?(?:\s*:\s*[A-Za-z_][^=,\n]{0,40})?\s*[:=]\s*(["'])([^"'\r\n]+)\2/gi;
 const longTokenPattern = /\b[A-Za-z0-9+/_=-]{48,}\b/g;
-const deploymentReportPath = "docs/DEPLOYMENT_REPORT.md";
+const deploymentReportPath = "docs/releases/v1.0.0/DEPLOYMENT_REPORT.md";
 const verifiedPublicVercelDeploymentIds = new Set([
   ["4CNwGN8Q", "s9CrP2b2", "SHbFjMdrNYdW"].join(""),
   ["4YTfam1F", "TVqvoAYL", "caStfmdq2LDX"].join(""),
