@@ -4,9 +4,11 @@ import { useTranslation } from "react-i18next";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import RouteMeta from "./components/RouteMeta";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import { decodeHashTarget } from "./routeErrors";
 
 import "./App.css";
 
@@ -31,7 +33,7 @@ function RouteScroll() {
       return undefined;
     }
 
-    const targetId = decodeURIComponent(hash.slice(1));
+    const targetId = decodeHashTarget(hash);
     const timer = window.setTimeout(() => {
       const target = document.getElementById(targetId);
       if (!target) return;
@@ -69,6 +71,12 @@ export default function App() {
     i18n.changeLanguage(next);
   }
 
+  const routeFallback = (
+    <div className="card">
+      <p className="p" role="status">{t("routeLoading")}</p>
+    </div>
+  );
+
   return (
     <div className={`app ${theme}`}>
       <RouteMeta />
@@ -84,101 +92,98 @@ export default function App() {
       />
 
       <main className="container">
-        <Suspense
-          key={location.pathname}
-          fallback={
-            <div className="card">
-              <p className="p" role="status">{t("routeLoading")}</p>
-            </div>
-          }
-        >
-          <RouteScroll />
-          <Routes>
-            <Route
-              path="/"
-              element={<Home onGoProjects={() => goTo("/projects")} />}
-            />
+        {/* Keyed by path so a failed route recovers on navigation and each
+            route shows the loading fallback instead of the previous page. */}
+        <RouteErrorBoundary key={location.pathname}>
+          <Suspense fallback={routeFallback}>
+            <RouteScroll />
+            <Routes>
+              <Route
+                path="/"
+                element={<Home onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects"
-              element={
-                <Projects
-                  onOpenAuth={() => goTo("/projects/auth-api")}
-                  onOpenJarvis={() => goTo("/projects/jarvis-ai-environment")}
-                  onOpenJarvisArchitecture={() => goTo("/projects/jarvis-ai-environment#architecture")}
-                  onOpenNova={() => goTo("/projects/nova-market")}
-                  onOpenNordicHearth={() => goTo("/projects/nordic-hearth")}
-                  onOpenLiving={() => goTo("/projects/living-startpakke")}
-                  onOpenLivingPrototype={() => goTo("/projects/living-startpakke#prototype")}
-                  onOpenPwned={() => goTo("/projects/password-checker")}
-                  onOpenImageEditor={() => goTo("/projects/image-editor")}
-                  onOpenImageClassifier={() => goTo("/projects/image-classifier")}
-                  onOpenHandTracking={() => goTo("/projects/hand-tracking")}
-                />
-              }
-            />
+              <Route
+                path="/projects"
+                element={
+                  <Projects
+                    onOpenAuth={() => goTo("/projects/auth-api")}
+                    onOpenJarvis={() => goTo("/projects/jarvis-ai-environment")}
+                    onOpenJarvisArchitecture={() => goTo("/projects/jarvis-ai-environment#architecture")}
+                    onOpenNova={() => goTo("/projects/nova-market")}
+                    onOpenNordicHearth={() => goTo("/projects/nordic-hearth")}
+                    onOpenLiving={() => goTo("/projects/living-startpakke")}
+                    onOpenLivingPrototype={() => goTo("/projects/living-startpakke#prototype")}
+                    onOpenPwned={() => goTo("/projects/password-checker")}
+                    onOpenImageEditor={() => goTo("/projects/image-editor")}
+                    onOpenImageClassifier={() => goTo("/projects/image-classifier")}
+                    onOpenHandTracking={() => goTo("/projects/hand-tracking")}
+                  />
+                }
+              />
 
-            <Route
-              path="/projects/auth-api"
-              element={<ProjectAuth onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/auth-api"
+                element={<ProjectAuth onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/jarvis-ai-environment"
-              element={<ProjectJarvis onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/jarvis-ai-environment"
+                element={<ProjectJarvis onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/living-startpakke"
-              element={<ProjectLivingStartpakke onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/living-startpakke"
+                element={<ProjectLivingStartpakke onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/hospitality-wordpress"
-              element={<ProjectHospitalityWordpress />}
-            />
+              <Route
+                path="/projects/hospitality-wordpress"
+                element={<ProjectHospitalityWordpress />}
+              />
 
-            <Route
-              path="/projects/nova-market"
-              element={<ProjectNovaMarket onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/nova-market"
+                element={<ProjectNovaMarket onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/nordic-hearth"
-              element={<ProjectNordicHearth onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/nordic-hearth"
+                element={<ProjectNordicHearth onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/password-checker"
-              element={<ProjectPwned onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/password-checker"
+                element={<ProjectPwned onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/image-editor"
-              element={<ProjectImageEditor onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/image-editor"
+                element={<ProjectImageEditor onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/image-classifier"
-              element={<ProjectImageClassifier onGoProjects={() => goTo("/projects")} />}
-            />
+              <Route
+                path="/projects/image-classifier"
+                element={<ProjectImageClassifier onGoProjects={() => goTo("/projects")} />}
+              />
 
-            <Route
-              path="/projects/hand-tracking"
-              element={<ProjectHandTracking />}
-            />
+              <Route
+                path="/projects/hand-tracking"
+                element={<ProjectHandTracking />}
+              />
 
-            <Route
-              path="*"
-              element={
-                <NotFound
-                  onGoHome={() => goTo("/")}
-                  onGoProjects={() => goTo("/projects")}
-                />
-              }
-            />
-          </Routes>
-        </Suspense>
+              <Route
+                path="*"
+                element={
+                  <NotFound
+                    onGoHome={() => goTo("/")}
+                    onGoProjects={() => goTo("/projects")}
+                  />
+                }
+              />
+            </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
 
       <Footer />

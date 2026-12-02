@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { API } from "../api";
-import { getApiErrorMessage } from "../apiErrors";
+import { API, apiRequest } from "../api";
+import { getRequestErrorMessage } from "../apiErrors";
 import Button from "./Button";
+
+// The owner notification is delivered over SMTP before the API responds.
+const CONTACT_TIMEOUT_MS = 30_000;
 
 
 function countLinks(text) {
@@ -93,13 +96,10 @@ export default function ContactForm() {
     try {
       const lang = (i18n.language || "pl").slice(0, 2);
 
-      const res = await fetch(API.contact.send, {
+      await apiRequest(API.contact.send, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept-Language": lang
-        },
-        body: JSON.stringify({
+        headers: { "Accept-Language": lang },
+        json: {
           name: form.name.trim(),
           email: form.email.trim(),
           company: form.company.trim() || null,
@@ -107,21 +107,9 @@ export default function ContactForm() {
           website: form.website.trim() || null,
           ask_ai_direction: askAiDirection,
           lang
-        })
+        },
+        timeoutMs: CONTACT_TIMEOUT_MS,
       });
-
-      let data = null;
-      try {
-        data = await res.json();
-      } catch {
-        data = null;
-      }
-
-      if (!res.ok) {
-        throw new Error(
-          getApiErrorMessage(data, t, "contactForm.errors.sendFailed"),
-        );
-      }
 
       setStatus({
         type: "ok",
@@ -136,10 +124,7 @@ export default function ContactForm() {
     } catch (err) {
       setStatus({
         type: "err",
-        msg:
-          err instanceof TypeError
-            ? t("contactForm.errors.sendFailed")
-            : err?.message || t("contactForm.errors.sendFailed"),
+        msg: getRequestErrorMessage(err, t, "contactForm.errors.sendFailed"),
       });
     } finally {
       setLoading(false);

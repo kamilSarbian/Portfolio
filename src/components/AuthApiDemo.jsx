@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { API } from "../api";
-import { getApiErrorMessage } from "../apiErrors";
+import { API, apiRequest } from "../api";
+import { getRequestErrorMessage } from "../apiErrors";
 import Button from "./Button";
 import CopyTokenButton from "./CopyTokenButton";
 import JsonViewer from "./JsonViewer";
@@ -16,75 +16,28 @@ export default function AuthApiDemo() {
   const [token, setToken] = useState("");
   const [busy, setBusy] = useState(false);
   const [out, setOut] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
   const isLoggedIn = Boolean(token);
 
-  async function callJson(method, path, body, options = {}) {
-    const authToken = options.tokenOverride ?? token;
-
+  // Runs one API call and shows its JSON body, including error bodies, so the
+  // panel mirrors what the API docs describe. Returns the data or null.
+  async function run(url, options = {}) {
     setBusy(true);
-    setError("");
+    setError(null);
     setOut(null);
 
     try {
-      const res = await fetch(path, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-        },
-        body: body ? JSON.stringify(body) : undefined,
-      });
-
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok) {
-        throw new Error(getApiErrorMessage(data, t, "auth.error"));
-      }
-
-      setOut(data);
-
-      return data;
-    } catch (e) {
-      setError(
-        e instanceof TypeError ? t("auth.error") : e?.message || t("auth.error"),
-      );
-      return null;
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function loginRequest() {
-    setBusy(true);
-    setError("");
-    setOut(null);
-
-    try {
-      const form = new URLSearchParams();
-      form.append("username", email);
-      form.append("password", password);
-
-      const res = await fetch(API.auth.login, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: form.toString(),
-      });
-
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok) {
-        throw new Error(getApiErrorMessage(data, t, "auth.error"));
-      }
-
+      const data = await apiRequest(url, options);
       setOut(data);
       return data;
     } catch (e) {
-      setError(
-        e instanceof TypeError ? t("auth.error") : e?.message || t("auth.error"),
-      );
+      setOut(e.data ?? null);
+      setError({
+        message: getRequestErrorMessage(e, t, "auth.error"),
+        status: e.status || null,
+      });
+      // An expired or rejected token ends the demo session.
+      if (e.status === 401 && options.token) setToken("");
       return null;
     } finally {
       setBusy(false);
@@ -92,34 +45,34 @@ export default function AuthApiDemo() {
   }
 
   async function onRegister() {
-    await callJson("POST", API.auth.register, { email, password });
+    await run(API.auth.register, { method: "POST", json: { email, password } });
   }
 
   async function onLogin() {
-    const data = await loginRequest();
+    const data = await run(API.auth.login, {
+      method: "POST",
+      // OAuth2 password flow: the API expects form fields, not JSON.
+      body: new URLSearchParams({ username: email, password }),
+    });
 
     if (data?.access_token) {
-      const freshToken = data.access_token;
-      setToken(freshToken);
-
-      await callJson("GET", API.users.profile, null, {
-        tokenOverride: freshToken,
-      });
+      setToken(data.access_token);
+      await run(API.users.profile, { token: data.access_token });
     }
   }
 
   async function onProfile() {
-    await callJson("GET", API.users.profile);
+    await run(API.users.profile, { token });
   }
 
   async function onUsers() {
-    await callJson("GET", API.users.list);
+    await run(API.users.list, { token });
   }
 
   function onReset() {
     setToken("");
     setOut(null);
-    setError("");
+    setError(null);
     setEmail("demo@example.com");
     setPassword("Password123");
   }
@@ -191,7 +144,12 @@ export default function AuthApiDemo() {
         </div>
       </div>
 
-      {error ? <div className="result bad">{error}</div> : null}
+      {error ? (
+        <div className="result bad" role="alert">
+          {error.status ? `HTTP ${error.status}: ` : ""}
+          {error.message}
+        </div>
+      ) : null}
 
       <JsonViewer title={t("auth.response")} data={out} />
     </div>

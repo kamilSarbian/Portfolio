@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { API } from "../api";
-import { getApiErrorMessage } from "../apiErrors";
+import { API, apiRequest } from "../api";
+import { getRequestErrorMessage } from "../apiErrors";
 import { breachCountForSuffix, sha1Hex, splitSha1 } from "../passwordCheck";
 import Button from "./Button";
 import ResultBox from "./ResultBox";
@@ -34,28 +34,17 @@ export default function PasswordChecker() {
 
     setLoading(true);
     try {
-      const hash = await sha1Hex(password).catch(() => {
-        throw new Error(t("pwnedProject.checkFailed"));
-      });
-      const { prefix, suffix } = splitSha1(hash);
+      const { prefix, suffix } = splitSha1(await sha1Hex(password));
 
       // Only the 5-character prefix leaves the browser.
-      const res = await fetch(`${RANGE_URL}/${prefix}`);
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok) {
-        throw new Error(
-          getApiErrorMessage(data, t, "pwnedProject.checkFailed"),
-        );
-      }
+      const data = await apiRequest(`${RANGE_URL}/${prefix}`);
 
       const count = breachCountForSuffix(data, suffix);
       setResult({ found: count > 0, count });
     } catch (e) {
+      // Hashing failures (no Web Crypto) land on the generic "check failed" copy.
       setError(
-        e instanceof TypeError
-          ? t("pwnedProject.connectionError")
-          : e?.message || t("pwnedProject.connectionError"),
+        getRequestErrorMessage(e, t, "pwnedProject.checkFailed", "pwnedProject.connectionError"),
       );
     } finally {
       setLoading(false);

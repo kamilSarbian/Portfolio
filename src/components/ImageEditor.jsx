@@ -1,13 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { API } from "../api";
-import { getApiErrorMessage } from "../apiErrors";
+import { API, apiRequest } from "../api";
+import { getRequestErrorMessage } from "../apiErrors";
 import { ACCEPTED_IMAGE_TYPES, getImageFileErrorKey } from "../imageUpload";
 import Button from "./Button";
 
 const API_URL = API.image.process;
 const FILE_INPUT_ID = "image-editor-file";
+// Covers the backend's image worker queue wait plus processing time.
+const PROCESS_TIMEOUT_MS = 30_000;
+const PROCESS_DEBOUNCE_MS = 250;
 
 const SIZES = [
   { key: "S", label: "S (320px)" },
@@ -38,7 +41,6 @@ export default function ImageEditor() {
   const [resultBlob, setResultBlob] = useState(null);
 
   const abortRef = useRef(null);
-  const debounceRef = useRef(null);
 
   const originalUrl = useMemo(() => (file ? URL.createObjectURL(file) : ""), [file]);
   const resultUrl = useMemo(() => (resultBlob ? URL.createObjectURL(resultBlob) : ""), [resultBlob]);
@@ -56,6 +58,8 @@ export default function ImageEditor() {
   }, [resultUrl]);
 
   function onPick(e) {
+    // A result for the previous file must not land on the new one.
+    abortRef.current?.abort();
     setError("");
     setResultBlob(null);
     const nextFile = e.target.files?.[0] || null;
@@ -72,56 +76,51 @@ export default function ImageEditor() {
     setRotate(0);
   }
 
-  const callApi = useCallback(async (signal) => {
-    if (!file) return;
-
-    const fd = new FormData();
-    fd.append("file", file);
-    fd.append("size", size);
-    fd.append("grayscale", String(grayscale));
-    fd.append("rotate", String(rotate));
-
-    const res = await fetch(API_URL, { method: "POST", body: fd, signal });
-    if (!res.ok) {
-      const data = await res.json().catch(() => null);
-      throw new Error(getApiErrorMessage(data, t, "imageEditor.unknownError"));
-    }
-
-    const blob = await res.blob();
-    setResultBlob(blob);
-  }, [file, grayscale, rotate, size, t]);
+  // Abort an in-flight request when the editor unmounts.
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   useEffect(() => {
-    if (!file) return;
+    if (!file) return undefined;
 
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-
-    debounceRef.current = setTimeout(async () => {
-      if (abortRef.current) abortRef.current.abort();
+    const timer = setTimeout(async () => {
+      abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
+
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("size", size);
+      fd.append("grayscale", String(grayscale));
+      fd.append("rotate", String(rotate));
 
       setError("");
       setBusy(true);
       try {
-        await callApi(controller.signal);
+        const blob = await apiRequest(API_URL, {
+          method: "POST",
+          body: fd,
+          signal: controller.signal,
+          timeoutMs: PROCESS_TIMEOUT_MS,
+          responseType: "blob",
+        });
+        if (!controller.signal.aborted) setResultBlob(blob);
       } catch (e) {
-        if (e?.name !== "AbortError") {
+        if (e.kind !== "aborted") {
           setError(
-            e instanceof TypeError
-              ? t("imageEditor.connectionError")
-              : e?.message || t("imageEditor.unknownError"),
+            getRequestErrorMessage(e, t, "imageEditor.unknownError", "imageEditor.connectionError"),
           );
         }
       } finally {
-        setBusy(false);
+        // A newer request owns the busy flag once this one has been superseded.
+        if (abortRef.current === controller) {
+          abortRef.current = null;
+          setBusy(false);
+        }
       }
-    }, 250);
+    }, PROCESS_DEBOUNCE_MS);
 
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, [callApi, file, t]);
+    return () => clearTimeout(timer);
+  }, [file, grayscale, rotate, size, t]);
 
   function download() {
     if (!resultBlob) return;
