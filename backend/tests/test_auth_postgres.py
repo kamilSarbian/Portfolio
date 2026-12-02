@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from models.user import User
 from routers.auth import router as auth_router
 from routers.users import router as users_router
+from services import user_service
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -260,6 +261,18 @@ def test_admin_can_list_users(client, db_session):
     assert response.status_code == 200
     emails = [user["email"] for user in response.json()["users"]]
     assert emails == [USER_EMAIL, ADMIN_EMAIL]
+
+
+def test_concurrent_duplicate_registration_returns_409_not_500(client, monkeypatch):
+    assert _register(client).status_code == 201
+    # Simulate a second request that passed the existence check before the first
+    # insert was committed, so only the database unique index can stop it.
+    monkeypatch.setattr(user_service, "get_user_by_email", lambda _db, _email: None)
+
+    response = _register(client)
+
+    assert response.status_code == 409
+    assert response.json()["error_code"] == "user_already_exists"
 
 
 def test_previous_tests_left_no_rows_behind(db_session):

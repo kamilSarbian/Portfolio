@@ -4,7 +4,16 @@ from core.errors import ApiError, ErrorCode
 from core.security import hash_password, verify_password
 from fastapi import status
 from models.user import User
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+
+
+def _email_already_registered() -> ApiError:
+    return ApiError(
+        status_code=status.HTTP_409_CONFLICT,
+        error_code=ErrorCode.USER_ALREADY_EXISTS,
+        detail="Email already registered",
+    )
 
 
 def get_user_by_email(db: Session, email: str) -> User | None:
@@ -16,13 +25,8 @@ def get_user_by_email(db: Session, email: str) -> User | None:
 def create_user(db: Session, *, email: str, password: str, role: str = "user") -> User:
     """Create and persist a user with a securely hashed password."""
 
-    existing = get_user_by_email(db, email)
-    if existing:
-        raise ApiError(
-            status_code=status.HTTP_409_CONFLICT,
-            error_code=ErrorCode.USER_ALREADY_EXISTS,
-            detail="Email already registered",
-        )
+    if get_user_by_email(db, email):
+        raise _email_already_registered()
 
     user = User(
         email=email,
@@ -31,7 +35,13 @@ def create_user(db: Session, *, email: str, password: str, role: str = "user") -
         is_active=True,
     )
     db.add(user)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        # Another request registered the same email between the check above and
+        # this insert; the unique index is the final guard.
+        db.rollback()
+        raise _email_already_registered() from exc
     db.refresh(user)
     return user
 
