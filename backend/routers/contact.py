@@ -10,28 +10,12 @@ from services.email_service import (
     send_contact_follow_up,
     send_owner_contact_email,
 )
+from services.language import resolve_language
 
 router = APIRouter(
     prefix="/backend/contact", tags=["contact"], dependencies=[Depends(contact_rate_limit)]
 )
 logger = logging.getLogger(__name__)
-
-SUPPORTED_LANGS = {"pl", "en", "no"}
-
-
-def _normalize_lang(payload_lang: str | None, accept_language: str | None) -> str:
-    if payload_lang and payload_lang.lower()[:2] in SUPPORTED_LANGS:
-        return payload_lang.lower()[:2]
-
-    if accept_language:
-        token = accept_language.split(",")[0].strip().lower()
-        base = token.split("-")[0]
-        if base in SUPPORTED_LANGS:
-            return base
-        if base == "nb":
-            return "no"
-
-    return "en"
 
 
 @router.post(
@@ -69,7 +53,7 @@ def send_contact(payload: ContactIn, bg: BackgroundTasks, request: Request) -> d
         return {"ok": True}
 
     try:
-        lang = _normalize_lang(payload.lang, request.headers.get("accept-language"))
+        lang = resolve_language(payload.lang, request.headers.get("accept-language"))
         send_owner_contact_email(
             payload.name,
             payload.email,

@@ -5,10 +5,9 @@ from email.message import EmailMessage
 
 from core.config import settings
 from services.jarvis_service import get_ai_technical_direction
+from services.language import DEFAULT_LANGUAGE, normalize_language
 
 logger = logging.getLogger(__name__)
-
-SUPPORTED_LANGS = {"pl", "en", "no"}
 
 
 class ContactEmailError(RuntimeError):
@@ -21,15 +20,6 @@ class EmailConfigurationError(ContactEmailError):
 
 class OwnerEmailDeliveryError(ContactEmailError):
     """Raised when the owner notification is not accepted by SMTP."""
-
-
-def _pick_lang(lang: str | None) -> str:
-    if not lang:
-        return "en"
-    base = lang.lower().strip()[:2]
-    if base == "nb":
-        return "no"
-    return base if base in SUPPORTED_LANGS else "en"
 
 
 _SIGNATURE = (
@@ -89,7 +79,7 @@ def validate_email_configuration() -> None:
         EmailConfigurationError: If email delivery is disabled or required settings are missing.
     """
 
-    if not getattr(settings, "email_enabled", True):
+    if not settings.email_enabled:
         raise EmailConfigurationError("Email delivery is disabled.")
 
     if not settings.smtp_host or not settings.smtp_user or not settings.smtp_password:
@@ -139,7 +129,7 @@ def send_owner_contact_email(
 
     validate_email_configuration()
 
-    from_addr = (getattr(settings, "smtp_from", None) or settings.smtp_user).strip()
+    from_addr = (settings.smtp_from or settings.smtp_user).strip()
     owner_addr = (settings.owner_email or "").strip()
     sender_addr = email.strip()
 
@@ -194,10 +184,10 @@ def send_contact_follow_up(
         logger.exception("Contact follow-up email configuration is unavailable.")
         return
 
-    from_addr = (getattr(settings, "smtp_from", None) or settings.smtp_user).strip()
+    from_addr = (settings.smtp_from or settings.smtp_user).strip()
     owner_addr = (settings.owner_email or "").strip()
     sender_addr = email.strip()
-    chosen = _pick_lang(lang)
+    chosen = normalize_language(lang) or DEFAULT_LANGUAGE
     tpl = AUTORESPONDER_TEMPLATES[chosen]
 
     try:

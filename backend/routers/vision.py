@@ -6,6 +6,7 @@ from core.concurrency import BoundedWorkers, WorkerBusyError
 from core.config import settings
 from core.errors import ApiError, ErrorCode
 from core.rate_limit import upload_rate_limit
+from core.uploads import read_validated_image
 from fastapi import APIRouter, Depends, File, Query, UploadFile
 from schemas.common import ErrorResponse
 from schemas.ml import (
@@ -16,7 +17,6 @@ from schemas.ml import (
 )
 from services.clip_classifier import get_classifier
 from services.image_safety import InvalidImageError
-from services.upload_service import UploadTooLargeError, read_upload_limited
 from services.vision_taxonomy import SMART_CLASSIFY_LABELS, example_presets
 
 router = APIRouter(prefix="/backend/ml", tags=["ml"], dependencies=[Depends(upload_rate_limit)])
@@ -131,21 +131,7 @@ async def classify_image(
             detail="Missing file field.",
         )
 
-    if up.content_type not in settings.allowed_mime:
-        raise ApiError(
-            status_code=415,
-            error_code=ErrorCode.UNSUPPORTED_FILE_TYPE,
-            detail="Unsupported file type.",
-        )
-
-    try:
-        data = await read_upload_limited(up, settings.max_upload_mb * 1024 * 1024)
-    except UploadTooLargeError as exc:
-        raise ApiError(
-            status_code=413,
-            error_code=ErrorCode.FILE_TOO_LARGE,
-            detail="File too large.",
-        ) from exc
+    data = await read_validated_image(up)
 
     if not data:
         raise ApiError(
