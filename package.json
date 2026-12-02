@@ -22,7 +22,7 @@
     "check": "npm run lint && npm run check:json && npm run check:i18n && npm run check:i18n:unused && npm run check:seo && npm run check:links && npm run check:secrets && npm run check:documents && npm run test:frontend && npm run build && npm run test:route-html && npm run check:bundle"
   },
   "dependencies": {
-    "i18next": "^25.8.0",
+    "i18next": "^26.7.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-i18next": "^16.5.3",
