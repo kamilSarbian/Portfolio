@@ -1,20 +1,27 @@
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime, timedelta
 
+import bcrypt
 import jwt
 from fastapi import Depends, status
 from fastapi.security import OAuth2PasswordBearer
 from models.user import User
-from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 
 from .config import settings
 from .db import get_db
 from .errors import ApiError, ErrorCode
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/backend/auth/login")
+
+# Same cost and "2b" format passlib produced, so new and existing hashes match.
+BCRYPT_ROUNDS = 12
+BCRYPT_MAX_PASSWORD_BYTES = 72
+# The Rust bcrypt backend panics (BaseException) on some malformed hashes instead of
+# raising ValueError, so the format is checked before calling it.
+_BCRYPT_HASH_PATTERN = re.compile(r"\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}")
 
 
 def _require_jwt_secret() -> str:
@@ -23,16 +30,41 @@ def _require_jwt_secret() -> str:
     return settings.jwt_secret
 
 
-def hash_password(password: str) -> str:
-    """Hash a plaintext password using the configured password context."""
+def password_fits_bcrypt(password: str) -> bool:
+    """Return whether bcrypt can use the whole password (at most 72 UTF-8 bytes)."""
 
-    return pwd_context.hash(password)
+    return len(password.encode("utf-8")) <= BCRYPT_MAX_PASSWORD_BYTES
+
+
+def hash_password(password: str) -> str:
+    """Hash a plaintext password with bcrypt.
+
+    Raises:
+        ValueError: If the password is longer than bcrypt's 72-byte input limit.
+    """
+
+    if not password_fits_bcrypt(password):
+        raise ValueError("Password exceeds bcrypt's 72-byte input limit.")
+    salt = bcrypt.gensalt(rounds=BCRYPT_ROUNDS)
+    return bcrypt.hashpw(password.encode("utf-8"), salt).decode("ascii")
 
 
 def verify_password(password: str, hashed: str) -> bool:
-    """Verify a plaintext password against a stored hash."""
+    """Verify a plaintext password against a stored bcrypt hash.
 
-    return pwd_context.verify(password, hashed)
+    The previous passlib implementation silently used only the first 72 bytes of
+    a password, so the input is truncated the same way to keep those accounts
+    working. Malformed hashes never verify.
+    """
+
+    if not _BCRYPT_HASH_PATTERN.fullmatch(hashed or ""):
+        return False
+
+    candidate = password.encode("utf-8")[:BCRYPT_MAX_PASSWORD_BYTES]
+    try:
+        return bcrypt.checkpw(candidate, hashed.encode("ascii"))
+    except ValueError:
+        return False
 
 
 def create_access_token(*, sub: str, role: str, expires_minutes: int | None = None) -> str:
