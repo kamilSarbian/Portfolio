@@ -1,11 +1,13 @@
 # Portfolio v1.0.0 Deployment Report
 
+> Archived release record. It describes the v1.0.0 deployment of 2026-07-24, not the current state; for example, the password checker has since moved to the `/backend/password/range/{prefix}` endpoint, so the `password_required` check below no longer applies. Commit hashes refer to the current repository history.
+
 ## Release
 
 - **Deployment date:** 2026-07-24
 - **Environment:** Production
 - **Production URL:** https://kamilsarbian.dev
-- **Release application commit:** `60574b282461b83af7c7ae56de0009ca8f0a3b47`
+- **Release application commit:** `e1ec9684452ea831f863fe9420cde4507eb49315` (tag `v1.0.0`)
 - **Release commit message:** `docs: add final QA report`
 - **Deployment provider:** Vercel
 - **Deployment status:** Successful
@@ -16,7 +18,7 @@ GitHub reported a successful Vercel deployment for the release commit. The repos
 
 ## Rollback Reference
 
-- **Previous verified commit:** `75b4ff0df9c816d49325c3ef5682ec9644ce65b0`
+- **Previous verified commit:** `a4bfd3d99894597df41e54ca9a0f3d900e5600cd`
 - **Previous commit message:** `test: add final portfolio QA checks`
 - **Previous Vercel deployment:** https://vercel.com/kamilsarbians-projects/portfolio/4YTfam1FTVqvoAYLcaStfmdq2LDX
 - **Previous deployment identifier:** `4YTfam1FTVqvoAYLcaStfmdq2LDX`

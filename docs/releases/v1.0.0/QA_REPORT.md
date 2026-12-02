@@ -1,9 +1,11 @@
 # Final Portfolio QA Report
 
+> Archived release record for v1.0.0 (2026-07-24). Counts and checks describe that release, not the current state. Commit hashes refer to the current repository history.
+
 ## Summary
 
 - **QA date:** 2026-07-24
-- **Commit tested:** `75b4ff0df9c816d49325c3ef5682ec9644ce65b0`
+- **Commit tested:** `a4bfd3d99894597df41e54ca9a0f3d900e5600cd`
 - **Final status:** Passed
 - **Scope:** Stage 7A automated checks and Stage 7B manual browser QA
 
