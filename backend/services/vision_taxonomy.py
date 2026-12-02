@@ -468,3 +468,93 @@ SMART_LABELS = [
     "Fence",
     "Barrier",
 ]
+
+# The smart classification mode uses the first 250 labels.
+SMART_CLASSIFY_LABELS = SMART_LABELS[:250]
+
+# Curated manual-mode presets offered by GET /backend/ml/examples.
+EXAMPLE_PRESETS = [
+    {
+        "id": "travel",
+        "name": "Travel / City",
+        "labels": [
+            "city",
+            "street",
+            "bridge",
+            "harbor",
+            "museum",
+            "monument",
+            "statue",
+            "building",
+            "restaurant",
+            "park",
+            "night",
+            "sunset",
+            "hotel",
+            "tower",
+            "church",
+            "beach",
+            "mountain",
+            "market",
+        ],
+    },
+    {
+        "id": "pets",
+        "name": "Pets",
+        "labels": [
+            "cat",
+            "dog",
+            "rabbit",
+            "bird",
+            "hamster",
+            "parrot",
+            "kitten",
+            "puppy",
+            "pet",
+            "animal",
+        ],
+    },
+    {
+        "id": "food",
+        "name": "Food / Drink",
+        "labels": [
+            "food",
+            "meal",
+            "dessert",
+            "coffee",
+            "tea",
+            "pizza",
+            "burger",
+            "salad",
+            "cake",
+            "fruit",
+        ],
+    },
+    {
+        "id": "nature",
+        "name": "Nature / Landscape",
+        "labels": [
+            "forest",
+            "mountain",
+            "river",
+            "waterfall",
+            "ocean",
+            "beach",
+            "lake",
+            "sunset",
+            "snow",
+            "landscape",
+        ],
+    },
+]
+
+
+def example_presets() -> list[dict[str, object]]:
+    """Return the smart-mode preset followed by the curated manual presets."""
+
+    smart = {
+        "id": "smart",
+        "name": f"Smart ({len(SMART_CLASSIFY_LABELS)} labels)",
+        "labels": SMART_CLASSIFY_LABELS,
+    }
+    return [smart, *EXAMPLE_PRESETS]
