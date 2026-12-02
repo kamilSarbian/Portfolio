@@ -29,24 +29,21 @@ Thumbs.db
 # Python
 venv/
 .venv/
-backend/venv/
-api/venv/
 __pycache__/
 *.py[cod]
 *.pyo
-.python-version
 .pytest_cache/
 pytest-cache-files-*/
-backend/pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
 
-# Environments
+# Environments (patterns without a slash apply in every directory)
 .env
 .env.*
 !.env.example
-backend/.env
-api/.env
+
+# Local AI tooling
+.agents/
 
 # Databases
 *.db
