@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
-from pydantic import AliasChoices, Field
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 API_DIR = Path(__file__).resolve().parents[1]
@@ -53,8 +54,11 @@ class Settings(BaseSettings):
     clip_device: str = "cpu"
 
     database_url: str = "postgresql+psycopg2://postgres:postgres@127.0.0.1:5432/portfolio"
-    jwt_secret: str = ""
-    jwt_alg: str = "HS256"
+    # Required: the app refuses to start without a signing key of at least 32
+    # characters instead of failing on the first login.
+    jwt_secret: SecretStr = Field(min_length=32)
+    # HMAC only; the server, never the token header, decides the algorithm.
+    jwt_alg: Literal["HS256", "HS384", "HS512"] = "HS256"
     access_token_expire_min: int = 60
 
     # Lightweight in-memory rate limiting for demo/public endpoints.
