@@ -1,3 +1,4 @@
+import hashlib
 from types import SimpleNamespace
 
 import httpx
@@ -20,11 +21,11 @@ RealAsyncClient = httpx.AsyncClient
 def hibp(monkeypatch) -> SimpleNamespace:
     """Replace outbound HIBP calls with an in-memory transport."""
 
-    state = SimpleNamespace(calls=[], status=200)
+    state = SimpleNamespace(calls=[], status=200, body=RANGE_BODY)
 
     def handler(request: httpx.Request) -> httpx.Response:
         state.calls.append(request)
-        return httpx.Response(state.status, text=RANGE_BODY)
+        return httpx.Response(state.status, text=state.body)
 
     transport = httpx.MockTransport(handler)
     monkeypatch.setattr(
@@ -75,11 +76,15 @@ def test_range_maps_upstream_failure_to_hibp_unavailable(hibp):
 
 
 def test_deprecated_check_endpoint_still_works_until_the_frontend_switches(hibp):
-    response = TestClient(_app()).post("/backend/password/check", json={"password": "password"})
+    sample = "password123"  # recognised placeholder for the repository secret scan
+    digest = hashlib.sha1(sample.encode()).hexdigest().upper()
+    hibp.body = f"{digest[5:]}:42\r\n{PADDING_SUFFIX}:0\r\n"
+
+    response = TestClient(_app()).post("/backend/password/check", json={"password": sample})
 
     assert response.status_code == 200
-    assert response.json() == {"found": True, "count": 3861493}
-    assert hibp.calls[0].url.path == "/range/5BAA6"
+    assert response.json() == {"found": True, "count": 42}
+    assert hibp.calls[0].url.path == f"/range/{digest[:5]}"
 
 
 def test_check_endpoint_is_marked_deprecated_in_openapi():
