@@ -7,7 +7,6 @@ httpx==0.28.1
 
 pydantic[email]>=2.0
 pydantic-settings>=2.0
-python-dotenv
 
 SQLAlchemy==2.0.51
 alembic==1.18.5
@@ -17,11 +16,6 @@ PyJWT[crypto]==2.15.0
 
 bcrypt==4.0.1
 
+# open_clip_torch brings in torchvision, ftfy, regex, and tqdm itself.
 torch
-torchvision
 open_clip_torch
-ftfy
-regex
-tqdm
-
-pytest==9.1.1

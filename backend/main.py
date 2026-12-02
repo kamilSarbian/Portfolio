@@ -29,13 +29,16 @@ OPENAPI_TAGS = [
 ]
 
 
+APP_VERSION = "1.0.0"
+
+
 class _UTF8JSONResponse(JSONResponse):
     media_type = "application/json; charset=utf-8"
 
 
 app = FastAPI(
     title="Portfolio API",
-    version="1.0.0",
+    version=APP_VERSION,
     summary="Backend portfolio API built with FastAPI, PostgreSQL, JWT auth, image processing, and ML.",
     description=(
         "A portfolio backend demonstrating production-style API design with FastAPI, "
@@ -115,4 +118,4 @@ def health() -> dict[str, bool]:
 def version() -> dict[str, str]:
     """Return the public service identifier and version."""
 
-    return {"service": "portfolio-api", "version": "1.0.0"}
+    return {"service": "portfolio-api", "version": APP_VERSION}

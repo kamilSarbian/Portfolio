@@ -308,7 +308,7 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Install development and security-audit tools with `pip install -r requirements-dev.txt` when contributing to the backend.
+Install the test, lint, and security-audit tools with `pip install -r requirements-dev.txt` when contributing to the backend; `requirements.txt` holds only runtime dependencies.
 
 Create `backend/.env` from `backend/.env.example` and configure:
 
