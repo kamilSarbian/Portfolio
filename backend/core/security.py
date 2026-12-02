@@ -8,6 +8,7 @@ import jwt
 from fastapi import Depends, status
 from fastapi.security import OAuth2PasswordBearer
 from models.user import User
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .config import settings
@@ -118,7 +119,7 @@ def get_current_user(
     except jwt.InvalidTokenError as exc:
         raise cred_exc from exc
 
-    user = db.query(User).filter(User.email == sub).first()
+    user = db.scalar(select(User).where(User.email == sub))
     if not user or not user.is_active:
         raise cred_exc
 
