@@ -1,20 +1,8 @@
 import { useTranslation } from "react-i18next";
 
 import Card from "../components/Card";
-
-function asArray(value) {
-  return Array.isArray(value) ? value : [];
-}
-
-function TextList({ items }) {
-  return (
-    <ul>
-      {asArray(items).map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
+import TextList from "../components/TextList";
+import { asArray } from "../utils/asArray";
 
 function ContentCards({ items }) {
   return (

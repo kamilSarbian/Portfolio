@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { API_DOCS_URL, CONTACT_EMAIL, GITHUB_PROFILE_URL, LINKEDIN_URL } from "../content/links";
+
 const icons = {
   email: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -31,12 +33,12 @@ export default function Footer() {
       <div>{t("home.footer.location")}</div>
 
       <nav className="footer-links" aria-label={t("home.footer.linksLabel")}>
-        <a className="footer-icon-link" href="mailto:sarbian.kamil@gmail.com" aria-label={t("home.email")}>
+        <a className="footer-icon-link" href={`mailto:${CONTACT_EMAIL}`} aria-label={t("home.email")}>
           {icons.email}
         </a>
         <a
           className="footer-icon-link"
-          href="https://github.com/kamilSarbian"
+          href={GITHUB_PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("home.github")}
@@ -45,7 +47,7 @@ export default function Footer() {
         </a>
         <a
           className="footer-icon-link"
-          href="https://www.linkedin.com/in/kamil-sarbian/"
+          href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("home.linkedin")}
@@ -54,7 +56,7 @@ export default function Footer() {
         </a>
         <a
           className="footer-icon-link"
-          href="https://api.kamilsarbian.dev/docs"
+          href={API_DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("projects.apiDocs")}

@@ -7,10 +7,9 @@ const NUMBER_LOCALES = {
   nb: "nb-NO",
 };
 
-export default function ResultBox({ result, error }) {
+export default function ResultBox({ result }) {
   const { t, i18n } = useTranslation();
 
-  if (error) return <div className="result bad">{error}</div>;
   if (!result) return null;
 
   const found = Boolean(result.found);

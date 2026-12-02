@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import Card from "../components/Card";
+import TextList from "../components/TextList";
 import { NORDIC_HEARTH_IMAGES, NORDIC_HEARTH_LINKS } from "../content/nordicHearth";
 
 function ProjectLinks() {
@@ -74,9 +75,7 @@ export default function ProjectNordicHearth({ onGoProjects }) {
             <section className="nova-section">
               <h2>{copy.explore.title}</h2>
               <p>{copy.explore.body}</p>
-              <ul>
-                {copy.explore.items.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+              <TextList items={copy.explore.items} />
             </section>
 
             <div className="nova-two-column">
@@ -84,9 +83,7 @@ export default function ProjectNordicHearth({ onGoProjects }) {
                 <section className="nova-section" key={section.title}>
                   <h2>{section.title}</h2>
                   <p>{section.body}</p>
-                  <ul>
-                    {section.items.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
+                  <TextList items={section.items} />
                 </section>
               ))}
             </div>

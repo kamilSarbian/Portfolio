@@ -2,8 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
-
-const REPOSITORY_URL = "https://github.com/kamilSarbian/Hand-Tracking-Project";
+import { HAND_TRACKING_REPOSITORY_URL } from "../content/links";
 
 export default function ProjectHandTracking() {
   const { t } = useTranslation();
@@ -47,7 +46,7 @@ export default function ProjectHandTracking() {
             <nav className="project-detail-links" aria-label={t("projects.linksLabel")}>
               <Link to="/projects">{t("projects.backToCaseStudies")}</Link>
               <span aria-hidden="true">|</span>
-              <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">
+              <a href={HAND_TRACKING_REPOSITORY_URL} target="_blank" rel="noreferrer">
                 {t("projects.github")}
               </a>
             </nav>

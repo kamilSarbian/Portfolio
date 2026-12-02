@@ -1,6 +1,7 @@
 import Card from "../components/Card";
 import Button from "../components/Button";
 import ContactForm from "../components/ContactForm";
+import { CONTACT_EMAIL, GITHUB_PROFILE_URL, LINKEDIN_URL } from "../content/links";
 import { useTranslation } from "react-i18next";
 
 const STACK_ROWS = [
@@ -124,13 +125,13 @@ export default function Home({ onGoProjects }) {
                 <ul className="contact-list">
                   <li>
                     <strong>{t("home.email")}:</strong>{" "}
-                    <a href="mailto:sarbian.kamil@gmail.com">sarbian.kamil@gmail.com</a>
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                   </li>
 
                   <li>
                     <strong>{t("home.github")}:</strong>{" "}
                     <a
-                      href="https://github.com/kamilSarbian"
+                      href={GITHUB_PROFILE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -141,7 +142,7 @@ export default function Home({ onGoProjects }) {
                   <li>
                     <strong>{t("home.linkedin")}:</strong>{" "}
                     <a
-                      href="https://www.linkedin.com/in/kamil-sarbian/"
+                      href={LINKEDIN_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
