@@ -10,8 +10,6 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import { decodeHashTarget } from "./routeErrors";
 
-import "./App.css";
-
 const Projects = lazy(() => import("./pages/Projects"));
 const ProjectPwned = lazy(() => import("./pages/ProjectPwned"));
 const ProjectImageEditor = lazy(() => import("./pages/ProjectImageEditor"));
