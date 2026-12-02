@@ -1,27 +1,26 @@
 from __future__ import annotations
 
-from collections.abc import Generator
+from collections.abc import Iterator
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import settings
 
-Base = declarative_base()
+
+class Base(DeclarativeBase):
+    """Declarative base class for all ORM models."""
+
 
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
 )
 
-SessionLocal = sessionmaker(
-    bind=engine,
-    autocommit=False,
-    autoflush=False,
-)
+SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 
-def get_db() -> Generator:
+def get_db() -> Iterator[Session]:
     """Yield a database session and close it after the request."""
 
     db = SessionLocal()

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from core.db import get_db
+from core.errors import ApiError, ErrorCode
 from core.rate_limit import auth_rate_limit
 from core.security import create_access_token
 from fastapi import APIRouter, Depends, status
@@ -8,7 +9,12 @@ from fastapi.security import OAuth2PasswordRequestForm
 from models.user import User
 from schemas.common import ErrorResponse
 from schemas.user import RegisterRequest, TokenResponse, UserOut
-from services.user_service import authenticate_user, create_user
+from services.user_service import (
+    InvalidCredentialsError,
+    UserAlreadyExistsError,
+    authenticate_user,
+    create_user,
+)
 from sqlalchemy.orm import Session
 
 router = APIRouter(prefix="/backend/auth", tags=["auth"], dependencies=[Depends(auth_rate_limit)])
@@ -29,8 +35,14 @@ router = APIRouter(prefix="/backend/auth", tags=["auth"], dependencies=[Depends(
 def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> User:
     """Register a standard user account with a securely hashed password."""
 
-    user = create_user(db, email=payload.email, password=payload.password, role="user")
-    return user
+    try:
+        return create_user(db, email=payload.email, password=payload.password, role="user")
+    except UserAlreadyExistsError as exc:
+        raise ApiError(
+            status_code=status.HTTP_409_CONFLICT,
+            error_code=ErrorCode.USER_ALREADY_EXISTS,
+            detail="Email already registered",
+        ) from exc
 
 
 @router.post(
@@ -50,6 +62,13 @@ def login(
 ) -> TokenResponse:
     """Authenticate a user and return a signed bearer token."""
 
-    user = authenticate_user(db, email=form_data.username, password=form_data.password)
+    try:
+        user = authenticate_user(db, email=form_data.username, password=form_data.password)
+    except InvalidCredentialsError as exc:
+        raise ApiError(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            error_code=ErrorCode.INVALID_CREDENTIALS,
+            detail="Invalid credentials",
+        ) from exc
     token = create_access_token(sub=user.email, role=user.role)
     return TokenResponse(access_token=token)
