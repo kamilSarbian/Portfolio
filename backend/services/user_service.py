@@ -4,8 +4,15 @@ from core.errors import ApiError, ErrorCode
 from core.security import hash_password, verify_password
 from fastapi import status
 from models.user import User
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+
+
+def normalize_email(email: str) -> str:
+    """Return the canonical form used to store and look up email addresses."""
+
+    return email.strip().lower()
 
 
 def _email_already_registered() -> ApiError:
@@ -17,9 +24,13 @@ def _email_already_registered() -> ApiError:
 
 
 def get_user_by_email(db: Session, email: str) -> User | None:
-    """Return a user by email address when present."""
+    """Return a user by email address, ignoring case and surrounding spaces.
 
-    return db.query(User).filter(User.email == email).first()
+    Comparing lower-cased values also finds accounts stored before addresses
+    were normalized, so no data migration is needed.
+    """
+
+    return db.query(User).filter(func.lower(User.email) == normalize_email(email)).first()
 
 
 def create_user(db: Session, *, email: str, password: str, role: str = "user") -> User:
@@ -29,7 +40,7 @@ def create_user(db: Session, *, email: str, password: str, role: str = "user") -
         raise _email_already_registered()
 
     user = User(
-        email=email,
+        email=normalize_email(email),
         hashed_password=hash_password(password),
         role=role,
         is_active=True,
