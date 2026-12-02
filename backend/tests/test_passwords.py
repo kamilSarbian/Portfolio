@@ -1,4 +1,3 @@
-import hashlib
 from types import SimpleNamespace
 
 import httpx
@@ -75,23 +74,16 @@ def test_range_maps_upstream_failure_to_hibp_unavailable(hibp):
     assert response.json()["error_code"] == "hibp_unavailable"
 
 
-def test_deprecated_check_endpoint_still_works_until_the_frontend_switches(hibp):
-    sample = "password123"  # recognised placeholder for the repository secret scan
-    digest = hashlib.sha1(sample.encode()).hexdigest().upper()
-    hibp.body = f"{digest[5:]}:42\r\n{PADDING_SUFFIX}:0\r\n"
+def test_plaintext_check_endpoint_has_been_removed(hibp):
+    app = _app()
 
-    response = TestClient(_app()).post("/backend/password/check", json={"password": sample})
+    # "password123" is a recognised placeholder for the repository secret scan.
+    response = TestClient(app).post("/backend/password/check", json={"password": "password123"})
 
-    assert response.status_code == 200
-    assert response.json() == {"found": True, "count": 42}
-    assert hibp.calls[0].url.path == f"/range/{digest[:5]}"
-
-
-def test_check_endpoint_is_marked_deprecated_in_openapi():
-    paths = _app().openapi()["paths"]
-
-    assert paths["/backend/password/check"]["post"]["deprecated"] is True
-    assert "deprecated" not in paths["/backend/password/range/{prefix}"]["get"]
+    assert response.status_code == 404
+    assert response.json()["error_code"] == "not_found"
+    assert hibp.calls == []
+    assert "/backend/password/check" not in app.openapi()["paths"]
 
 
 def test_parse_range_body_normalizes_and_skips_malformed_lines():

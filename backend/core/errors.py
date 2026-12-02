@@ -27,7 +27,6 @@ class ErrorCode(StrEnum):
     LABELS_LIMIT_EXCEEDED = "labels_limit_exceeded"
     IMAGE_CLASSIFICATION_FAILED = "image_classification_failed"
     SERVER_BUSY = "server_busy"
-    PASSWORD_REQUIRED = "password_required"
     HIBP_UNAVAILABLE = "hibp_unavailable"
     EMAIL_SERVICE_UNAVAILABLE = "email_service_unavailable"
     RATE_LIMIT_EXCEEDED = "rate_limit_exceeded"

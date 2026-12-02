@@ -94,7 +94,6 @@
     "labelsLimitExceeded": "Use at most 50 labels, each up to 64 characters.",
     "serverBusy": "The server is busy right now. Please try again in a moment.",
     "imageClassificationFailed": "The image could not be classified.",
-    "passwordRequired": "Enter a password.",
     "hibpUnavailable": "The password breach service is temporarily unavailable.",
     "emailServiceUnavailable": "The email service is temporarily unavailable. Please try again later.",
     "rateLimitExceeded": "Too many requests. Please try again later.",
@@ -948,9 +947,9 @@
   },
   "pwnedProject": {
     "title": "Pwned Password Check",
-    "desc": "Check whether a password has appeared in data breaches. The backend uses the k-Anonymity method with Have I Been Pwned, so the full password is never sent.",
+    "desc": "Check whether a password has appeared in data breaches. Your browser hashes the password and sends only the first 5 characters of the hash, so neither the password nor its full hash leaves your device.",
     "arch": "Architecture",
-    "archDesc": "The backend exposes an API endpoint that accepts a password, generates its SHA-1 hash, and communicates with the HaveIBeenPwned API to check whether the password has appeared in data breaches.",
+    "archDesc": "The browser computes the SHA-1 hash of the password with the Web Crypto API and sends only its first 5 characters to a FastAPI endpoint. The backend asks Have I Been Pwned for every hash that shares that prefix and returns them with padding, so the response size reveals nothing.",
 
     "password":"Enter password",
     "placeHolderPassword":"Enter a password to check",
@@ -968,9 +967,9 @@
     "resultNotFound": "Not found in known breaches.",
 
     "howTitle": "HOW IT WORKS",
-    "how1": "The backend calculates the SHA-1 hash of the password and sends only the first 5 characters to the API.",
+    "how1": "Your browser calculates the SHA-1 hash of the password and sends only the first 5 characters to the API.",
     "how2": "HaveIBeenPwned returns a list of matching hashes and the number of times they appear.",
-    "how3": "The backend compares the remaining part of the hash locally and returns the result.",
+    "how3": "Your browser compares the rest of the hash locally, so the password never leaves your device.",
     "docs": "Open backend docs (FastAPI /docs)"
   },
   "imageEditor": {

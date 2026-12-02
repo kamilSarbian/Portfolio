@@ -93,7 +93,6 @@
     "labelsLimitExceeded": "Bruk høyst 50 etiketter, hver på opptil 64 tegn.",
     "serverBusy": "Serveren er opptatt akkurat nå. Prøv igjen om litt.",
     "imageClassificationFailed": "Bildet kunne ikke klassifiseres.",
-    "passwordRequired": "Skriv inn et passord.",
     "hibpUnavailable": "Tjenesten for kontroll av passordlekkasjer er midlertidig utilgjengelig.",
     "emailServiceUnavailable": "E-posttjenesten er midlertidig utilgjengelig. Prøv igjen senere.",
     "rateLimitExceeded": "For mange forespørsler. Prøv igjen senere.",
@@ -947,9 +946,9 @@
   },
   "pwnedProject": {
     "title": "Pwned Password Check",
-    "desc": "Sjekk om et passord har dukket opp i datalekkasjer. Backend bruker k-anonymitetsmetoden sammen med Have I Been Pwned, slik at hele passordet aldri blir sendt.",
+    "desc": "Sjekk om et passord har dukket opp i datalekkasjer. Nettleseren beregner hashen av passordet og sender bare de første 5 tegnene, så verken passordet eller hele hashen forlater enheten din.",
     "arch": "Arkitektur",
-    "archDesc": "Backend tilbyr et API-endepunkt som mottar et passord, genererer SHA-1-hashen av det og kommuniserer med HaveIBeenPwned API for å sjekke om passordet har dukket opp i datalekkasjer.",
+    "archDesc": "Nettleseren beregner SHA-1-hashen av passordet med Web Crypto API og sender bare de første 5 tegnene til et FastAPI-endepunkt. Backend henter alle hasher med samme prefiks fra Have I Been Pwned og returnerer dem med utfylling (padding), slik at størrelsen på svaret ikke avslører noe.",
     "password":"Skriv inn passord",
     "placeHolderPassword":"Skriv inn et passord for å sjekke",
     "passwordRequired":"Skriv inn et passord.",
@@ -965,9 +964,9 @@
     "resultFound_other": "Funnet i kjente datalekkasjer: {{formattedCount}} ganger.",
     "resultNotFound": "Ikke funnet i kjente datalekkasjer.",
     "howTitle": "HVORDAN DET FUNGERER",
-    "how1": "Backend beregner SHA-1-hashen av passordet og sender bare de første 5 tegnene til API-et.",
+    "how1": "Nettleseren beregner SHA-1-hashen av passordet og sender bare de første 5 tegnene til API-et.",
     "how2": "HaveIBeenPwned returnerer en liste over matchende hasher og hvor mange ganger de forekommer.",
-    "how3": "Backend sammenligner resten av hashen lokalt og returnerer resultatet.",
+    "how3": "Nettleseren sammenligner resten av hashen lokalt, så passordet forlater aldri enheten din.",
     "docs": "Åpne backend-dokumentasjonen (FastAPI /docs)"
   },
   "imageEditor": {

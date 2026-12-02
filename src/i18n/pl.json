@@ -93,7 +93,6 @@
     "labelsLimitExceeded": "Użyj maksymalnie 50 etykiet, każda do 64 znaków.",
     "serverBusy": "Serwer jest teraz zajęty. Spróbuj ponownie za chwilę.",
     "imageClassificationFailed": "Nie udało się sklasyfikować obrazu.",
-    "passwordRequired": "Wpisz hasło.",
     "hibpUnavailable": "Usługa sprawdzania wycieków haseł jest tymczasowo niedostępna.",
     "emailServiceUnavailable": "Usługa e-mail jest tymczasowo niedostępna. Spróbuj ponownie później.",
     "rateLimitExceeded": "Wysłano zbyt wiele żądań. Spróbuj ponownie później.",
@@ -947,9 +946,9 @@
   },
   "pwnedProject": {
     "title": "Pwned Password Check",
-    "desc": "Sprawdź czy hasło pojawiło się w wyciekach danych. Backend wykorzystuje metodę k-Anonymity z HaveIBeenPwned, dzięki czemu hasło nie jest wysyłane w całości.",
+    "desc": "Sprawdź, czy hasło pojawiło się w wyciekach danych. Przeglądarka liczy hash hasła i wysyła tylko pierwsze 5 znaków hasha, więc ani hasło, ani jego pełny hash nie opuszczają Twojego urządzenia.",
     "arch": "Architektura",
-    "archDesc": "Backend udostępnia endpoint API, który przyjmuje hasło, generuje jego hash SHA-1 i komunikuje się z HaveIBeenPwned API w celu sprawdzenia czy hasło pojawiło się w wyciekach danych.",
+    "archDesc": "Przeglądarka oblicza hash SHA-1 hasła za pomocą Web Crypto API i wysyła tylko pierwsze 5 znaków do endpointu FastAPI. Backend pobiera z Have I Been Pwned wszystkie hashe o tym prefiksie i zwraca je z wypełnieniem (padding), dzięki czemu rozmiar odpowiedzi niczego nie zdradza.",
     "password":"Wprowadź hasło",
     "placeHolderPassword":"Wprowadź hasło, aby sprawdzić",
     "passwordRequired":"Wpisz hasło.",
@@ -965,9 +964,9 @@
     "resultFound_other": "Znaleziono w znanych wyciekach: {{formattedCount}} razy.",
     "resultNotFound": "Nie znaleziono w znanych wyciekach.",
     "howTitle": "JAK TO DZIAŁA",
-    "how1": "Backend oblicza hash SHA-1 dla hasła i wysyła do API tylko pierwsze 5 znaków.",
+    "how1": "Przeglądarka oblicza hash SHA-1 hasła i wysyła do API tylko pierwsze 5 znaków.",
     "how2": "HaveIBeenPwned zwraca listę pasujących hashy oraz liczbę ich wystąpień.",
-    "how3": "Backend porównuje pozostałą część hasha lokalnie i zwraca wynik.",
+    "how3": "Przeglądarka porównuje pozostałą część hasha lokalnie, więc hasło nie opuszcza Twojego urządzenia.",
     "docs": "Otwórz dokumentację backendu (FastAPI /docs)"
   },
   "imageEditor": {

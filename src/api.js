@@ -25,7 +25,7 @@ export const API = {
   },
 
   password: {
-    check: `${API_BASE}/backend/password/check`,
+    range: `${API_BASE}/backend/password/range`,
   },
 
   contact: {

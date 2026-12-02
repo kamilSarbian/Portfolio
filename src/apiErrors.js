@@ -13,7 +13,6 @@ export const API_ERROR_KEYS = Object.freeze({
   labels_limit_exceeded: "apiErrors.labelsLimitExceeded",
   image_classification_failed: "apiErrors.imageClassificationFailed",
   server_busy: "apiErrors.serverBusy",
-  password_required: "apiErrors.passwordRequired",
   hibp_unavailable: "apiErrors.hibpUnavailable",
   email_service_unavailable: "apiErrors.emailServiceUnavailable",
   rate_limit_exceeded: "apiErrors.rateLimitExceeded",
