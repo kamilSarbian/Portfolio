@@ -11,8 +11,9 @@ const API_CLASSIFY = API.ml.classify;
 const API_INFO = API.ml.info;
 const API_EXAMPLES = API.ml.examples;
 const FILE_INPUT_ID = "image-classifier-file";
-// Covers the backend's model queue wait plus CPU inference time.
-const CLASSIFY_TIMEOUT_MS = 45_000;
+// Generous on purpose: the first classification after a deploy also loads the
+// CLIP model, on top of the backend's queue wait and CPU inference time.
+const CLASSIFY_TIMEOUT_MS = 120_000;
 const METADATA_TIMEOUT_MS = 10_000;
 
 export default function ImageClassifier() {
