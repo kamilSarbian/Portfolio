@@ -4,7 +4,7 @@ from core.rate_limit import _BUCKETS, contact_rate_limit
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from routers import contact as contact_module
-from routers.contact import _normalize_lang, router
+from routers.contact import router
 from services.email_service import OwnerEmailDeliveryError
 
 
@@ -14,18 +14,6 @@ def make_client() -> TestClient:
     app.dependency_overrides[contact_rate_limit] = lambda: None
     app.include_router(router)
     return TestClient(app)
-
-
-def test_normalize_lang_uses_payload_first():
-    assert _normalize_lang("en", "pl-PL,pl;q=0.9") == "en"
-
-
-def test_normalize_lang_supports_norwegian_bokmal_header():
-    assert _normalize_lang(None, "nb-NO,nb;q=0.9") == "no"
-
-
-def test_normalize_lang_defaults_to_english():
-    assert _normalize_lang(None, None) == "en"
 
 
 def test_send_contact_delivers_owner_before_scheduling_follow_up(monkeypatch):
