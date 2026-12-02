@@ -42,7 +42,7 @@ export const ROUTE_META = Object.freeze({
     codeRepository: "https://github.com/kamilSarbian/E-commerce_NOVA_Market",
     applicationUrl: "https://nova.kamilsarbian.dev",
     datePublished: "2026-07-31",
-    imagePath: "/projects/nova-market/nova-market-home.png",
+    imagePath: "/projects/nova-market/nova-market-home.webp",
   },
   "/projects/nordic-hearth": {
     key: "nordicHearth",

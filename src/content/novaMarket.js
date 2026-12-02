@@ -5,27 +5,27 @@ export const NOVA_MARKET_LINKS = Object.freeze({
 
 export const NOVA_MARKET_IMAGES = Object.freeze([
   {
-    src: "/projects/nova-market/nova-market-home.png",
+    src: "/projects/nova-market/nova-market-home.webp",
     width: 1228,
     height: 780,
   },
   {
-    src: "/projects/nova-market/nova-market-register.png",
+    src: "/projects/nova-market/nova-market-register.webp",
     width: 1252,
     height: 708,
   },
   {
-    src: "/projects/nova-market/nova-market-checkout.png",
+    src: "/projects/nova-market/nova-market-checkout.webp",
     width: 927,
     height: 833,
   },
   {
-    src: "/projects/nova-market/nova-market-stripe-sandbox.png",
+    src: "/projects/nova-market/nova-market-stripe-sandbox.webp",
     width: 867,
     height: 887,
   },
   {
-    src: "/projects/nova-market/nova-market-payment-confirmed.png",
+    src: "/projects/nova-market/nova-market-payment-confirmed.webp",
     width: 766,
     height: 742,
   },
