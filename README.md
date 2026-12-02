@@ -224,8 +224,6 @@ Small API integration experiment using the Have I Been Pwned k-anonymity flow. T
 GET /backend/password/range/{prefix}
 ```
 
-`POST /backend/password/check` is deprecated and will be removed once the frontend uses the range endpoint.
-
 This remains a supporting experiment, not a featured case study.
 
 ## API Overview
@@ -242,7 +240,6 @@ This remains a supporting experiment, not a featured case study.
 | POST | `/backend/ml/classify` | No | Run image classification |
 | POST | `/backend/contact/send` | No | Send a contact form message |
 | GET | `/backend/password/range/{prefix}` | No | Breach counts for a 5-character SHA-1 prefix |
-| POST | `/backend/password/check` | No | Deprecated: check a password sent to the API |
 | GET | `/health` | No | Health check |
 | GET | `/version` | No | Service version |
 
