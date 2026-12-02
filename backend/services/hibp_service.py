@@ -5,6 +5,15 @@ from dataclasses import dataclass
 
 import httpx
 
+SHA1_SUFFIX_LENGTH = 35
+
+# Add-Padding asks HIBP to include fake zero-count entries, so the response size
+# does not reveal how many real hashes share the prefix.
+HIBP_HEADERS = {
+    "User-Agent": "portfolio-pwned-checker/1.0",
+    "Add-Padding": "true",
+}
+
 
 @dataclass(frozen=True)
 class HIBPResult:
@@ -18,55 +27,49 @@ def sha1_upper(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest().upper()
 
 
+def parse_range_body(text: str) -> dict[str, int]:
+    """Parse an HIBP range response of ``SUFFIX:COUNT`` lines into a suffix map.
+
+    Zero-count padding entries are kept; malformed lines are skipped.
+    """
+
+    suffixes: dict[str, int] = {}
+    for line in text.splitlines():
+        suffix, separator, count = line.partition(":")
+        suffix = suffix.strip().upper()
+        if not separator or len(suffix) != SHA1_SUFFIX_LENGTH:
+            continue
+        try:
+            suffixes[suffix] = int(count.strip())
+        except ValueError:
+            continue
+    return suffixes
+
+
+async def fetch_range(client: httpx.AsyncClient, hibp_base: str, prefix: str) -> dict[str, int]:
+    """Fetch breach counts for every SHA-1 suffix sharing a 5-character prefix.
+
+    Raises:
+        httpx.HTTPError: If the HIBP request fails or returns an error status.
+    """
+
+    response = await client.get(f"{hibp_base}/range/{prefix.upper()}", headers=HIBP_HEADERS)
+    response.raise_for_status()
+    return parse_range_body(response.text)
+
+
 async def query_pwned_password_range(
     client: httpx.AsyncClient,
     hibp_base: str,
     password: str,
 ) -> HIBPResult:
+    """Check a password with the HIBP k-anonymity range API.
+
+    Only the first 5 characters of the SHA-1 hash are sent to HIBP; the matching
+    suffix is compared locally.
     """
-    HIBP k-Anonymity:
-    - SHA1(password) => PREFIX(5) + SUFFIX(35)
-    - GET /range/{PREFIX} => lines: SUFFIX:COUNT
-    - Dopasowanie SUFFIX robimy lokalnie
-    """
-    h = sha1_upper(password)
-    prefix, suffix = h[:5], h[5:]
 
-    url = f"{hibp_base}/range/{prefix}"
-    headers = {
-        "User-Agent": "portfolio-pwned-checker/1.0",
-        "Add-Padding": "true",  # opcjonalnie (privacy)
-    }
-
-    resp = await client.get(url, headers=headers)
-    resp.raise_for_status()
-
-    count = 0
-    for line in resp.text.splitlines():
-        if ":" not in line:
-            continue
-        suf, c = line.split(":", 1)
-        if suf.strip().upper() == suffix:
-            try:
-                count = int(c.strip())
-            except ValueError:
-                count = 0
-            break
-
+    digest = sha1_upper(password)
+    suffixes = await fetch_range(client, hibp_base, digest[:5])
+    count = suffixes.get(digest[5:], 0)
     return HIBPResult(found=count > 0, count=count)
-
-
-async def check_password_pwned(
-    password: str,
-    hibp_base: str,
-    timeout_s: float = 10.0,
-) -> HIBPResult:
-    """
-    Wygodny wrapper: router nie musi ogarniać httpx.AsyncClient.
-    """
-    async with httpx.AsyncClient(timeout=timeout_s) as client:
-        return await query_pwned_password_range(
-            client=client,
-            hibp_base=hibp_base,
-            password=password,
-        )
