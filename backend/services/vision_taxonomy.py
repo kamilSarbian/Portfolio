@@ -468,6 +468,3 @@ SMART_LABELS = [
     "Fence",
     "Barrier",
 ]
-
-# Backward compatibility for existing imports.
-SMART_LABELS_200 = SMART_LABELS

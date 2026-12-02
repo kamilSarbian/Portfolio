@@ -34,7 +34,7 @@ class ClipClassifier:
         self._tokenizer = None
         self._lock = threading.Lock()
 
-        # cache tokenów tekstu (żeby nie tokenizować za każdym kliknięciem)
+        # Tokenized label prompts, so repeated requests skip tokenization.
         self._text_cache: dict[tuple[tuple[str, ...], str], torch.Tensor] = {}
         self._text_cache_lock = threading.Lock()
 
@@ -60,18 +60,6 @@ class ClipClassifier:
             self._model = model
             self._preprocess = preprocess
             self._tokenizer = tokenizer
-
-    def meta(self) -> dict[str, str | int]:
-        """Return runtime metadata for the loaded classifier."""
-
-        self.load()
-        return {
-            "engine": "open_clip",
-            "model_name": self.model_name,
-            "pretrained": self.pretrained,
-            "device": str(self.device),
-            "text_cache_size": len(self._text_cache),
-        }
 
     @staticmethod
     def _clean_labels(labels: list[str]) -> list[str]:
@@ -118,7 +106,7 @@ class ClipClassifier:
         tokens = self._tokenizer(prompts).to(self.device)
 
         with self._text_cache_lock:
-            # proste ograniczenie pamięci (żeby cache nie rósł w nieskończoność)
+            # Simple memory bound so the cache cannot grow without limit.
             if len(self._text_cache) > 64:
                 self._text_cache.clear()
             self._text_cache[key] = tokens
@@ -146,7 +134,7 @@ class ClipClassifier:
         img = self._prepare_image(image_bytes)
         image_tensor = self._preprocess(img).unsqueeze(0).to(self.device)
 
-        # Teksty (prosty prompt)
+        # One simple prompt per label.
         prompts = [f"a photo of {lbl}" for lbl in labels]
         text_tokens = self._get_text_tokens(prompts)
 
