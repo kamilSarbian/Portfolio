@@ -378,6 +378,27 @@ pip-audit -r backend/requirements.txt
 python -m pytest -q
 ```
 
+### Backend tests with PostgreSQL
+
+The authentication tests run against a real PostgreSQL database migrated with Alembic, each inside a transaction that is rolled back afterwards. CI starts the database automatically and runs `alembic upgrade head`, `alembic check`, the tests, and a separate downgrade round trip. Locally, start a disposable container (data lives in memory and disappears when it stops):
+
+```bash
+docker run -d --rm --name portfolio-auth-test-pg -e POSTGRES_USER=portfolio -e POSTGRES_PASSWORD=portfolio -e POSTGRES_DB=portfolio_test -p 127.0.0.1:15432:5432 --tmpfs /var/lib/postgresql/data postgres:17-alpine
+```
+
+Then, from `backend/` in PowerShell:
+
+```powershell
+$env:DATABASE_URL = "postgresql+psycopg2://portfolio:portfolio@127.0.0.1:15432/portfolio_test"
+$env:TEST_DATABASE_URL = $env:DATABASE_URL
+alembic upgrade head
+alembic check
+python -m pytest -q
+docker stop portfolio-auth-test-pg
+```
+
+Without `TEST_DATABASE_URL` the PostgreSQL tests are skipped; CI sets `REQUIRE_POSTGRES_TESTS=1`, so they can never be skipped silently there. Port 15432 avoids a local PostgreSQL on 5432 and the port ranges Windows reserves for Hyper-V.
+
 ## SEO
 
 The static `index.html` provides English fallback metadata, a global Person JSON-LD entity, and a 1200 x 630 Open Graph image. After Vite builds the SPA, `scripts/generate-route-html.mjs` creates an English metadata fallback for every indexable non-root route. Vercel rewrites canonical route requests to those generated files before the general SPA fallback. React then updates the page title, description, canonical URL, Open Graph metadata, Twitter metadata, robots directive, and route-specific JSON-LD when the route or interface language changes.

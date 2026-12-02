@@ -21,9 +21,25 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio
+          POSTGRES_DB: portfolio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio -d portfolio_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       JWT_SECRET: test-secret-for-ci
-      DATABASE_URL: sqlite:///./test.db
+      DATABASE_URL: postgresql+psycopg2://portfolio:portfolio@localhost:5432/portfolio_test
+      TEST_DATABASE_URL: postgresql+psycopg2://portfolio:portfolio@localhost:5432/portfolio_test
+      REQUIRE_POSTGRES_TESTS: "1"
       EMAIL_ENABLED: "false"
     steps:
       - uses: actions/checkout@v4
@@ -37,4 +53,17 @@ jobs:
       - run: black --check .
       - run: isort --check-only .
       - run: pip-audit -r requirements.txt
-      - run: pytest -q
+      - name: Apply migrations to the test database
+        run: alembic upgrade head
+      - name: Check that models match the migrations
+        run: alembic check
+      - name: Run tests, including PostgreSQL auth tests
+        run: pytest -q
+      - name: Migration round trip on a separate database
+        env:
+          DATABASE_URL: postgresql+psycopg2://portfolio:portfolio@localhost:5432/portfolio_migrations
+        run: |
+          python -c "import sqlalchemy as sa; engine = sa.create_engine('postgresql+psycopg2://portfolio:portfolio@localhost:5432/portfolio_test', isolation_level='AUTOCOMMIT'); engine.connect().execute(sa.text('CREATE DATABASE portfolio_migrations'))"
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
