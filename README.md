@@ -218,11 +218,13 @@ A Python desktop app for drawing and capture through hand gestures. OpenCV reads
 
 ### Password Breach Checker
 
-Small API integration experiment using the Have I Been Pwned k-anonymity flow.
+Small API integration experiment using the Have I Been Pwned k-anonymity flow. The client sends only the first 5 characters of the password's SHA-1 hash and compares the returned suffixes itself, so neither the password nor its full hash reaches the API. Padding entries hide the real result count.
 
 ```http
-POST /backend/password/check
+GET /backend/password/range/{prefix}
 ```
+
+`POST /backend/password/check` is deprecated and will be removed once the frontend uses the range endpoint.
 
 This remains a supporting experiment, not a featured case study.
 
@@ -239,7 +241,8 @@ This remains a supporting experiment, not a featured case study.
 | GET | `/backend/ml/examples` | No | Get example classification labels |
 | POST | `/backend/ml/classify` | No | Run image classification |
 | POST | `/backend/contact/send` | No | Send a contact form message |
-| POST | `/backend/password/check` | No | Check password against breaches |
+| GET | `/backend/password/range/{prefix}` | No | Breach counts for a 5-character SHA-1 prefix |
+| POST | `/backend/password/check` | No | Deprecated: check a password sent to the API |
 | GET | `/health` | No | Health check |
 | GET | `/version` | No | Service version |
 
