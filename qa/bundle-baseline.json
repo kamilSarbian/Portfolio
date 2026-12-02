@@ -1,64 +1,59 @@
 {
   "version": 1,
-  "totalBytes": 1635361,
+  "totalBytes": 2534288,
   "js": {
-    "rawBytes": 449037,
-    "gzipBytes": 137762
+    "rawBytes": 534982,
+    "gzipBytes": 175209
   },
   "css": {
-    "rawBytes": 34696,
-    "gzipBytes": 6708
+    "rawBytes": 34972,
+    "gzipBytes": 6602
   },
   "largestJsChunk": {
-    "path": "assets/index-B394yd1l.js",
-    "rawBytes": 449037
+    "path": "assets/index-CzKbUxpL.js",
+    "rawBytes": 426445
   },
   "largestAssets": [
     {
-      "path": "og/portfolio-og.png",
-      "rawBytes": 607757
+      "path": "avatar_new.png",
+      "rawBytes": 473135
     },
     {
-      "path": "assets/index-B394yd1l.js",
-      "rawBytes": 449037
+      "path": "assets/index-CzKbUxpL.js",
+      "rawBytes": 426445
+    },
+    {
+      "path": "og/portfolio-og.png",
+      "rawBytes": 410910
     },
     {
       "path": "favicon/android-chrome-512x512.png",
       "rawBytes": 263067
     },
     {
+      "path": "projects/nordic-hearth/home.webp",
+      "rawBytes": 116918
+    },
+    {
       "path": "favicon/favicon.ico",
       "rawBytes": 87164
     },
     {
-      "path": "avatar.png",
-      "rawBytes": 46911
+      "path": "projects/nova-market/nova-market-home.webp",
+      "rawBytes": 87120
     },
     {
-      "path": "assets/index-ewslDWsY.css",
-      "rawBytes": 34696
+      "path": "projects/nordic-hearth/menu.webp",
+      "rawBytes": 77776
     },
     {
-      "path": "favicon/android-chrome-192x192.png",
-      "rawBytes": 33807
+      "path": "assets/chunk-KS7C4IRE-CJOCN9zO.js",
+      "rawBytes": 41094
     },
     {
-      "path": "favicon/apple-touch-icon.png",
-      "rawBytes": 30060
-    },
-    {
-      "path": "projects/image-classifier.png",
-      "rawBytes": 25680
-    },
-    {
-      "path": "projects/auth-api.png",
-      "rawBytes": 24788
+      "path": "projects/nordic-hearth/exports.webp",
+      "rawBytes": 36826
     }
   ],
-  "largeImages": [
-    {
-      "path": "og/portfolio-og.png",
-      "rawBytes": 607757
-    }
-  ]
+  "largeImages": []
 }
