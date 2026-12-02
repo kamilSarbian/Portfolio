@@ -1,23 +1,15 @@
 import { useTranslation } from "react-i18next";
 
 import Card from "../components/Card";
-
-function asArray(value) {
-  return Array.isArray(value) ? value : [];
-}
+import TextList from "../components/TextList";
+import { asArray } from "../utils/asArray";
 
 function DetailSection({ section }) {
   return (
     <section className="jarvis-section">
       <h2>{section.title}</h2>
       {section.body ? <p>{section.body}</p> : null}
-      {asArray(section.items).length ? (
-        <ul>
-          {asArray(section.items).map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      ) : null}
+      <TextList items={section.items} />
       {section.note ? <p className="jarvis-section-note">{section.note}</p> : null}
     </section>
   );

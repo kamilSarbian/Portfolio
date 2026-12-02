@@ -2,40 +2,39 @@ import Card from "../components/Card";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import {
+  API_DOCS_URL,
+  HAND_TRACKING_REPOSITORY_URL,
+  PORTFOLIO_REPOSITORY_URL,
+} from "../content/links";
 import { NOVA_MARKET_LINKS } from "../content/novaMarket";
 import { NORDIC_HEARTH_LINKS } from "../content/nordicHearth";
+import { asArray } from "../utils/asArray";
 
-const API_DOCS_URL = "https://api.kamilsarbian.dev/docs";
-const GITHUB_URL = "https://github.com/kamilSarbian/Portfolio";
 const PROJECT_LINKS = {
   auth: {
     projectPath: "/projects/auth-api",
-    githubUrl: GITHUB_URL,
+    githubUrl: PORTFOLIO_REPOSITORY_URL,
     apiDocsUrl: API_DOCS_URL,
-    screenshot: null,
   },
   jarvis: {
     projectPath: "/projects/jarvis-ai-environment",
     architecture: true,
     privateRepository: true,
-    screenshot: null,
   },
   nova: {
     projectPath: "/projects/nova-market",
     githubUrl: NOVA_MARKET_LINKS.repositoryUrl,
     liveUrl: NOVA_MARKET_LINKS.liveUrl,
-    screenshot: null,
   },
   nordicHearth: {
     projectPath: "/projects/nordic-hearth",
     liveUrl: NORDIC_HEARTH_LINKS.liveUrl,
-    screenshot: null,
   },
   living: {
     projectPath: "/projects/living-startpakke",
     prototype: true,
     privateResearch: true,
-    screenshot: null,
   },
   hospitalityWordpress: {
     projectPath: "/projects/hospitality-wordpress",
@@ -44,19 +43,17 @@ const PROJECT_LINKS = {
   },
   classifier: {
     projectPath: "/projects/image-classifier",
-    githubUrl: GITHUB_URL,
+    githubUrl: PORTFOLIO_REPOSITORY_URL,
     apiDocsUrl: API_DOCS_URL,
-    screenshot: null,
   },
   imageProcessing: {
     projectPath: "/projects/image-editor",
-    githubUrl: GITHUB_URL,
+    githubUrl: PORTFOLIO_REPOSITORY_URL,
     apiDocsUrl: API_DOCS_URL,
-    screenshot: null,
   },
   handTracking: {
     projectPath: "/projects/hand-tracking",
-    githubUrl: "https://github.com/kamilSarbian/Hand-Tracking-Project",
+    githubUrl: HAND_TRACKING_REPOSITORY_URL,
   },
 };
 
@@ -83,8 +80,8 @@ function CaseStudy({
   const { t } = useTranslation();
   const base = `projects.caseStudies.${id}`;
   const links = PROJECT_LINKS[id];
-  const stack = t(`${base}.stack`, { returnObjects: true });
-  const visibleStack = Array.isArray(stack) ? stack.slice(0, links.stackLimit ?? 4) : [];
+  const stack = asArray(t(`${base}.stack`, { returnObjects: true }));
+  const visibleStack = stack.slice(0, links.stackLimit ?? 4);
   const kicker = t(`${base}.kicker`);
   const fields = productCase
     ? ["problem", "discovery", "currentDirection", "currentStage"]
@@ -123,15 +120,6 @@ function CaseStudy({
       </div>
 
       <div className="case-study-footer">
-        {links.screenshot ? (
-          <img
-            className="case-study-screenshot"
-            src={links.screenshot}
-            alt={t(`${base}.title`)}
-            loading="lazy"
-          />
-        ) : null}
-
         <div className="case-study-stack-text">
           {visibleStack.join(" · ")}
         </div>

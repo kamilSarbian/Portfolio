@@ -49,12 +49,11 @@ function RouteScroll() {
 }
 
 export default function App() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
 
   const [theme, setTheme] = useState("dark");
-  const lang = (i18n.resolvedLanguage || i18n.language || "en").slice(0, 2);
 
   const navActive = location.pathname === "/" ? "home" : "projects";
 
@@ -63,12 +62,7 @@ export default function App() {
   }
 
   function toggleTheme() {
-    setTheme((t) => (t === "dark" ? "light" : "dark"));
-  }
-
-  function toggleLang() {
-    const next = lang === "pl" ? "en" : lang === "en" ? "no" : "pl";
-    i18n.changeLanguage(next);
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   }
 
   const routeFallback = (
@@ -85,8 +79,6 @@ export default function App() {
         theme={theme}
         active={navActive}
         onToggleTheme={toggleTheme}
-        lang={lang}
-        onToggleLang={toggleLang}
         onGoHome={() => goTo("/")}
         onGoProjects={() => goTo("/projects")}
       />

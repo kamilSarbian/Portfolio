@@ -1,17 +1,8 @@
 import { useTranslation } from "react-i18next";
 
 import Card from "../components/Card";
+import TextList from "../components/TextList";
 import { NOVA_MARKET_IMAGES, NOVA_MARKET_LINKS } from "../content/novaMarket";
-
-function TextList({ items }) {
-  return (
-    <ul>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
 
 function Flow({ label, nodes }) {
   return (

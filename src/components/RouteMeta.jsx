@@ -124,8 +124,7 @@ export default function RouteMeta() {
   useEffect(() => {
     const canonicalUrl = toCanonicalUrl(route.canonicalPath);
     const routeUrl = canonicalUrl ?? new URL(location.pathname, SITE_URL).href;
-    const routeLanguage = route.language ?? language;
-    const schemaLanguage = toSchemaLanguage(routeLanguage);
+    const schemaLanguage = toSchemaLanguage(language);
 
     document.title = title;
     setMeta('meta[name="description"]', { name: "description" }, description);
@@ -134,7 +133,7 @@ export default function RouteMeta() {
 
     setMeta('meta[property="og:type"]', { property: "og:type" }, route.ogType);
     setMeta('meta[property="og:site_name"]', { property: "og:site_name" }, "Kamil Sarbian Portfolio");
-    setMeta('meta[property="og:locale"]', { property: "og:locale" }, toOgLocale(routeLanguage));
+    setMeta('meta[property="og:locale"]', { property: "og:locale" }, toOgLocale(language));
     setMeta('meta[property="og:title"]', { property: "og:title" }, title);
     setMeta('meta[property="og:description"]', { property: "og:description" }, description);
     setMeta('meta[property="og:url"]', { property: "og:url" }, routeUrl);

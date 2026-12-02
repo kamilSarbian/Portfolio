@@ -1,5 +1,6 @@
 import Card from "../components/Card";
 import PasswordChecker from "../components/PasswordChecker";
+import { API_DOCS_URL } from "../content/links";
 import { useTranslation } from "react-i18next";
 
 export default function ProjectPwned({ onGoProjects }) {
@@ -47,7 +48,7 @@ export default function ProjectPwned({ onGoProjects }) {
 
         <div className="divider" />
 
-        <a className="small-link" href="https://api.kamilsarbian.dev/docs" target="_blank" rel="noreferrer">
+        <a className="small-link" href={API_DOCS_URL} target="_blank" rel="noreferrer">
           {t("pwnedProject.docs")}
         </a>
       </Card>
