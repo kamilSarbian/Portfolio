@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import Navbar from "./components/Navbar";
@@ -56,10 +56,67 @@ function focusMainHeading() {
   heading.focus({ preventScroll: true });
 }
 
+// Scroll position of every visited history entry, so the browser's Back button
+// returns to where the visitor was. Module-level, it outlives route remounts.
+const scrollPositions = new Map();
+
+// Restores a saved position. The page may still be growing (late fonts or
+// images), which would clamp the scroll, so keep trying for up to a second.
+function restoreScroll(top) {
+  const deadline = performance.now() + 1000;
+  const step = () => {
+    window.scrollTo({ top, left: 0, behavior: "auto" });
+    if (Math.abs(window.scrollY - top) > 1 && performance.now() < deadline) {
+      requestAnimationFrame(step);
+    }
+  };
+  step();
+}
+
+// Coming back to the projects list from a case study: bring that project's
+// card into view and focus its title link instead of jumping to the top.
+function returnToProjectCard(fromPath) {
+  const link = [...document.querySelectorAll(".project-card h2 a")].find(
+    (anchor) => anchor.getAttribute("href") === fromPath,
+  );
+  if (!link) return false;
+  link.closest(".project-card").scrollIntoView({ behavior: "auto", block: "center" });
+  link.focus({ preventScroll: true });
+  return true;
+}
+
 function RouteScroll() {
-  const { hash, pathname } = useLocation();
+  const { hash, pathname, key } = useLocation();
+  const navigationType = useNavigationType();
+
+  // Remember this entry's scroll position while the visitor is on it.
+  useEffect(() => {
+    let frame = 0;
+    const save = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => scrollPositions.set(key, window.scrollY));
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", save);
+    };
+  }, [key]);
 
   useEffect(() => {
+    // Back and forward restore the position the visitor left this entry at.
+    if (navigationType === "POP" && scrollPositions.has(key)) {
+      restoreScroll(scrollPositions.get(key));
+      previousPath = pathname;
+      return undefined;
+    }
+
+    if (!hash && pathname === "/projects" && previousPath?.startsWith("/projects/")) {
+      const from = previousPath;
+      previousPath = pathname;
+      if (returnToProjectCard(from)) return undefined;
+    }
+
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       // After a client-side navigation, move focus to the new page's heading
@@ -81,7 +138,7 @@ function RouteScroll() {
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, [hash, pathname]);
+  }, [hash, pathname, key, navigationType]);
 
   return null;
 }
