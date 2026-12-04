@@ -1,6 +1,3 @@
-This favicon was generated using the following font:
-
-- Font Title: Mitr
-- Font Author: undefined
-- Font Source: https://fonts.gstatic.com/s/mitr/v12/pxiLypw5ucZFyTsyMJj_b1o.ttf
-- Font License: undefined)
+The "KS" monogram favicons are rendered from the Inter Tight typeface
+(SIL Open Font License 1.1, see public/fonts/OFL-InterTight.txt) on the
+site's turquoise accent (#5ec4b6) with dark ink (#062421).
