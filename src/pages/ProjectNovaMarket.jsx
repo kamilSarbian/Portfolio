@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
+import CaseStudyStory from "../components/CaseStudyStory";
 import TextList from "../components/TextList";
 import { NOVA_MARKET_IMAGES, NOVA_MARKET_LINKS } from "../content/novaMarket";
 
@@ -100,6 +101,8 @@ export default function ProjectNovaMarket() {
           </dl>
 
           <div className="divider" />
+
+          <CaseStudyStory caseId="nova" />
 
           <div className="nova-sections">
             <section className="nova-section">

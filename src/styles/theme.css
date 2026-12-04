@@ -313,19 +313,6 @@ h3,
   padding: 22px;
 }
 
-/* ===== Home content ===== */
-.section-label{
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  line-height: normal;
-}
-
 /* Shared spacing below the navbar for pages that do not use .grid */
 .page{ margin-top: 18px; }
 
@@ -370,13 +357,6 @@ h3{
   color: var(--muted);
   line-height: 1.68;
   font-weight: 400;
-}
-
-.chips{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 10px;
 }
 .chip{
   font-size: 12px;
@@ -553,68 +533,6 @@ h3{
 .app.light .result{ background: rgba(0,0,0,0.03); }
 .result.ok{ border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
 .result.bad{ border-color: rgba(255,120,120,0.35); }
-
-.case-study{
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: rgba(255,255,255,0.03);
-  padding: 16px;
-}
-
-.app.light .case-study{
-  background: rgba(0,0,0,0.025);
-}
-
-.case-study h2{
-  margin: 5px 0 0;
-  font-size: 21px;
-  line-height: 1.2;
-  letter-spacing: 0;
-}
-
-.case-study-grid{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.case-study-grid--detail{
-  margin-top: 0;
-}
-
-.case-study-grid section{
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  background: rgba(255,255,255,0.025);
-}
-
-.case-study-grid--detail .case-study-primary{
-  padding: 16px;
-  min-height: 132px;
-}
-
-.app.light .case-study-grid section{
-  background: rgba(0,0,0,0.02);
-}
-
-.case-study-grid h3{
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.25;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.case-study-grid p{
-  margin: 7px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
-  font-weight: 400;
-}
 
 .inline-link{
   appearance: none;
@@ -863,7 +781,6 @@ h3{
 }
 
 @media (max-width: 720px){
-  .case-study-grid{ grid-template-columns: 1fr; }
   .endpoint-grid{ grid-template-columns: 1fr; }
   .classifier-settings-row{ grid-template-columns: 1fr; }
   .image-editor-controls{ grid-template-columns: 1fr; }
@@ -889,8 +806,6 @@ h3{
 .actions button.btn{
     flex: 1 1 150px;
   }
-  .case-study{ padding: 14px; }
-  .case-study h2{ font-size: 20px; }
   .footer{
     width: min(100% - 28px, 1100px);
     display: grid;
@@ -900,13 +815,6 @@ h3{
     justify-content: flex-start;
   }
 }
-
-.small-link{
-  color: var(--muted);
-  font-weight: 650;
-  text-decoration: none;
-}
-.small-link:hover{ color: var(--text); }
 
 /* Links styled as buttons never show an underline */
 a.btn,
@@ -2698,4 +2606,88 @@ a.brand{ color: inherit; }
   .work-card-media{ border-right: 0; border-bottom: 1px solid var(--border); }
   .work-card-media img{ height: auto; aspect-ratio: 16 / 10; }
   .contact-details dd{ text-align: left; }
+}
+
+/* ===============================
+   Case-study story and demo pages
+================================ */
+.case-story{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 32px);
+  margin: 8px 0 28px;
+}
+
+.case-story-part h2{
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-story-part p{
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.demo-page{
+  display: grid;
+  gap: 28px;
+  width: min(980px, 100%);
+  margin: 18px auto 0;
+}
+
+.demo-page-head{
+  padding: clamp(8px, 2vw, 20px) clamp(4px, 1vw, 12px) 0;
+}
+
+.demo-page-head .project-card-kicker{
+  margin: 18px 0 8px;
+}
+
+.demo-page-head .h1{
+  font-size: clamp(30px, 3.6vw, 40px);
+}
+
+.demo-panel{
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.demo-panel-title{
+  margin: 0;
+  font-size: 20px;
+  color: var(--text);
+}
+
+.demo-note{
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo-note strong{
+  color: var(--text);
+}
+
+.demo-page .case-story{
+  margin: 0;
+  padding: 0 clamp(4px, 1vw, 12px);
+}
+
+.demo-page-footer{
+  padding: 20px clamp(4px, 1vw, 12px) 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 760px){
+  .case-story{ grid-template-columns: minmax(0, 1fr); }
 }

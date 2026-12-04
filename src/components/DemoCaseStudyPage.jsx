@@ -3,87 +3,55 @@ import { Link } from "react-router-dom";
 
 import { API_DOCS_URL, PORTFOLIO_REPOSITORY_URL } from "../content/links";
 import { asArray } from "../utils/asArray";
-import Card from "./Card";
-
-const SUMMARY_FIELDS = ["problem", "solution", "businessValue", "productionThinking"];
-const PRIMARY_FIELDS = new Set(["problem", "solution"]);
-
-function CaseStudySummary({ caseId, highlightPrimary }) {
-  const { t } = useTranslation();
-
-  return (
-    <div className="case-study-grid case-study-grid--detail">
-      {SUMMARY_FIELDS.map((field) => (
-        <section
-          key={field}
-          className={highlightPrimary && PRIMARY_FIELDS.has(field) ? "case-study-primary" : undefined}
-        >
-          <h3>{t(`projects.caseLabels.${field}`)}</h3>
-          <p>{t(`projects.caseStudies.${caseId}.${field}`)}</p>
-        </section>
-      ))}
-    </div>
-  );
-}
+import CaseStudyStory from "./CaseStudyStory";
 
 /**
- * Shared layout of the live API demo pages (auth, image classifier, image
- * editor): case-study summary, the demo passed as children, then the stack
- * and links to the repository and API docs.
+ * Shared layout of the live demo pages (auth, image classifier, image editor,
+ * password checker): a short header, the demo itself first, then why it was
+ * built, what was hard and the result, then the stack and links.
  */
-export default function DemoCaseStudyPage({
-  caseId,
-  descriptionKey,
-  highlightPrimary = false,
-  children,
-}) {
+export default function DemoCaseStudyPage({ caseId, descriptionKey, children }) {
   const { t } = useTranslation();
   const stack = asArray(t(`projects.caseStudies.${caseId}.stack`, { returnObjects: true }));
 
   return (
-    <div className="page" style={{ display: "grid", placeItems: "center" }}>
-      <div style={{ width: "min(980px, 100%)" }}>
-        <Card>
-          <Link className="project-back-link" to="/projects">
-            ← {t("projects.title")}
+    <article className="demo-page">
+      <header className="demo-page-head">
+        <Link className="project-back-link" to="/projects">
+          ← {t("projects.title")}
+        </Link>
+        <p className="project-card-kicker">{t(`projects.caseStudies.${caseId}.kicker`)}</p>
+        <h1 className="h1">{t(`projects.caseStudies.${caseId}.title`)}</h1>
+        <p className="p">{t(descriptionKey)}</p>
+      </header>
+
+      <section className="demo-panel" aria-label={t("projects.tryIt")}>
+        <h2 className="demo-panel-title">{t("projects.tryIt")}</h2>
+        {children}
+      </section>
+
+      <CaseStudyStory caseId={caseId} />
+
+      <footer className="project-detail-footer demo-page-footer">
+        <div>
+          <h2>{t("projects.caseLabels.stack")}</h2>
+          <p>{stack.join(" · ")}</p>
+        </div>
+
+        <nav className="project-detail-links" aria-label={t("projects.linksLabel")}>
+          <Link className="inline-link" to="/projects">
+            {t("projects.backToCaseStudies")}
           </Link>
-
-          <h1 className="h1" style={{ fontSize: 30 }}>
-            {t(`projects.caseStudies.${caseId}.title`)}
-          </h1>
-
-          <p className="p">{t(descriptionKey)}</p>
-
-          <CaseStudySummary caseId={caseId} highlightPrimary={highlightPrimary} />
-
-          <div className="divider" />
-
-          {children}
-
-          <div className="divider" />
-
-          <footer className="project-detail-footer">
-            <div>
-              <h2>{t("projects.caseLabels.stack")}</h2>
-              <p>{stack.join(" · ")}</p>
-            </div>
-
-            <nav className="project-detail-links" aria-label={t("projects.linksLabel")}>
-              <Link className="inline-link" to="/projects">
-                {t("projects.backToCaseStudies")}
-              </Link>
-              <span aria-hidden="true">|</span>
-              <a href={PORTFOLIO_REPOSITORY_URL} target="_blank" rel="noreferrer">
-                {t("projects.github")}
-              </a>
-              <span aria-hidden="true">|</span>
-              <a href={API_DOCS_URL} target="_blank" rel="noreferrer">
-                {t("projects.apiDocs")}
-              </a>
-            </nav>
-          </footer>
-        </Card>
-      </div>
-    </div>
+          <span aria-hidden="true">|</span>
+          <a href={PORTFOLIO_REPOSITORY_URL} target="_blank" rel="noreferrer">
+            {t("projects.github")}
+          </a>
+          <span aria-hidden="true">|</span>
+          <a href={API_DOCS_URL} target="_blank" rel="noreferrer">
+            {t("projects.apiDocs")}
+          </a>
+        </nav>
+      </footer>
+    </article>
   );
 }

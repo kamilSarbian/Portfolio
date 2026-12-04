@@ -263,7 +263,6 @@
     "linkedin": "LinkedIn"
   },
   "projects": {
-    "label": "PROJECTS",
     "title": "Case studies",
     "subtitle": "What I've built, why, and what I learned on the way. Most of it runs live, so you can try it.",
     "backToCaseStudies": "Back to case studies",
@@ -277,99 +276,87 @@
     "apiDocs": "API docs",
     "linksLabel": "Project links",
     "caseLabels": {
-      "problem": "Problem",
-      "solution": "Solution",
-      "businessValue": "Business Value",
-      "productionThinking": "Production Thinking",
       "stack": "Stack"
     },
+    "storyLabels": {
+      "why": "Why I built it",
+      "hard": "What was hard",
+      "result": "The result"
+    },
+    "tryIt": "Try it",
     "caseStudies": {
       "auth": {
         "kicker": "Backend Authentication & Access Control",
         "title": "Authentication & User Management API",
+        "why": "Every internal tool I've used needed a login, and I wanted to understand one properly instead of copying it from a tutorial.",
+        "hard": "The details tutorials skip: tokens that expire mid-session, bcrypt ignoring everything after 72 bytes, email addresses that differ only in capital letters, and testing it all against a real database instead of a mock.",
+        "result": "Registration, login, roles and an admin-only user list, tested against PostgreSQL in CI on every change. You can try the whole flow above.",
         "summary": "Registration, login, roles and an admin-only user list in FastAPI, tested against a real PostgreSQL. You can try it live on the page.",
-        "problem": "Many internal tools need secure user access without relying on large external identity systems.",
-        "solution": "A FastAPI authentication service with JWT login, protected user access, role-based permissions, validation, and PostgreSQL persistence.",
-        "businessValue": "Reusable authentication backend for dashboards, admin panels, and internal tools where secure access control matters.",
-        "productionThinking": "Built with role-based access control, JWT validation, password hashing, database migrations, structured input validation, and environment-based configuration for reliable API behavior.",
         "stack": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy"],
         "screenshot": "Interactive demo available in the project view."
       },
       "jarvis": {
         "kicker": "Private AI Automation Environment",
         "title": "JARVIS — Private AI Automation Environment",
+        "why": "My research, job analysis and server notes were spread across tools and chat sessions that forgot everything. I wanted one private place that keeps the context.",
+        "hard": "Running it safely on my own server: keeping secrets out of the workspace, isolating scheduled jobs, and being clear about what OpenClaw provides and what I built around it.",
+        "result": "A private assistant I use from Telegram, with persistent memory, scheduled monitoring and a documented plan for reliability.",
         "summary": "My private AI assistant on a Linux server I manage myself: Telegram access, scheduled monitoring and memory between sessions.",
-        "problem": "Technical research, job analysis, infrastructure notes, and project decisions were spread across separate tools and sessions.",
-        "solution": "An OpenClaw environment installed through npm and running as a systemd user service on a self-managed Hetzner ARM64 VPS with Ubuntu 24.04, DeepSeek V4 Pro, persistent memory, scheduled monitoring, and Telegram access.",
-        "businessValue": "Keeps technical context, research outputs, and repeatable operational workflows in one private environment.",
-        "productionThinking": "Clear platform boundaries, protected secrets, isolated scheduled sessions, resource monitoring, documented limitations, and an explicit reliability roadmap.",
         "stack": ["OpenClaw", "Linux/VPS", "DeepSeek V4 Pro", "Telegram"]
       },
       "nova": {
         "kicker": "Flask E-commerce Case Study",
         "title": "NOVA Market",
+        "why": "A shop front is easy to make look good. I wanted to build the parts you don't see: accounts, prices the customer can't change, and payments that are confirmed properly.",
+        "hard": "The trust boundaries. Totals are calculated on the server, an order counts as paid only after Stripe's signed webhook arrives, and the same webhook received twice changes nothing.",
+        "result": "A deployed Flask shop with Stripe test checkout and order history. A documented local run passes 40 tests against an isolated PostgreSQL.",
         "summary": "A Flask online shop with accounts, a cart and Stripe test checkout. Prices are calculated on the server and payments are confirmed by signed webhooks.",
-        "problem": "A visual storefront alone does not demonstrate the trust boundaries, persistence, and failure handling behind a checkout journey.",
-        "solution": "A Flask and PostgreSQL storefront with customer accounts, prices and totals calculated on the server, and checkout through Stripe Sandbox.",
-        "businessValue": "Demonstrates an end-to-end customer journey and the backend controls required to keep totals, payments, and order state reliable.",
-        "productionThinking": "Signed webhooks confirm test payments idempotently. PostgreSQL stores shared rate-limit counters across application processes.",
         "stack": ["Python", "Flask", "PostgreSQL", "Stripe Sandbox"]
       },
       "nordicHearth": {
         "kicker": "Restaurant Ordering & Analytics",
         "title": "Nordic Hearth",
+        "why": "After years in restaurants I knew where ordering and reporting go wrong, so I built the system I would have wanted on a busy night.",
+        "hard": "Making payment safe to repeat: a checkout is processed once even if it arrives twice, and reports count only paid orders. Running a public demo with shared synthetic data and a limited admin role was a challenge of its own.",
+        "result": "A live demo with guest ordering, an admin panel, sales analytics and CSV export, tested at the backend, frontend and browser level.",
         "summary": "Ordering, order handling and sales reports for a restaurant, built with React, FastAPI and PostgreSQL. Payments go through once, even on a double click.",
-        "problem": "A restaurant needs a clear ordering journey and reliable operational data without mixing customer activity with historical reporting.",
-        "solution": "A React and TypeScript interface for ordering, with FastAPI and PostgreSQL. Checkout processes payments transactionally and idempotently.",
-        "businessValue": "Administrators can track order fulfilment, analyse paid orders and export SQL-backed reports as CSV.",
-        "productionThinking": "Role-based access, shared synthetic demo data, Docker Compose and automated backend, frontend and browser tests. The frontend and backend run as separate Render services.",
         "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL"]
       },
       "living": {
         "kicker": "Research-led Digital Product Concept",
         "title": "Living Startpakke",
+        "why": "Important everyday knowledge about a person is often spread across family members, documents and experienced staff. I wanted to find out, with real people, whether a product could help.",
+        "hard": "Not jumping to an app too early: a survey with 45 responses, interviews and expert conversations, and changing direction when the research pointed somewhere else.",
+        "result": "A clickable Figma prototype with fictional data, now in early feedback. It is a concept in discovery, not a finished product.",
         "summary": "Product research into how families and staff share everyday knowledge: a survey, interviews and a clickable prototype. Still in discovery.",
-        "problem": "Critical everyday knowledge can be fragmented across families, documents, routines, and experienced staff.",
-        "discovery": "45 survey responses, qualitative interviews, expert input, and anonymized summaries of stakeholder outreach and landscape mapping inform the concept.",
-        "currentDirection": "A living, maintainable knowledge concept focused on prioritization, recency, and controlled access.",
-        "currentStage": "Clickable concept prototype · Initial feedback outreach underway",
-        "cardLabels": {
-          "problem": "Problem",
-          "discovery": "Discovery",
-          "currentDirection": "Current Direction",
-          "currentStage": "Current Stage"
-        },
         "stack": ["Product Discovery", "User Research", "Insight Analysis", "Figma"]
       },
       "hospitalityWordpress": {
         "kicker": "Independent WordPress Prototype",
         "title": "Hospitality Website Modernization",
+        "why": "I wanted to see whether a hospitality business could update menus and visitor information in Norwegian and English without calling a developer.",
+        "hard": "Improving the content without breaking what works. The existing booking system stays untouched, and the owners' feedback was to keep the current look rather than redesign it.",
+        "result": "A local WordPress block-theme prototype with editable menus, prices and allergens. It was shown for feedback and was not commissioned or published.",
         "summary": "A self-initiated WordPress redesign prototype for a hospitality business, in Norwegian and English, shown to the owners for feedback.",
-        "problem": "Make menus and visitor information easier to maintain in Norwegian and English without replacing the existing booking workflow.",
-        "solution": "A local WordPress block theme with reusable blocks, native Gutenberg editing, and responsive, keyboard-friendly navigation.",
-        "businessValue": "Editors can update menu descriptions, prices, and allergens without changing theme code.",
-        "productionThinking": "Local regression and content checks; business feedback prioritized preserving the existing visual identity.",
         "stack": ["WordPress", "PHP", "Gutenberg", "JavaScript", "Multilingual UX"]
       },
       "classifier": {
         "kicker": "AI-assisted Backend Service",
         "title": "AI-assisted Image Classification API",
+        "why": "I wanted to see how far a pretrained AI model gets on real photos without any training, and what it takes to run one behind an API.",
+        "hard": "Keeping the server usable. The model is large, loads on first use and runs on a CPU, so requests wait in a short queue and get a clear busy answer instead of hanging. Uploads are checked before the image is decoded.",
+        "result": "Upload a photo above and OpenCLIP ranks it against 250 built-in labels or your own. The percentage compares the labels with each other; it is not a measure of the model's accuracy.",
         "summary": "Upload a photo and OpenCLIP matches it against 250 built-in labels or your own, with no training. It runs live on the API.",
-        "problem": "Teams often need a fast way to classify uploaded visual content without investing in dedicated ML infrastructure.",
-        "solution": "FastAPI integrates a pretrained OpenCLIP model running in PyTorch. It classifies uploaded images zero-shot against labels from a preset or supplied by the user.",
-        "businessValue": "Suggests labels and helps with initial image sorting.",
-        "productionThinking": "Validates uploads, loads the model on first use and returns structured JSON with a configurable minimum score.",
         "stack": ["Python", "FastAPI", "OpenCLIP", "PyTorch"],
         "screenshot": "Interactive demo available in the project view."
       },
       "handTracking": {
         "kicker": "Desktop Computer Vision Project",
         "title": "Hand Tracking Effects",
+        "why": "I wanted to draw and record on screen without touching the mouse, using only a webcam.",
+        "hard": "Turning shaky hand landmarks into gestures that work every time, and testing the gesture rules without a camera attached.",
+        "result": "A Python desktop app that draws, takes screenshots and records video with gestures, with tests running in CI on Windows.",
         "summary": "A Python desktop app that lets you draw, take screenshots and record video with hand gestures in front of a webcam.",
-        "problem": "How can webcam input control drawing and capture without clicking a mouse?",
-        "solution": "A Python desktop app turns MediaPipe hand landmarks into actions using gesture rules. It supports drawing, screenshots and recording.",
-        "businessValue": "One gesture-driven interface for drawing on the camera view and capturing short demos.",
-        "productionThinking": "JSON settings, focused tests, error logging and a Windows packaging script with a device-free self-check.",
         "stack": [
           "Python",
           "OpenCV",
@@ -380,20 +367,33 @@
       "imageProcessing": {
         "kicker": "Backend Image Processing Service",
         "title": "Image Processing API",
+        "why": "Resizing and rotating images is a small job people still do by hand, and a good way to learn file uploads from end to end.",
+        "hard": "Treating every upload as untrusted: checking the real file type and pixel count before decoding, limiting the size, and making sure fast edits never show an older result.",
+        "result": "Pick an image above and change its size, rotation or colour. The API returns a PNG you can download.",
         "summary": "Resize, rotate and grayscale images through an upload API built on Pillow, with checks that reject unsafe files.",
-        "problem": "Teams waste time manually resizing, converting, or rotating images using desktop tools or scattered scripts.",
-        "solution": "A FastAPI service that accepts image uploads and applies resizing, grayscale conversion, or rotation through API-driven processing and downloadable PNG output.",
-        "businessValue": "Automates repetitive image operations, improves output consistency, and enables integration with internal workflows or content pipelines.",
-        "productionThinking": "MIME validation, upload size limits, deterministic output formatting, image decoding safeguards, and safe in-memory processing without temporary file leaks.",
         "stack": ["Python", "FastAPI", "Pillow", "File Upload"],
         "screenshot": "Interactive demo available in the project view."
+      },
+      "passwordChecker": {
+        "kicker": "Privacy-first API integration",
+        "title": "Password breach check",
+        "why": "I wanted a password check that is safe on a public website, where nobody, including me, can see the password.",
+        "hard": "Sending as little as possible. The browser hashes the password and sends only the first 5 characters of the hash, and the API pads its answer so the size gives nothing away.",
+        "result": "Type a password above. The answer says how often it appears in known breaches, and the password never leaves your browser.",
+        "summary": "A password check that never sends the password: the browser hashes it and asks the API about a 5-character prefix only.",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Web Crypto",
+          "Have I Been Pwned"
+        ]
       }
     }
   },
   "nordicHearth": {
     "eyebrow": "Restaurant ordering & analytics case study",
     "title": "Nordic Hearth",
-    "subtitle": "A restaurant ordering system with an administrator panel, sales analytics and CSV report exports. Built with React, TypeScript, FastAPI and PostgreSQL.",
+    "subtitle": "A restaurant ordering system with an admin panel, sales analytics and CSV exports, built with React, TypeScript, FastAPI and PostgreSQL by someone who has worked those busy nights.",
     "status": "Live portfolio demo · shared synthetic data",
     "coldStart": "Hosted on a free instance. The first request after inactivity may take a minute while the backend starts.",
     "disclaimer": "Nordic Hearth is a technical portfolio demo, not a real restaurant. Orders and payment records use synthetic data. Demo activity is shared with other visitors.",
@@ -467,7 +467,7 @@
     },
     "hero": {
       "eyebrow": "Flask · PostgreSQL · Stripe Sandbox",
-      "title": "A complete e-commerce journey built as a deployable portfolio case study.",
+      "title": "An online shop where the server, not the browser, decides what things cost.",
       "description": "NOVA Market combines a Flask storefront and PostgreSQL order storage with server-calculated prices and totals. Checkout uses Stripe Sandbox, and signed webhooks confirm test payments idempotently.",
       "status": "Live portfolio demo · Stripe Sandbox",
       "language": "English interface",
@@ -805,7 +805,7 @@
   },
   "jarvis": {
     "title": "JARVIS — Private AI Automation Environment",
-    "subtitle": "An operational OpenClaw-based workspace for research, persistent context, scheduled monitoring, and everyday technical automation.",
+    "subtitle": "My private AI assistant, built on OpenClaw: one workspace for research, persistent context, scheduled monitoring and everyday technical jobs.",
     "status": "Operational private environment · Ongoing development",
     "privateRepository": "Private repository 🔒",
     "facts": [
@@ -1003,10 +1003,7 @@
     }
   },
   "pwnedProject": {
-    "title": "Pwned Password Check",
     "desc": "Check whether a password has appeared in data breaches. Your browser hashes the password and sends only the first 5 characters of the hash, so neither the password nor its full hash leaves your device.",
-    "arch": "Architecture",
-    "archDesc": "The browser computes the SHA-1 hash of the password with the Web Crypto API and sends only its first 5 characters to a FastAPI endpoint. The backend asks Have I Been Pwned for every hash that shares that prefix and returns them with padding, so the response size reveals nothing.",
 
     "password":"Enter password",
     "placeHolderPassword":"Enter a password to check",
@@ -1020,13 +1017,8 @@
     "resultFound_few": "Found in known breaches: {{formattedCount}} times.",
     "resultFound_many": "Found in known breaches: {{formattedCount}} times.",
     "resultFound_other": "Found in known breaches: {{formattedCount}} times.",
-    "resultNotFound": "Not found in known breaches.",
+    "resultNotFound": "Not found in known breaches."
 
-    "howTitle": "HOW IT WORKS",
-    "how1": "Your browser calculates the SHA-1 hash of the password and sends only the first 5 characters to the API.",
-    "how2": "HaveIBeenPwned returns a list of matching hashes and the number of times they appear.",
-    "how3": "Your browser compares the rest of the hash locally, so the password never leaves your device.",
-    "docs": "Open backend docs (FastAPI /docs)"
   },
   "imageEditor": {
     "desc": "Backend API for on-demand image processing with resize, grayscale conversion, rotation, preview, and PNG export.",

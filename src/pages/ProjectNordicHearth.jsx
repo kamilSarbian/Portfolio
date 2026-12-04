@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
+import CaseStudyStory from "../components/CaseStudyStory";
 import TextList from "../components/TextList";
 import { NORDIC_HEARTH_IMAGES, NORDIC_HEARTH_LINKS } from "../content/nordicHearth";
 
@@ -62,6 +63,8 @@ export default function ProjectNordicHearth() {
 
           <p className="nova-disclaimer">{copy.disclaimer}</p>
           <div className="divider" />
+
+          <CaseStudyStory caseId="nordicHearth" />
 
           <div className="nova-sections">
             <div className="nova-two-column">

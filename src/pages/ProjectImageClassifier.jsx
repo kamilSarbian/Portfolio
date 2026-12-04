@@ -7,16 +7,12 @@ export default function ProjectImageClassifier() {
   const { t } = useTranslation();
 
   return (
-    <DemoCaseStudyPage
-      caseId="classifier"
-      descriptionKey="imageClassifier.desc"
-    >
-      <strong>{t("imageClassifier.warning")}</strong>
-      <p className="p">{t("imageClassifier.warningDesc")}</p>
-
-      <div className="divider" />
-
+    <DemoCaseStudyPage caseId="classifier" descriptionKey="imageClassifier.desc">
       <ImageClassifier />
+
+      <p className="demo-note">
+        <strong>{t("imageClassifier.warning")}:</strong> {t("imageClassifier.warningDesc")}
+      </p>
     </DemoCaseStudyPage>
   );
 }

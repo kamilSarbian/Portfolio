@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
+import CaseStudyStory from "../components/CaseStudyStory";
 import TextList from "../components/TextList";
 import { asArray } from "../utils/asArray";
 
@@ -57,6 +58,8 @@ export default function ProjectLivingStartpakke() {
           </dl>
 
           <div className="divider" />
+
+          <CaseStudyStory caseId="living" />
 
           <div className="living-sections">
             <section className="living-section">

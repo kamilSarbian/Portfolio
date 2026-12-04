@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
+import CaseStudyStory from "../components/CaseStudyStory";
 import { HAND_TRACKING_REPOSITORY_URL } from "../content/links";
 
 export default function ProjectHandTracking() {
@@ -27,6 +28,8 @@ export default function ProjectHandTracking() {
           </header>
 
           <div className="divider" />
+
+          <CaseStudyStory caseId="handTracking" />
 
           <div className="living-sections">
             {Object.entries(copy.sections).map(([key, section]) => (
