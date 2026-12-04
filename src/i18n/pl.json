@@ -262,7 +262,6 @@
     "linkedin": "LinkedIn"
   },
   "projects": {
-    "label": "PROJEKTY",
     "title": "Studia przypadków",
     "subtitle": "Co zbudowałem, dlaczego i czego się przy tym nauczyłem. Większość działa na żywo, więc możesz to wypróbować.",
     "backToCaseStudies": "Wróć do studiów przypadków",
@@ -276,99 +275,87 @@
     "apiDocs": "Dokumentacja API",
     "linksLabel": "Linki projektu",
     "caseLabels": {
-      "problem": "Problem",
-      "solution": "Rozwiązanie",
-      "businessValue": "Wartość biznesowa",
-      "productionThinking": "Podejście produkcyjne",
       "stack": "Technologie"
     },
+    "storyLabels": {
+      "why": "Dlaczego to zbudowałem",
+      "hard": "Co było trudne",
+      "result": "Efekt"
+    },
+    "tryIt": "Wypróbuj",
     "caseStudies": {
       "auth": {
         "kicker": "Uwierzytelnianie backendowe i kontrola dostępu",
         "title": "Authentication & User Management API",
+        "why": "Każde narzędzie wewnętrzne, z którego korzystałem, wymagało logowania, a ja chciałem naprawdę zrozumieć, jak ono działa, zamiast kopiować je z tutoriala.",
+        "hard": "Szczegóły, które tutoriale pomijają: tokeny wygasające w trakcie sesji, bcrypt ignorujący wszystko po 72 bajtach, adresy e-mail różniące się tylko wielkością liter i testowanie tego wszystkiego na prawdziwej bazie zamiast na atrapie.",
+        "result": "Rejestracja, logowanie, role i lista użytkowników tylko dla admina, testowane na PostgreSQL w CI przy każdej zmianie. Cały proces możesz wypróbować powyżej.",
         "summary": "Rejestracja, logowanie, role i lista użytkowników dla admina w FastAPI, testowane na prawdziwym PostgreSQL. Możesz to wypróbować na żywo na stronie.",
-        "problem": "Wiele narzędzi wewnętrznych potrzebuje bezpiecznego dostępu użytkowników bez opierania się na dużych zewnętrznych systemach zarządzania tożsamością.",
-        "solution": "Serwis FastAPI z logowaniem JWT, chronionym dostępem użytkownika, uprawnieniami opartymi o role, walidacją i trwałym zapisem w PostgreSQL.",
-        "businessValue": "Powtarzalny backend uwierzytelniania dla dashboardów, paneli administracyjnych i narzędzi wewnętrznych, gdzie bezpieczna kontrola dostępu ma znaczenie.",
-        "productionThinking": "Zbudowane z kontrolą dostępu opartą na rolach, walidacją JWT, hashowaniem haseł, migracjami bazy danych, uporządkowaną walidacją danych wejściowych i konfiguracją środowiskową dla niezawodnego zachowania API.",
         "stack": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy"],
         "screenshot": "Interaktywne demo dostępne w widoku projektu."
       },
       "jarvis": {
         "kicker": "Prywatne środowisko automatyzacji AI",
         "title": "JARVIS — prywatne środowisko automatyzacji AI",
+        "why": "Moje notatki z researchu, analizy ofert pracy i notatki o serwerach były rozrzucone po narzędziach i czatach, które wszystko zapominały. Chciałem jednego prywatnego miejsca, które pamięta kontekst.",
+        "hard": "Bezpieczne uruchomienie na własnym serwerze: sekrety poza przestrzenią roboczą, odizolowane zadania cykliczne i jasne rozróżnienie, co daje OpenClaw, a co zbudowałem wokół niego.",
+        "result": "Prywatny asystent, z którego korzystam przez Telegram, z trwałą pamięcią, zaplanowanym monitoringiem i udokumentowanym planem niezawodności.",
         "summary": "Mój prywatny asystent AI na serwerze Linux, którym sam zarządzam: dostęp przez Telegram, zaplanowany monitoring i pamięć między sesjami.",
-        "problem": "Research techniczny, analiza ofert pracy, notatki infrastrukturalne i decyzje projektowe były rozproszone między narzędziami i sesjami.",
-        "solution": "Środowisko OpenClaw zainstalowane przez npm i uruchomione jako usługa użytkownika systemd na samodzielnie zarządzanym serwerze Hetzner ARM64 z Ubuntu 24.04, modelem DeepSeek V4 Pro, trwałą pamięcią, cyklicznym monitoringiem i dostępem przez Telegram.",
-        "businessValue": "Utrzymuje kontekst techniczny, wyniki researchu i powtarzalne procesy operacyjne w jednym prywatnym środowisku.",
-        "productionThinking": "Jasne granice platformy, ochrona sekretów, izolowane zadania cykliczne, monitoring zasobów, udokumentowane ograniczenia i plan poprawy niezawodności.",
         "stack": ["OpenClaw", "Linux/VPS", "DeepSeek V4 Pro", "Telegram"]
       },
       "nova": {
         "kicker": "Case study e-commerce we Flasku",
         "title": "NOVA Market",
+        "why": "Witrynę sklepu łatwo zrobić ładną. Chciałem zbudować to, czego nie widać: konta, ceny, których klient nie może zmienić, i płatności potwierdzane jak należy.",
+        "hard": "Granice zaufania. Sumy liczy serwer, zamówienie jest opłacone dopiero po podpisanym webhooku Stripe, a ten sam webhook otrzymany dwa razy niczego nie zmienia.",
+        "result": "Wdrożony sklep we Flasku z testową płatnością Stripe i historią zamówień. Udokumentowane lokalne uruchomienie przechodzi 40 testów na odizolowanym PostgreSQL.",
         "summary": "Sklep internetowy we Flasku z kontami, koszykiem i testową płatnością Stripe. Ceny liczy serwer, a płatności potwierdzają podpisane webhooki.",
-        "problem": "Sam interfejs sklepu nie pokazuje granic zaufania, trwałości danych ani obsługi błędów wymaganych w procesie zakupowym.",
-        "solution": "Sklep we Flasku z PostgreSQL, kontami klientów, cenami i sumami wyliczanymi na serwerze oraz płatnościami przez Stripe Sandbox.",
-        "businessValue": "Pokazuje pełną ścieżkę klienta oraz mechanizmy backendowe potrzebne do zachowania wiarygodnych kwot, płatności i statusów zamówień.",
-        "productionThinking": "Podpisane webhooki potwierdzają płatności testowe idempotentnie. PostgreSQL przechowuje liczniki limitów żądań wspólne dla procesów aplikacji.",
         "stack": ["Python", "Flask", "PostgreSQL", "Stripe Sandbox"]
       },
       "nordicHearth": {
         "kicker": "Zamówienia i analityka restauracji",
         "title": "Nordic Hearth",
+        "why": "Po latach w restauracjach wiedziałem, gdzie zamówienia i raporty się sypią, więc zbudowałem system, jakiego sam chciałbym w pracowity wieczór.",
+        "hard": "Bezpieczne powtarzanie płatności: zamówienie przechodzi raz, nawet jeśli przyjdzie dwa razy, a raporty liczą tylko opłacone zamówienia. Osobnym wyzwaniem było publiczne demo ze wspólnymi danymi testowymi i ograniczoną rolą admina.",
+        "result": "Działające demo z zamówieniami gości, panelem admina, analityką sprzedaży i eksportem CSV, testowane na poziomie backendu, frontendu i przeglądarki.",
         "summary": "Zamówienia, obsługa zamówień i raporty sprzedaży dla restauracji, w React, FastAPI i PostgreSQL. Płatność przechodzi tylko raz, nawet przy podwójnym kliknięciu.",
-        "problem": "Restauracja potrzebuje przejrzystej ścieżki zamówienia i wiarygodnych danych operacyjnych bez mieszania aktywności klientów z danymi historycznymi.",
-        "solution": "Interfejs do składania zamówień w React i TypeScript, z backendem FastAPI i bazą PostgreSQL. Checkout obsługuje płatności transakcyjnie i idempotentnie.",
-        "businessValue": "Administratorzy mogą śledzić realizację, analizować opłacone zamówienia i eksportować raporty SQL do CSV.",
-        "productionThinking": "Dostęp według ról, współdzielone dane syntetyczne, Docker Compose oraz automatyczne testy backendu, frontendu i przeglądarki. Frontend i backend działają jako osobne usługi na Render.",
         "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL"]
       },
       "living": {
         "kicker": "Koncepcja produktu cyfrowego rozwijana na podstawie badań",
         "title": "Living Startpakke",
+        "why": "Ważna codzienna wiedza o człowieku jest często rozproszona między członkami rodziny, dokumenty i doświadczony personel. Chciałem sprawdzić z prawdziwymi ludźmi, czy produkt może w tym pomóc.",
+        "hard": "Nie przeskakiwać za wcześnie do aplikacji: ankieta z 45 odpowiedziami, wywiady i rozmowy z ekspertami oraz zmiana kierunku, gdy badania wskazały coś innego.",
+        "result": "Klikalny prototyp w Figmie z fikcyjnymi danymi, teraz na etapie pierwszych opinii. To koncepcja w fazie odkrywania, a nie gotowy produkt.",
         "summary": "Badanie produktu o tym, jak rodziny i personel dzielą się codzienną wiedzą: ankieta, wywiady i klikalny prototyp. Wciąż na etapie odkrywania.",
-        "problem": "Istotna wiedza o codziennym funkcjonowaniu może być rozproszona między rodziną, dokumentami, rutynami i doświadczonym personelem.",
-        "discovery": "45 odpowiedzi ankietowych, wywiady jakościowe, perspektywa ekspercka oraz zanonimizowane podsumowania kontaktów z interesariuszami i analizy otoczenia wyznaczają kierunek koncepcji.",
-        "currentDirection": "Aktualizowana koncepcja wiedzy skupiona na priorytetyzacji, aktualności i kontrolowanym dostępie.",
-        "currentStage": "Klikalny prototyp koncepcyjny · Trwa wstępny kontakt w sprawie opinii o prototypie",
-        "cardLabels": {
-          "problem": "Problem",
-          "discovery": "Product Discovery",
-          "currentDirection": "Obecny kierunek",
-          "currentStage": "Aktualny etap"
-        },
         "stack": ["Product Discovery", "User Research", "Analiza insightów", "Figma"]
       },
       "hospitalityWordpress": {
         "kicker": "Niezależny prototyp WordPress",
         "title": "Modernizacja strony lokalu gastronomicznego",
+        "why": "Chciałem sprawdzić, czy firma gastronomiczna może aktualizować menu i informacje dla gości po norwesku i angielsku bez dzwonienia do programisty.",
+        "hard": "Poprawić treści, nie psując tego, co działa. Istniejący system rezerwacji zostaje bez zmian, a właściciele woleli zachować obecny wygląd zamiast przebudowy.",
+        "result": "Lokalny prototyp na motywie blokowym WordPressa z edytowalnym menu, cenami i alergenami. Został pokazany do oceny; nie był zamówiony ani opublikowany.",
         "summary": "Samodzielny prototyp nowej strony w WordPressie dla firmy gastronomicznej, po norwesku i angielsku, pokazany właścicielom do oceny.",
-        "problem": "Ułatwić aktualizację menu i informacji dla gości po norwesku i angielsku bez zastępowania dotychczasowego procesu rezerwacji.",
-        "solution": "Lokalny motyw blokowy WordPress z blokami wielokrotnego użytku, edycją w Gutenbergu i responsywną nawigacją obsługiwaną klawiaturą.",
-        "businessValue": "Redaktorzy mogą aktualizować opisy dań, ceny i alergeny bez zmian w kodzie motywu.",
-        "productionThinking": "Lokalne testy regresji i weryfikacja treści. W rozmowach priorytetem okazało się zachowanie dotychczasowej identyfikacji wizualnej.",
         "stack": ["WordPress", "PHP", "Gutenberg", "JavaScript", "Wielojęzyczny UX"]
       },
       "classifier": {
         "kicker": "Backendowy serwis wspierany przez AI",
         "title": "AI-assisted Image Classification API",
+        "why": "Chciałem sprawdzić, jak daleko zajdzie wytrenowany model AI na prawdziwych zdjęciach bez żadnego douczania i czego wymaga uruchomienie go za API.",
+        "hard": "Utrzymanie serwera w działaniu. Model jest duży, ładuje się przy pierwszym użyciu i działa na CPU, więc zapytania czekają w krótkiej kolejce i dostają jasną odpowiedź „zajęte”, zamiast wisieć. Pliki są sprawdzane, zanim obraz zostanie zdekodowany.",
+        "result": "Wgraj zdjęcie powyżej, a OpenCLIP dopasuje je do 250 wbudowanych etykiet albo Twoich własnych. Procent porównuje etykiety ze sobą; nie jest miarą trafności modelu.",
         "summary": "Wgraj zdjęcie, a OpenCLIP dopasuje je do 250 wbudowanych etykiet albo Twoich własnych, bez trenowania. Działa na żywo przez API.",
-        "problem": "Zespoły często potrzebują szybkiej klasyfikacji przesyłanych treści wizualnych bez inwestowania w dedykowaną infrastrukturę ML.",
-        "solution": "FastAPI integruje gotowy model OpenCLIP działający w PyTorch. Klasyfikuje obrazy metodą zero-shot wobec etykiet z zestawu lub podanych przez użytkownika.",
-        "businessValue": "Sugeruje etykiety i pomaga we wstępnym porządkowaniu obrazów.",
-        "productionThinking": "Sprawdza przesłane pliki, ładuje model przy pierwszym użyciu i zwraca dane JSON z konfigurowalnym progiem wyniku.",
         "stack": ["Python", "FastAPI", "OpenCLIP", "PyTorch"],
         "screenshot": "Interaktywne demo dostępne w widoku projektu."
       },
       "handTracking": {
         "kicker": "Desktopowy projekt widzenia komputerowego",
         "title": "Hand Tracking Effects",
+        "why": "Chciałem rysować i nagrywać ekran bez dotykania myszki, używając tylko kamery.",
+        "hard": "Zamiana drżących punktów dłoni w gesty, które działają za każdym razem, i testowanie reguł gestów bez podłączonej kamery.",
+        "result": "Aplikacja desktopowa w Pythonie, która rysuje, robi zrzuty ekranu i nagrywa wideo gestami, z testami w CI na Windowsie.",
         "summary": "Aplikacja desktopowa w Pythonie: rysowanie, zrzuty ekranu i nagrywanie wideo gestami dłoni przed kamerą.",
-        "problem": "Jak sterować rysowaniem i zapisem obrazu z kamery bez klikania myszą?",
-        "solution": "Aplikacja desktopowa w Pythonie wykorzystuje reguły, by przekładać punkty dłoni z MediaPipe na akcje: rysowanie, zrzuty i nagrywanie.",
-        "businessValue": "Jeden interfejs do rysowania na podglądzie z kamery i nagrywania krótkich demonstracji za pomocą gestów.",
-        "productionThinking": "Ustawienia JSON, testy logiki, logowanie błędów i skrypt pakowania na Windows z autotestem bez użycia urządzeń.",
         "stack": [
           "Python",
           "OpenCV",
@@ -379,20 +366,33 @@
       "imageProcessing": {
         "kicker": "Backendowy serwis przetwarzania obrazów",
         "title": "Image Processing API",
+        "why": "Zmiana rozmiaru i obracanie obrazów to drobna praca, którą ludzie wciąż robią ręcznie, a przy okazji dobry sposób, żeby poznać przesyłanie plików od początku do końca.",
+        "hard": "Traktowanie każdego pliku jako niezaufanego: sprawdzenie prawdziwego typu i liczby pikseli przed dekodowaniem, limit rozmiaru i pewność, że szybkie zmiany nigdy nie pokażą starszego wyniku.",
+        "result": "Wybierz obraz powyżej i zmień rozmiar, obrót albo kolor. API zwraca plik PNG do pobrania.",
         "summary": "Zmiana rozmiaru, obracanie i odcienie szarości przez API oparte na Pillow, z kontrolą, która odrzuca niebezpieczne pliki.",
-        "problem": "Zespoły tracą czas na ręczne resize, konwersję albo obracanie obrazów w narzędziach desktopowych lub rozproszonych skryptach.",
-        "solution": "Serwis FastAPI, który przyjmuje upload obrazu i wykonuje resize, konwersję do grayscale albo rotation przez API-driven processing oraz zwraca PNG gotowy do pobrania.",
-        "businessValue": "Automatyzuje powtarzalne operacje na obrazach, poprawia spójność outputu i umożliwia integrację z wewnętrznymi workflow albo content pipelines.",
-        "productionThinking": "Walidacja MIME, limity uploadu, deterministyczny format wyjściowy, zabezpieczenia przy dekodowaniu obrazów i bezpieczne przetwarzanie in-memory bez wycieków plików tymczasowych.",
         "stack": ["Python", "FastAPI", "Pillow", "File Upload"],
         "screenshot": "Interaktywne demo dostępne w widoku projektu."
+      },
+      "passwordChecker": {
+        "kicker": "Integracja API z dbałością o prywatność",
+        "title": "Sprawdzanie wycieków haseł",
+        "why": "Chciałem sprawdzania haseł, które jest bezpieczne na publicznej stronie, gdzie nikt, łącznie ze mną, nie widzi hasła.",
+        "hard": "Wysyłanie jak najmniej. Przeglądarka liczy skrót hasła i wysyła tylko pierwsze 5 znaków, a API wypełnia odpowiedź tak, że jej rozmiar niczego nie zdradza.",
+        "result": "Wpisz hasło powyżej. Odpowiedź mówi, ile razy pojawiło się w znanych wyciekach, a samo hasło nigdy nie opuszcza Twojej przeglądarki.",
+        "summary": "Sprawdzanie hasła, które nigdy nie wysyła hasła: przeglądarka liczy skrót i pyta API tylko o 5-znakowy prefiks.",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Web Crypto",
+          "Have I Been Pwned"
+        ]
       }
     }
   },
   "nordicHearth": {
     "eyebrow": "Case study: zamówienia i analityka restauracji",
     "title": "Nordic Hearth",
-    "subtitle": "System zamawiania dla restauracji z panelem administratora, analityką sprzedaży i eksportem raportów CSV. Zbudowany w React, TypeScript, FastAPI i PostgreSQL.",
+    "subtitle": "System zamówień dla restauracji z panelem admina, analityką sprzedaży i eksportem CSV, zbudowany w React, TypeScript, FastAPI i PostgreSQL przez kogoś, kto sam przepracował te pracowite wieczory.",
     "status": "Działające demo portfolio · współdzielone dane syntetyczne",
     "coldStart": "Demo działa na darmowej instancji. Pierwsze żądanie po bezczynności może potrwać około minuty.",
     "disclaimer": "Nordic Hearth jest technicznym demo portfolio, nie prawdziwą restauracją. Zamówienia i płatności są danymi syntetycznymi. Aktywność w demo może być widoczna dla innych odwiedzających.",
@@ -466,7 +466,7 @@
     },
     "hero": {
       "eyebrow": "Flask · PostgreSQL · Stripe Sandbox",
-      "title": "Kompletna ścieżka e-commerce zbudowana jako wdrożone case study portfolio.",
+      "title": "Sklep internetowy, w którym o cenie decyduje serwer, a nie przeglądarka.",
       "description": "NOVA Market łączy interfejs sklepu we Flasku z zapisem zamówień w PostgreSQL. Ceny i sumy wylicza serwer. Checkout korzysta ze Stripe Sandbox, a podpisane webhooki potwierdzają płatności testowe idempotentnie.",
       "status": "Działające demo portfolio · Stripe Sandbox",
       "language": "Interfejs aplikacji po angielsku",
@@ -804,7 +804,7 @@
   },
   "jarvis": {
     "title": "JARVIS — prywatne środowisko automatyzacji AI",
-    "subtitle": "Działające środowisko oparte na OpenClaw do researchu, trwałego kontekstu, cyklicznego monitoringu i codziennych automatyzacji technicznych.",
+    "subtitle": "Mój prywatny asystent AI zbudowany na OpenClaw: jedno miejsce na research, trwały kontekst, zaplanowany monitoring i codzienne zadania techniczne.",
     "status": "Działające prywatne środowisko · Aktywnie rozwijane",
     "privateRepository": "Prywatne repozytorium 🔒",
     "facts": [
@@ -1002,10 +1002,7 @@
     }
   },
   "pwnedProject": {
-    "title": "Pwned Password Check",
     "desc": "Sprawdź, czy hasło pojawiło się w wyciekach danych. Przeglądarka liczy hash hasła i wysyła tylko pierwsze 5 znaków hasha, więc ani hasło, ani jego pełny hash nie opuszczają Twojego urządzenia.",
-    "arch": "Architektura",
-    "archDesc": "Przeglądarka oblicza hash SHA-1 hasła za pomocą Web Crypto API i wysyła tylko pierwsze 5 znaków do endpointu FastAPI. Backend pobiera z Have I Been Pwned wszystkie hashe o tym prefiksie i zwraca je z wypełnieniem (padding), dzięki czemu rozmiar odpowiedzi niczego nie zdradza.",
     "password":"Wprowadź hasło",
     "placeHolderPassword":"Wprowadź hasło, aby sprawdzić",
     "passwordRequired":"Wpisz hasło.",
@@ -1018,12 +1015,7 @@
     "resultFound_few": "Znaleziono w znanych wyciekach: {{formattedCount}} razy.",
     "resultFound_many": "Znaleziono w znanych wyciekach: {{formattedCount}} razy.",
     "resultFound_other": "Znaleziono w znanych wyciekach: {{formattedCount}} razy.",
-    "resultNotFound": "Nie znaleziono w znanych wyciekach.",
-    "howTitle": "JAK TO DZIAŁA",
-    "how1": "Przeglądarka oblicza hash SHA-1 hasła i wysyła do API tylko pierwsze 5 znaków.",
-    "how2": "HaveIBeenPwned zwraca listę pasujących hashy oraz liczbę ich wystąpień.",
-    "how3": "Przeglądarka porównuje pozostałą część hasha lokalnie, więc hasło nie opuszcza Twojego urządzenia.",
-    "docs": "Otwórz dokumentację backendu (FastAPI /docs)"
+    "resultNotFound": "Nie znaleziono w znanych wyciekach."
   },
   "imageEditor": {
     "desc": "Backendowe API do przetwarzania obrazów na żądanie: zmiana rozmiaru, konwersja do skali szarości, obrót, podgląd i eksport PNG.",

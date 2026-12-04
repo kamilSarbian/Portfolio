@@ -14,13 +14,11 @@ export default function ProjectAuth() {
   const { t } = useTranslation();
 
   return (
-    <DemoCaseStudyPage
-      caseId="auth"
-      descriptionKey="auth.desc"
-      highlightPrimary
-    >
+    <DemoCaseStudyPage caseId="auth" descriptionKey="auth.desc">
+      <AuthApiDemo />
+
       <section className="endpoint-panel">
-        <h2 className="endpoint-title">{t("auth.endpointsTitle")}</h2>
+        <h3 className="endpoint-title">{t("auth.endpointsTitle")}</h3>
 
         <div className="endpoint-grid">
           {ENDPOINTS.map(([method, path]) => (
@@ -31,10 +29,6 @@ export default function ProjectAuth() {
           ))}
         </div>
       </section>
-
-      <div className="divider" />
-
-      <AuthApiDemo />
     </DemoCaseStudyPage>
   );
 }

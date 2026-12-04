@@ -262,7 +262,6 @@
     "linkedin": "LinkedIn"
   },
   "projects": {
-    "label": "PROSJEKTER",
     "title": "Casestudier",
     "subtitle": "Hva jeg har bygget, hvorfor, og hva jeg lærte underveis. Det meste kjører live, så du kan prøve det selv.",
     "backToCaseStudies": "Tilbake til casestudier",
@@ -276,99 +275,87 @@
     "apiDocs": "API-dokumentasjon",
     "linksLabel": "Prosjektlenker",
     "caseLabels": {
-      "problem": "Problem",
-      "solution": "Løsning",
-      "businessValue": "Forretningsverdi",
-      "productionThinking": "Produksjonshensyn",
       "stack": "Teknologistakk"
     },
+    "storyLabels": {
+      "why": "Hvorfor jeg laget det",
+      "hard": "Hva som var vanskelig",
+      "result": "Resultatet"
+    },
+    "tryIt": "Prøv selv",
     "caseStudies": {
       "auth": {
         "kicker": "Backendautentisering og tilgangskontroll",
         "title": "Authentication & User Management API",
+        "why": "Alle interne verktøy jeg har brukt, trengte innlogging, og jeg ville forstå hvordan det fungerer i stedet for å kopiere det fra en veiledning.",
+        "hard": "Detaljene veiledninger hopper over: tokens som utløper midt i en økt, bcrypt som ignorerer alt etter 72 byte, e-postadresser som bare skiller seg med store og små bokstaver, og testing mot en ekte database i stedet for en etterligning.",
+        "result": "Registrering, innlogging, roller og en brukerliste bare for administratorer, testet mot PostgreSQL i CI ved hver endring. Du kan prøve hele flyten over.",
         "summary": "Registrering, innlogging, roller og en brukerliste for administratorer i FastAPI, testet mot ekte PostgreSQL. Du kan prøve det live på siden.",
-        "problem": "Mange interne verktøy trenger sikker brukertilgang uten å være avhengige av store eksterne identitetsløsninger.",
-        "solution": "En FastAPI-tjeneste med JWT-innlogging, beskyttet brukertilgang, rollebaserte rettigheter, validering og persistens i PostgreSQL.",
-        "businessValue": "Gjenbrukbar autentiseringsbackend for dashboards, adminpaneler og interne verktøy der sikker tilgangskontroll er viktig.",
-        "productionThinking": "Bygget med rollebasert tilgangskontroll, JWT-validering, passordhashing, databasemigrasjoner, strukturert validering av inndata og miljøbasert konfigurasjon for pålitelig API-atferd.",
         "stack": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy"],
         "screenshot": "Interaktiv demo tilgjengelig i prosjektvisningen."
       },
       "jarvis": {
         "kicker": "Privat AI-automatiseringsmiljø",
         "title": "JARVIS — privat AI-automatiseringsmiljø",
+        "why": "Notatene mine fra research, jobbanalyser og servere lå spredt i verktøy og chatter som glemte alt. Jeg ville ha ett privat sted som husker sammenhengen.",
+        "hard": "Å kjøre det trygt på min egen server: holde hemmeligheter utenfor arbeidsområdet, isolere planlagte jobber og være tydelig på hva OpenClaw gir og hva jeg har bygget rundt det.",
+        "result": "En privat assistent jeg bruker fra Telegram, med varig minne, planlagt overvåking og en dokumentert plan for pålitelighet.",
         "summary": "Min private AI-assistent på en Linux-server jeg drifter selv: tilgang via Telegram, planlagt overvåking og minne mellom økter.",
-        "problem": "Teknisk research, jobbanalyse, infrastrukturnotater og prosjektbeslutninger var spredt mellom ulike verktøy og økter.",
-        "solution": "Et OpenClaw-miljø installert via npm og kjørt som en systemd-brukertjeneste på en selvadministrert Hetzner ARM64-VPS med Ubuntu 24.04, DeepSeek V4 Pro, vedvarende minne, planlagt overvåking og Telegram-tilgang.",
-        "businessValue": "Samler teknisk kontekst, researchresultater og repeterbare driftsprosesser i ett privat miljø.",
-        "productionThinking": "Tydelige plattformgrenser, beskyttede hemmeligheter, isolerte planlagte økter, ressursovervåking, dokumenterte begrensninger og et konkret veikart for pålitelighet.",
         "stack": ["OpenClaw", "Linux/VPS", "DeepSeek V4 Pro", "Telegram"]
       },
       "nova": {
         "kicker": "E-handelscase med Flask",
         "title": "NOVA Market",
+        "why": "En butikkfasade er lett å få til å se bra ut. Jeg ville bygge det man ikke ser: kontoer, priser kunden ikke kan endre, og betalinger som bekreftes ordentlig.",
+        "hard": "Tillitsgrensene. Summene beregnes på serveren, en ordre regnes som betalt først når Stripes signerte webhook kommer, og samme webhook mottatt to ganger endrer ingenting.",
+        "result": "En nettbutikk i Flask i drift, med testbetaling i Stripe og ordrehistorikk. En dokumentert lokal kjøring består 40 tester mot en isolert PostgreSQL-database.",
         "summary": "En nettbutikk i Flask med kontoer, handlekurv og testbetaling med Stripe. Prisene beregnes på serveren, og betalinger bekreftes med signerte webhooks.",
-        "problem": "Et visuelt butikkgrensesnitt alene viser ikke tillitsgrenser, datalagring eller feilhåndtering i en komplett kjøpsprosess.",
-        "solution": "En nettbutikk med Flask, PostgreSQL og kundekontoer. Serveren beregner priser og totalsummer, og utsjekken bruker Stripe Sandbox.",
-        "businessValue": "Viser en komplett kundereise og backend-kontrollene som holder beløp, betalinger og ordrestatus pålitelige.",
-        "productionThinking": "Signerte webhooks bekrefter testbetalinger idempotent. PostgreSQL lagrer tellere for forespørselsgrenser som deles mellom applikasjonsprosessene.",
         "stack": ["Python", "Flask", "PostgreSQL", "Stripe Sandbox"]
       },
       "nordicHearth": {
         "kicker": "Restaurantbestilling og analyse",
         "title": "Nordic Hearth",
+        "why": "Etter mange år i restaurantbransjen visste jeg hvor bestillinger og rapporter går galt, så jeg laget systemet jeg selv hadde ønsket meg en travel kveld.",
+        "hard": "Å gjøre betalingen trygg å gjenta: en bestilling behandles én gang selv om den kommer to ganger, og rapportene teller bare betalte bestillinger. En offentlig demo med delte syntetiske data og en begrenset administratorrolle var en utfordring i seg selv.",
+        "result": "En live demo med gjestebestillinger, administratorpanel, salgsanalyse og CSV-eksport, testet på backend-, frontend- og nettlesernivå.",
         "summary": "Bestillinger, ordrehåndtering og salgsrapporter for en restaurant, laget med React, FastAPI og PostgreSQL. Betalinger går bare gjennom én gang, selv ved dobbeltklikk.",
-        "problem": "En restaurant trenger en tydelig bestillingsflyt og pålitelige driftsdata uten å blande kundeaktivitet med historisk rapportering.",
-        "solution": "Et bestillingsgrensesnitt i React og TypeScript med FastAPI og PostgreSQL. Utsjekken behandler betalinger transaksjonelt og idempotent.",
-        "businessValue": "Administratorer kan følge opp bestillinger, analysere betalte bestillinger og eksportere SQL-baserte rapporter som CSV.",
-        "productionThinking": "Rollebasert tilgang, delte syntetiske demodata, Docker Compose og automatiserte tester av backend, frontend og nettleserflyter. Frontend og backend kjører som egne tjenester på Render.",
         "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL"]
       },
       "living": {
         "kicker": "Innsiktsdrevet digitalt produktkonsept",
         "title": "Living Startpakke",
+        "why": "Viktig hverdagskunnskap om et menneske er ofte spredt mellom familie, dokumenter og erfarne ansatte. Jeg ville finne ut, sammen med ekte mennesker, om et produkt kunne hjelpe.",
+        "hard": "Å ikke hoppe for tidlig til en app: en spørreundersøkelse med 45 svar, intervjuer og samtaler med eksperter, og å endre retning da undersøkelsen pekte et annet sted.",
+        "result": "En klikkbar Figma-prototype med fiktive data, nå i tidlig tilbakemeldingsfase. Det er et konsept under utforsking, ikke et ferdig produkt.",
         "summary": "Produktutforskning av hvordan familier og ansatte deler hverdagskunnskap: spørreundersøkelse, intervjuer og en klikkbar prototype. Fortsatt i utforskningsfasen.",
-        "problem": "Viktig hverdagskunnskap kan være spredt mellom familier, dokumenter, rutiner og erfarne ansatte.",
-        "discovery": "45 svar på spørreundersøkelsen, kvalitative intervjuer, ekspertinnspill og anonymiserte sammendrag fra interessentarbeid og kartlegging av feltet gir retning til konseptet.",
-        "currentDirection": "Et levende og vedlikeholdbart kunnskapskonsept med fokus på prioritering, aktualitet og kontrollert tilgang.",
-        "currentStage": "Klikkbar konseptprototype · Innledende kontakt om tilbakemeldinger er i gang",
-        "cardLabels": {
-          "problem": "Problem",
-          "discovery": "Produktinnsikt",
-          "currentDirection": "Nåværende retning",
-          "currentStage": "Nåværende fase"
-        },
         "stack": ["Product Discovery", "Brukerinnsikt", "Innsiktsanalyse", "Figma"]
       },
       "hospitalityWordpress": {
         "kicker": "Selvinitiert WordPress-prototype",
         "title": "Modernisering av et serveringsnettsted",
+        "why": "Jeg ville se om et serveringssted kunne oppdatere menyer og besøksinformasjon på norsk og engelsk uten å ringe en utvikler.",
+        "hard": "Å forbedre innholdet uten å ødelegge det som fungerer. Det eksisterende bookingsystemet er urørt, og eierne ønsket å beholde dagens utseende i stedet for et nytt design.",
+        "result": "En lokal WordPress-prototype med blokktema og redigerbare menyer, priser og allergener. Den ble vist for tilbakemelding og ble ikke bestilt eller publisert.",
         "summary": "En selvinitiert WordPress-prototype for et serveringssted, på norsk og engelsk, vist til eierne for tilbakemelding.",
-        "problem": "Gjøre menyen og gjesteinformasjonen enklere å vedlikeholde på norsk og engelsk uten å erstatte den eksisterende reservasjonsløsningen.",
-        "solution": "Et lokalt WordPress-blokktema med gjenbrukbare blokker, redigering i Gutenberg og responsiv, tastaturvennlig navigasjon.",
-        "businessValue": "Redaktører kan oppdatere menybeskrivelser, priser og allergener uten å endre temakoden.",
-        "productionThinking": "Lokale regresjons- og innholdssjekker. Tilbakemeldingene viste at det var viktigst å bevare det eksisterende visuelle uttrykket.",
         "stack": ["WordPress", "PHP", "Gutenberg", "JavaScript", "Flerspråklig UX"]
       },
       "classifier": {
         "kicker": "AI-støttet backendtjeneste",
         "title": "AI-assisted Image Classification API",
+        "why": "Jeg ville se hvor langt en ferdigtrent AI-modell kommer på ekte bilder uten ekstra trening, og hva som skal til for å kjøre den bak et API.",
+        "hard": "Å holde serveren brukbar. Modellen er stor, lastes ved første bruk og kjører på CPU, så forespørsler venter i en kort kø og får et tydelig «opptatt»-svar i stedet for å henge. Filer sjekkes før bildet dekodes.",
+        "result": "Last opp et bilde over, så rangerer OpenCLIP det mot 250 innebygde merkelapper eller dine egne. Prosenten sammenligner merkelappene med hverandre; den måler ikke hvor treffsikker modellen er.",
         "summary": "Last opp et bilde, så matcher OpenCLIP det mot 250 innebygde merkelapper eller dine egne, uten trening. Kjører live via API-et.",
-        "problem": "Team trenger ofte en rask måte å klassifisere opplastet visuelt innhold på uten å investere i dedikert ML-infrastruktur.",
-        "solution": "FastAPI bruker en ferdigtrent OpenCLIP-modell som kjører i PyTorch. Den utfører zero-shot-klassifisering mot forhåndsvalgte eller brukerdefinerte etiketter.",
-        "businessValue": "Foreslår etiketter og hjelper med den første sorteringen av bilder.",
-        "productionThinking": "Validerer opplastinger, laster modellen ved første bruk og returnerer strukturert JSON med en justerbar minste poengsum.",
         "stack": ["Python", "FastAPI", "OpenCLIP", "PyTorch"],
         "screenshot": "Interaktiv demo tilgjengelig i prosjektvisningen."
       },
       "handTracking": {
         "kicker": "Skrivebordsprosjekt med maskinsyn",
         "title": "Hand Tracking Effects",
+        "why": "Jeg ville tegne og ta opp skjermen uten å røre musen, bare med et webkamera.",
+        "hard": "Å gjøre ustø håndpunkter om til bevegelser som virker hver gang, og å teste bevegelsesreglene uten tilkoblet kamera.",
+        "result": "Et Python-program for skrivebordet som tegner, tar skjermbilder og spiller inn video med håndbevegelser, med tester i CI på Windows.",
         "summary": "Et Python-program for skrivebordet der du tegner, tar skjermbilder og spiller inn video med håndbevegelser foran webkameraet.",
-        "problem": "Hvordan kan et webkamera brukes til å styre tegning og opptak uten museklikk?",
-        "solution": "En skrivebordsapp i Python bruker regler til å koble håndpunkter fra MediaPipe til tegning, skjermbilder og opptak.",
-        "businessValue": "Ett grensesnitt for å tegne på kamerabildet og ta opp korte demonstrasjoner ved hjelp av gester.",
-        "productionThinking": "JSON-innstillinger, tester av logikken, feillogging og et pakkeskript for Windows med selvtest uten bruk av kamera eller mikrofon.",
         "stack": [
           "Python",
           "OpenCV",
@@ -379,20 +366,33 @@
       "imageProcessing": {
         "kicker": "Backendtjeneste for bildebehandling",
         "title": "Image Processing API",
+        "why": "Å endre størrelse på og rotere bilder er en liten jobb folk fortsatt gjør for hånd, og en god måte å lære filopplasting fra start til slutt.",
+        "hard": "Å behandle hver fil som upålitelig: sjekke den ekte filtypen og antall piksler før dekoding, begrense størrelsen og sørge for at raske endringer aldri viser et eldre resultat.",
+        "result": "Velg et bilde over og endre størrelse, rotasjon eller farge. API-et returnerer en PNG du kan laste ned.",
         "summary": "Endre størrelse, rotere og gjøre bilder gråtone via et API bygget på Pillow, med sjekker som avviser usikre filer.",
-        "problem": "Team bruker tid på å endre størrelse, konvertere eller rotere bilder manuelt i desktop-verktøy eller spredte scripts.",
-        "solution": "En FastAPI-tjeneste som tar imot bildeopplastinger og utfører resizing, grayscale-konvertering eller rotation gjennom API-driven processing og nedlastbar PNG-output.",
-        "businessValue": "Automatiserer repeterende bildeoperasjoner, forbedrer output-konsistens og muliggjør integrasjon med interne workflows eller content pipelines.",
-        "productionThinking": "MIME-validering, upload size limits, deterministisk outputformat, sikring ved bildedekoding og trygg in-memory behandling uten lekkasje av midlertidige filer.",
         "stack": ["Python", "FastAPI", "Pillow", "File Upload"],
         "screenshot": "Interaktiv demo tilgjengelig i prosjektvisningen."
+      },
+      "passwordChecker": {
+        "kicker": "Personvernvennlig API-integrasjon",
+        "title": "Sjekk av lekkede passord",
+        "why": "Jeg ville ha en passordsjekk som er trygg på en offentlig nettside, der ingen, heller ikke jeg, kan se passordet.",
+        "hard": "Å sende så lite som mulig. Nettleseren lager en hash av passordet og sender bare de fem første tegnene, og API-et fyller ut svaret slik at størrelsen ikke avslører noe.",
+        "result": "Skriv inn et passord over. Svaret viser hvor ofte det finnes i kjente lekkasjer, og passordet forlater aldri nettleseren din.",
+        "summary": "En passordsjekk som aldri sender passordet: nettleseren lager en hash og spør API-et bare om et prefiks på fem tegn.",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Web Crypto",
+          "Have I Been Pwned"
+        ]
       }
     }
   },
   "nordicHearth": {
     "eyebrow": "Casestudie: restaurantbestilling og analyse",
     "title": "Nordic Hearth",
-    "subtitle": "Et bestillingssystem for restaurant med administratorpanel, salgsanalyse og eksport av CSV-rapporter. Bygget med React, TypeScript, FastAPI og PostgreSQL.",
+    "subtitle": "Et bestillingssystem for restauranter med administratorpanel, salgsanalyse og CSV-eksport, laget med React, TypeScript, FastAPI og PostgreSQL av en som selv har jobbet de travle kveldene.",
     "status": "Live portfoliodemo · delte syntetiske data",
     "coldStart": "Demoen kjører på en gratis instans. Den første forespørselen etter inaktivitet kan ta omtrent ett minutt.",
     "disclaimer": "Nordic Hearth er en teknisk portfoliodemo, ikke en ekte restaurant. Ordre- og betalingsdata er syntetiske. Demoaktivitet kan være synlig for andre besøkende.",
@@ -466,7 +466,7 @@
     },
     "hero": {
       "eyebrow": "Flask · PostgreSQL · Stripe Sandbox",
-      "title": "En komplett e-handelsreise bygget som en utrullbar porteføljecase.",
+      "title": "En nettbutikk der serveren, ikke nettleseren, bestemmer hva ting koster.",
       "description": "NOVA Market kombinerer en nettbutikk i Flask med lagring av bestillinger i PostgreSQL. Serveren beregner priser og totalsummer. Utsjekken bruker Stripe Sandbox, og signerte webhooks bekrefter testbetalinger idempotent.",
       "status": "Live porteføljedemo · Stripe Sandbox",
       "language": "Engelsk applikasjonsgrensesnitt",
@@ -804,7 +804,7 @@
   },
   "jarvis": {
     "title": "JARVIS — privat AI-automatiseringsmiljø",
-    "subtitle": "Et operativt OpenClaw-basert arbeidsmiljø for research, vedvarende kontekst, planlagt overvåking og daglig teknisk automatisering.",
+    "subtitle": "Min private AI-assistent bygget på OpenClaw: ett arbeidsområde for research, varig kontekst, planlagt overvåking og daglige tekniske oppgaver.",
     "status": "Operativt privat miljø · Videreutvikles løpende",
     "privateRepository": "Privat kodearkiv 🔒",
     "facts": [
@@ -1002,10 +1002,7 @@
     }
   },
   "pwnedProject": {
-    "title": "Pwned Password Check",
     "desc": "Sjekk om et passord har dukket opp i datalekkasjer. Nettleseren beregner hashen av passordet og sender bare de første 5 tegnene, så verken passordet eller hele hashen forlater enheten din.",
-    "arch": "Arkitektur",
-    "archDesc": "Nettleseren beregner SHA-1-hashen av passordet med Web Crypto API og sender bare de første 5 tegnene til et FastAPI-endepunkt. Backend henter alle hasher med samme prefiks fra Have I Been Pwned og returnerer dem med utfylling (padding), slik at størrelsen på svaret ikke avslører noe.",
     "password":"Skriv inn passord",
     "placeHolderPassword":"Skriv inn et passord for å sjekke",
     "passwordRequired":"Skriv inn et passord.",
@@ -1018,12 +1015,7 @@
     "resultFound_few": "Funnet i kjente datalekkasjer: {{formattedCount}} ganger.",
     "resultFound_many": "Funnet i kjente datalekkasjer: {{formattedCount}} ganger.",
     "resultFound_other": "Funnet i kjente datalekkasjer: {{formattedCount}} ganger.",
-    "resultNotFound": "Ikke funnet i kjente datalekkasjer.",
-    "howTitle": "HVORDAN DET FUNGERER",
-    "how1": "Nettleseren beregner SHA-1-hashen av passordet og sender bare de første 5 tegnene til API-et.",
-    "how2": "HaveIBeenPwned returnerer en liste over matchende hasher og hvor mange ganger de forekommer.",
-    "how3": "Nettleseren sammenligner resten av hashen lokalt, så passordet forlater aldri enheten din.",
-    "docs": "Åpne backend-dokumentasjonen (FastAPI /docs)"
+    "resultNotFound": "Ikke funnet i kjente datalekkasjer."
   },
   "imageEditor": {
     "desc": "Backend-API for bildebehandling ved behov, med endring av størrelse, konvertering til gråtoner, rotering, forhåndsvisning og PNG-eksport.",
