@@ -400,7 +400,8 @@
     "coldStart": "Demoen kjører på en gratis instans. Den første forespørselen etter inaktivitet kan ta omtrent ett minutt.",
     "disclaimer": "Nordic Hearth er en teknisk portfoliodemo, ikke en ekte restaurant. Ordre- og betalingsdata er syntetiske. Demoaktivitet kan være synlig for andre besøkende.",
     "cta": {
-      "live": "Åpne live-demo"
+      "live": "Åpne live-demo",
+      "source": "Se kildekoden"
     },
     "problem": {
       "title": "Problemet",
@@ -977,6 +978,7 @@
   "handTracking": {
     "overview": "En skrivebordsapp i Python som sporer opptil to hender med et webkamera. Du kan tegne, lagre skjermbilder og ta opp video med håndbevegelser.",
     "status": "Skrivebordsprosjekt · Kjøres fra kildekoden",
+    "screenshotAlt": "Startmenyen i appen: hurtigstart, de viktigste håndbevegelsene og fem moduser som velges ved å peke og klype.",
     "sections": {
       "contribution": {
         "title": "Mitt bidrag",
@@ -1074,6 +1076,12 @@
   },
   "imageClassifier": {
     "desc": "FastAPI-demoen bruker en ferdigtrent OpenCLIP-modell i PyTorch til å sammenligne et bilde med valgte tekstetiketter. Modellen trenger ikke trening på disse etikettene.",
+    "example": {
+      "title": "Eksempel på resultat",
+      "caption": "Et skogbilde i smart-modus: Forest 94 %, Nature 4 %.",
+      "responseAlt": "API-svaret for skogbildet med merkelappene Forest og Nature og poengsummene deres.",
+      "predictionsAlt": "Beste treff Forest 94 % og Nature 4 % over en forhåndsvisning av skogbildet."
+    },
     "warning":"Merk",
     "warningDesc":"Modellen lastes ved første klassifisering. Prosenten viser relativt samsvar blant de valgte etikettene, ikke modellens målte treffsikkerhet.",
     "pick": "Velg bilde",

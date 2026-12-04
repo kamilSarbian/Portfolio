@@ -401,7 +401,8 @@
     "coldStart": "Hosted on a free instance. The first request after inactivity may take a minute while the backend starts.",
     "disclaimer": "Nordic Hearth is a technical portfolio demo, not a real restaurant. Orders and payment records use synthetic data. Demo activity is shared with other visitors.",
     "cta": {
-      "live": "Open live demo"
+      "live": "Open live demo",
+      "source": "Explore source code"
     },
     "problem": {
       "title": "The problem",
@@ -978,6 +979,7 @@
   "handTracking": {
     "overview": "A Python desktop app that tracks up to two hands with a webcam and lets you draw, save screenshots or record video using gestures.",
     "status": "Desktop project · Run from source",
+    "screenshotAlt": "The app's start menu: quick start, the main gestures and five modes chosen by pointing and pinching.",
     "sections": {
       "contribution": {
         "title": "My Contribution",
@@ -1077,6 +1079,12 @@
   },
   "imageClassifier": {
     "desc": "This FastAPI demo uses a pretrained OpenCLIP model in PyTorch to compare an image with selected text labels. No training on those labels is required.",
+    "example": {
+      "title": "Example result",
+      "caption": "A forest photo in smart mode: Forest 94%, Nature 4%.",
+      "responseAlt": "API response for the forest photo with the labels Forest and Nature and their scores.",
+      "predictionsAlt": "Top predictions Forest 94% and Nature 4% above a preview of the forest photo."
+    },
     "warning":"Note",
     "warningDesc":"The model loads on the first classification request. The percentage is a relative match score among the selected labels, not a measurement of model accuracy.",
     "pick": "Choose image",
