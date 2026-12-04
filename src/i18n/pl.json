@@ -397,7 +397,8 @@
     "coldStart": "Demo działa na darmowej instancji. Pierwsze żądanie po bezczynności może potrwać około minuty.",
     "disclaimer": "Nordic Hearth jest technicznym demo portfolio, nie prawdziwą restauracją. Zamówienia i płatności są danymi syntetycznymi. Aktywność w demo może być widoczna dla innych odwiedzających.",
     "cta": {
-      "live": "Otwórz demo"
+      "live": "Otwórz demo",
+      "source": "Zobacz kod źródłowy"
     },
     "problem": {
       "title": "Problem",
@@ -974,6 +975,7 @@
   "handTracking": {
     "overview": "Aplikacja desktopowa w Pythonie śledzi kamerą do dwóch dłoni. Gestami można rysować, zapisywać zrzuty i nagrywać wideo.",
     "status": "Projekt desktopowy · Uruchamianie z kodu",
+    "screenshotAlt": "Menu startowe aplikacji: szybki start, główne gesty i pięć trybów wybieranych wskazaniem i uszczypnięciem.",
     "sections": {
       "contribution": {
         "title": "Mój wkład",
@@ -1071,6 +1073,12 @@
   },
   "imageClassifier": {
     "desc": "Demo FastAPI używa gotowego modelu OpenCLIP w PyTorch do porównania obrazu z wybranymi etykietami tekstowymi. Nie wymaga trenowania modelu pod te etykiety.",
+    "example": {
+      "title": "Przykładowy wynik",
+      "caption": "Zdjęcie lasu w trybie smart: Forest 94%, Nature 4%.",
+      "responseAlt": "Odpowiedź API dla zdjęcia lasu z etykietami Forest i Nature oraz ich wynikami.",
+      "predictionsAlt": "Najlepsze dopasowania Forest 94% i Nature 4% nad podglądem zdjęcia lasu."
+    },
     "warning":"Uwaga",
     "warningDesc":"Model ładuje się przy pierwszej próbie klasyfikacji. Procent pokazuje względne dopasowanie wśród wybranych etykiet, a nie zmierzoną skuteczność modelu.",
     "pick": "Wybierz obraz",

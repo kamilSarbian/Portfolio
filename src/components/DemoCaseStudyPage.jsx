@@ -10,7 +10,7 @@ import CaseStudyStory from "./CaseStudyStory";
  * password checker): a short header, the demo itself first, then why it was
  * built, what was hard and the result, then the stack and links.
  */
-export default function DemoCaseStudyPage({ caseId, descriptionKey, children }) {
+export default function DemoCaseStudyPage({ caseId, descriptionKey, after = null, children }) {
   const { t } = useTranslation();
   const stack = asArray(t(`projects.caseStudies.${caseId}.stack`, { returnObjects: true }));
 
@@ -29,6 +29,8 @@ export default function DemoCaseStudyPage({ caseId, descriptionKey, children }) 
         <h2 className="demo-panel-title">{t("projects.tryIt")}</h2>
         {children}
       </section>
+
+      {after}
 
       <CaseStudyStory caseId={caseId} />
 

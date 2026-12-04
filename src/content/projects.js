@@ -14,6 +14,7 @@ export const PROJECTS = Object.freeze([
     path: "/projects/nordic-hearth",
     image: "/projects/thumbs/nordic-hearth.webp",
     liveUrl: NORDIC_HEARTH_LINKS.liveUrl,
+    githubUrl: NORDIC_HEARTH_LINKS.repositoryUrl,
   },
   {
     id: "nova",
@@ -59,11 +60,12 @@ export const PROJECTS = Object.freeze([
     id: "hospitalityWordpress",
     path: "/projects/hospitality-wordpress",
     tile: "WP",
+    privateRepository: true,
   },
   {
     id: "handTracking",
     path: "/projects/hand-tracking",
-    tile: "CV",
+    image: "/projects/thumbs/hand-tracking.webp",
     githubUrl: HAND_TRACKING_REPOSITORY_URL,
   },
 ]);
