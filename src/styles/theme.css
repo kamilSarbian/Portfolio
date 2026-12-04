@@ -2691,3 +2691,50 @@ a.brand{ color: inherit; }
 @media (max-width: 760px){
   .case-story{ grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===============================
+   Accessibility and layout stability
+================================ */
+.skip-link{
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 650;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus{
+  transform: none;
+}
+
+/* One visible focus style for everything keyboard users can reach. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible{
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Programmatic focus targets (main, page headings) need no ring. */
+[tabindex="-1"]:focus{
+  outline: none;
+}
+
+/* Reserve the page height while a route loads, so the footer does not jump
+   when the content arrives (this caused most of the layout shift). */
+main.container{
+  min-height: calc(100vh - 160px);
+  min-height: calc(100svh - 160px);
+}
+
+.route-loading{
+  min-height: 60vh;
+}

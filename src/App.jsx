@@ -45,14 +45,31 @@ const ProjectNovaMarket = lazy(() => import("./pages/ProjectNovaMarket"));
 const ProjectNordicHearth = lazy(() => import("./pages/ProjectNordicHearth"));
 const ProjectHandTracking = lazy(() => import("./pages/ProjectHandTracking"));
 
+// The last path whose heading received focus. Module-level because RouteScroll
+// remounts with every route; null until the first page has rendered.
+let previousPath = null;
+
+function focusMainHeading() {
+  const heading = document.querySelector("main h1");
+  if (!heading) return;
+  if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+}
+
 function RouteScroll() {
   const { hash, pathname } = useLocation();
 
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      // After a client-side navigation, move focus to the new page's heading
+      // so keyboard and screen-reader users start at the new content. The
+      // first page load keeps the browser's default focus.
+      if (previousPath !== null && previousPath !== pathname) focusMainHeading();
+      previousPath = pathname;
       return undefined;
     }
+    previousPath = pathname;
 
     const targetId = decodeHashTarget(hash);
     const timer = window.setTimeout(() => {
@@ -100,18 +117,29 @@ export default function App() {
   }
 
   const routeFallback = (
-    <div className="card">
+    <div className="card route-loading">
       <p className="p" role="status">{t("routeLoading")}</p>
     </div>
   );
+
+  function skipToContent(event) {
+    const main = document.getElementById("main");
+    if (!main) return;
+    event.preventDefault();
+    main.focus();
+  }
 
   return (
     <div className={`app ${theme}`}>
       <RouteMeta />
 
+      <a className="skip-link" href="#main" onClick={skipToContent}>
+        {t("a11y.skipToContent")}
+      </a>
+
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-      <main className="container">
+      <main className="container" id="main" tabIndex={-1}>
         {/* Keyed by path so a failed route recovers on navigation and each
             route shows the loading fallback instead of the previous page. */}
         <RouteErrorBoundary key={location.pathname}>
