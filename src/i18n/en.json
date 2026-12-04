@@ -16,7 +16,7 @@
 
   },
   "seo": {
-    "imageAlt": "Kamil Sarbian — Software Developer specializing in backend systems, AI automation, and research-led digital products.",
+    "imageAlt": "Kamil Sarbian, backend and full-stack developer in Oslo: 13 years in restaurants, now building the software behind them.",
     "routes": {
       "home": {
         "title": "Kamil Sarbian | Backend & Full-stack Developer in Oslo",
@@ -107,6 +107,9 @@
     "timeout": "The server took too long to respond. Please try again."
   },
   "routeLoading": "Loading page…",
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
   "routeError": {
     "title": "This page could not be loaded",
     "body": "A newer version of the site may have been published, or the connection was interrupted.",

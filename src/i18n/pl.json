@@ -15,7 +15,7 @@
     "openTo": "Backend · Full-stack · Automatyzacja AI"
   },
   "seo": {
-    "imageAlt": "Kamil Sarbian — Software Developer specjalizujący się w systemach backendowych, automatyzacji AI i produktach cyfrowych rozwijanych na podstawie badań.",
+    "imageAlt": "Kamil Sarbian, programista backend i full-stack z Oslo: 13 lat w restauracjach, teraz tworzy oprogramowanie, które je napędza.",
     "routes": {
       "home": {
         "title": "Kamil Sarbian | Programista backend i full-stack, Oslo",
@@ -106,6 +106,9 @@
     "timeout": "Serwer nie odpowiedział na czas. Spróbuj ponownie."
   },
   "routeLoading": "Wczytywanie strony…",
+  "a11y": {
+    "skipToContent": "Przejdź do treści"
+  },
   "routeError": {
     "title": "Nie udało się wczytać strony",
     "body": "Mogła zostać opublikowana nowsza wersja serwisu albo połączenie zostało przerwane.",

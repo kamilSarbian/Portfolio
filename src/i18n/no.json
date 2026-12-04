@@ -15,7 +15,7 @@
     "openTo": "Backend · Fullstack · AI-automatisering"
   },
   "seo": {
-    "imageAlt": "Kamil Sarbian — Softwareutvikler med fokus på backend-systemer, AI-automatisering og innsiktsdrevne digitale produkter.",
+    "imageAlt": "Kamil Sarbian, backend- og fullstackutvikler i Oslo: 13 år i restaurantbransjen, nå lager han programvaren den kjører på.",
     "routes": {
       "home": {
         "title": "Kamil Sarbian | Backend- og fullstackutvikler i Oslo",
@@ -106,6 +106,9 @@
     "timeout": "Serveren brukte for lang tid på å svare. Prøv igjen."
   },
   "routeLoading": "Laster siden…",
+  "a11y": {
+    "skipToContent": "Hopp til hovedinnholdet"
+  },
   "routeError": {
     "title": "Siden kunne ikke lastes inn",
     "body": "En nyere versjon av nettstedet kan ha blitt publisert, eller tilkoblingen ble brutt.",
