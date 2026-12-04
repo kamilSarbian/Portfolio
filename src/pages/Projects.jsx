@@ -6,7 +6,9 @@ import { asArray } from "../utils/asArray";
 
 const STATUS_KEYS = { hospitalityWordpress: "hospitalityWordpress.status" };
 
-function ProjectCard({ project }) {
+// The first row is visible on arrival: load it eagerly so the largest image
+// (the first thumbnail) is not held back as a lazy image.
+function ProjectCard({ project, index }) {
   const { t } = useTranslation();
   const base = `projects.caseStudies.${project.id}`;
   const stack = asArray(t(`${base}.stack`, { returnObjects: true })).slice(0, 5);
@@ -16,7 +18,14 @@ function ProjectCard({ project }) {
     <article className="project-card">
       <Link to={project.path} className="project-card-media" tabIndex={-1} aria-hidden="true">
         {project.image ? (
-          <img src={project.image} alt="" width="800" height="500" loading="lazy" />
+          <img
+            src={project.image}
+            alt=""
+            width="800"
+            height="500"
+            loading={index < 2 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : undefined}
+          />
         ) : (
           <span className="project-card-tile">{project.tile}</span>
         )}
@@ -71,8 +80,8 @@ export default function Projects() {
       </header>
 
       <div className="project-grid">
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {PROJECTS.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
         ))}
       </div>
     </div>

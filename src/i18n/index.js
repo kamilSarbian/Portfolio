@@ -1,7 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import en from "./en.json";
 import {
   isSupportedLanguage,
   readCachedGeoLanguage,
@@ -9,11 +8,35 @@ import {
   writeCachedGeoLanguage,
   writeChosenLanguage,
 } from "./languageStorage";
-import no from "./no.json";
-import pl from "./pl.json";
 
 const DEFAULT_LANGUAGE = "en";
 const GEO_TIMEOUT_MS = 2000;
+
+// Each language is its own chunk: a visitor downloads only the one they read,
+// and another one only when they switch to it.
+const TRANSLATIONS = {
+  en: () => import("./en.json"),
+  pl: () => import("./pl.json"),
+  no: () => import("./no.json"),
+};
+
+async function loadTranslation(language) {
+  const module = await TRANSLATIONS[language]();
+  return module.default;
+}
+
+async function ensureLanguage(language) {
+  if (!i18n.hasResourceBundle(language, "translation")) {
+    i18n.addResourceBundle(language, "translation", await loadTranslation(language));
+  }
+}
+
+// Switches the interface language, loading its translations first.
+export async function changeLanguage(language) {
+  if (!isSupportedLanguage(language)) return;
+  await ensureLanguage(language);
+  await i18n.changeLanguage(language);
+}
 
 function getLocalStorage() {
   try {
@@ -73,11 +96,9 @@ export async function initializeI18n() {
   await i18n
     .use(initReactI18next)
     .init({
-      resources: {
-        pl: { translation: pl },
-        en: { translation: en },
-        no: { translation: no },
-      },
+      // Translation parity is checked in CI, so the active language needs no
+      // fallback bundle; English is not downloaded for Polish or Norwegian readers.
+      resources: { [initialLang]: { translation: await loadTranslation(initialLang) } },
       lng: initialLang,
       fallbackLng: DEFAULT_LANGUAGE,
       interpolation: { escapeValue: false },

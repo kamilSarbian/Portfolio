@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router-dom";
 
+import { changeLanguage } from "../i18n";
+
 const navClass = ({ isActive }) => (isActive ? "btn primary" : "btn");
 
 const LANGUAGES = [
@@ -25,7 +27,7 @@ function LanguageSwitch({ onChosen }) {
           aria-label={t(labelKey)}
           title={t(labelKey)}
           onClick={() => {
-            i18n.changeLanguage(code);
+            changeLanguage(code);
             onChosen?.();
           }}
         >
