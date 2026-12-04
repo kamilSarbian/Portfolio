@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "totalBytes": 2534288,
+  "totalBytes": 2989154,
   "js": {
-    "rawBytes": 534982,
-    "gzipBytes": 175209
+    "rawBytes": 547788,
+    "gzipBytes": 179237
   },
   "css": {
-    "rawBytes": 34972,
-    "gzipBytes": 6602
+    "rawBytes": 38834,
+    "gzipBytes": 7377
   },
   "largestJsChunk": {
-    "path": "assets/index-CzKbUxpL.js",
-    "rawBytes": 426445
+    "path": "assets/index-DxYDEsfc.js",
+    "rawBytes": 449483
   },
   "largestAssets": [
     {
@@ -19,8 +19,8 @@
       "rawBytes": 473135
     },
     {
-      "path": "assets/index-CzKbUxpL.js",
-      "rawBytes": 426445
+      "path": "assets/index-DxYDEsfc.js",
+      "rawBytes": 449483
     },
     {
       "path": "og/portfolio-og.png",
@@ -35,6 +35,10 @@
       "rawBytes": 116918
     },
     {
+      "path": "fonts/inter-tight-latin-ext.woff2",
+      "rawBytes": 89800
+    },
+    {
       "path": "favicon/favicon.ico",
       "rawBytes": 87164
     },
@@ -43,16 +47,12 @@
       "rawBytes": 87120
     },
     {
+      "path": "fonts/inter-latin-ext.woff2",
+      "rawBytes": 85068
+    },
+    {
       "path": "projects/nordic-hearth/menu.webp",
       "rawBytes": 77776
-    },
-    {
-      "path": "assets/chunk-KS7C4IRE-CJOCN9zO.js",
-      "rawBytes": 41094
-    },
-    {
-      "path": "projects/nordic-hearth/exports.webp",
-      "rawBytes": 36826
     }
   ],
   "largeImages": []
