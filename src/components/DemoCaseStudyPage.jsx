@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { API_DOCS_URL, PORTFOLIO_REPOSITORY_URL } from "../content/links";
 import { asArray } from "../utils/asArray";
@@ -34,7 +35,6 @@ export default function DemoCaseStudyPage({
   caseId,
   descriptionKey,
   highlightPrimary = false,
-  onGoProjects,
   children,
 }) {
   const { t } = useTranslation();
@@ -44,9 +44,9 @@ export default function DemoCaseStudyPage({
     <div className="page" style={{ display: "grid", placeItems: "center" }}>
       <div style={{ width: "min(980px, 100%)" }}>
         <Card>
-          <button type="button" className="project-back-link" onClick={onGoProjects}>
+          <Link className="project-back-link" to="/projects">
             ← {t("projects.title")}
-          </button>
+          </Link>
 
           <h1 className="h1" style={{ fontSize: 30 }}>
             {t(`projects.caseStudies.${caseId}.title`)}
@@ -69,9 +69,9 @@ export default function DemoCaseStudyPage({
             </div>
 
             <nav className="project-detail-links" aria-label={t("projects.linksLabel")}>
-              <button type="button" className="inline-link" onClick={onGoProjects}>
+              <Link className="inline-link" to="/projects">
                 {t("projects.backToCaseStudies")}
-              </button>
+              </Link>
               <span aria-hidden="true">|</span>
               <a href={PORTFOLIO_REPOSITORY_URL} target="_blank" rel="noreferrer">
                 {t("projects.github")}

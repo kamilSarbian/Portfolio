@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
 import TextList from "../components/TextList";
@@ -16,7 +17,7 @@ function ProjectLinks() {
   );
 }
 
-export default function ProjectNordicHearth({ onGoProjects }) {
+export default function ProjectNordicHearth() {
   const { t } = useTranslation();
   const copy = t("nordicHearth", { returnObjects: true });
   const galleryImages = NORDIC_HEARTH_IMAGES.map((image, index) => ({
@@ -28,9 +29,9 @@ export default function ProjectNordicHearth({ onGoProjects }) {
     <div className="page nova-page">
       <div className="nova-page-inner">
         <Card>
-          <button type="button" className="project-back-link" onClick={onGoProjects}>
+          <Link className="project-back-link" to="/projects">
             ← {t("projects.title")}
-          </button>
+          </Link>
 
           <header className="nova-hero">
             <div className="nova-hero-copy">
@@ -135,9 +136,9 @@ export default function ProjectNordicHearth({ onGoProjects }) {
 
           <div className="divider" />
           <footer className="project-detail-footer nova-footer">
-            <button type="button" className="inline-link" onClick={onGoProjects}>
+            <Link className="inline-link" to="/projects">
               {t("projects.backToCaseStudies")}
-            </button>
+            </Link>
             <ProjectLinks />
           </footer>
         </Card>

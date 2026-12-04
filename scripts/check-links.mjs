@@ -50,8 +50,9 @@ function validateRoutes(appSource, combinedSource) {
   }
 
   const navigationTargets = [
-    ...appSource.matchAll(/\bgoTo\("([^"]+)"\)/g),
-    ...combinedSource.matchAll(/\bprojectPath:\s*"(\/[^"]*)"/g),
+    // <Link to="/..."> and route tables such as src/content/projects.js
+    ...combinedSource.matchAll(/\bto="(\/[^"]*)"/g),
+    ...combinedSource.matchAll(/\bpath:\s*"(\/[^"]*)"/g),
     ...combinedSource.matchAll(/\bhref="(\/[^"]*)"/g),
     ...combinedSource.matchAll(/\bhref="(#[^"]+)"/g),
   ].map((match) => match[1]);

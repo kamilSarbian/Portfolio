@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
 import TextList from "../components/TextList";
@@ -17,7 +18,7 @@ function ContentCards({ items }) {
   );
 }
 
-export default function ProjectLivingStartpakke({ onGoProjects }) {
+export default function ProjectLivingStartpakke() {
   const { t } = useTranslation();
   const facts = t("livingStartpakke.facts", { returnObjects: true });
   const problem = t("livingStartpakke.sections.problem", { returnObjects: true });
@@ -31,9 +32,9 @@ export default function ProjectLivingStartpakke({ onGoProjects }) {
     <div className="page living-page">
       <div className="living-page-inner">
         <Card>
-          <button type="button" className="project-back-link" onClick={onGoProjects}>
+          <Link className="project-back-link" to="/projects">
             ← {t("projects.title")}
-          </button>
+          </Link>
 
           <p className="living-kicker">{t("livingStartpakke.kicker")}</p>
           <h1 className="h1 living-title">{t("livingStartpakke.title")}</h1>
@@ -125,9 +126,9 @@ export default function ProjectLivingStartpakke({ onGoProjects }) {
           <div className="divider" />
 
           <footer className="project-detail-footer living-footer">
-            <button type="button" className="inline-link" onClick={onGoProjects}>
+            <Link className="inline-link" to="/projects">
               {t("projects.backToCaseStudies")}
-            </button>
+            </Link>
             <span className="private-repository-badge">{t("livingStartpakke.privateResearch")}</span>
           </footer>
         </Card>

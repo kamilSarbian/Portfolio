@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
-import Button from "../components/Button";
-
-export default function NotFound({ onGoHome, onGoProjects }) {
+export default function NotFound() {
   const { t } = useTranslation();
 
   return (
@@ -12,12 +11,12 @@ export default function NotFound({ onGoHome, onGoProjects }) {
         <h1 id="not-found-title">{t("notFound.title")}</h1>
         <p>{t("notFound.body")}</p>
         <div className="not-found-actions">
-          <Button type="button" variant="primary" onClick={onGoHome}>
+          <Link className="btn primary" to="/">
             {t("notFound.home")}
-          </Button>
-          <Button type="button" onClick={onGoProjects}>
+          </Link>
+          <Link className="btn ghost" to="/projects">
             {t("notFound.projects")}
-          </Button>
+          </Link>
         </div>
       </div>
     </section>

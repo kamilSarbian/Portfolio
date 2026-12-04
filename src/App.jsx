@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import Navbar from "./components/Navbar";
@@ -72,7 +72,6 @@ function RouteScroll() {
 export default function App() {
   const { t } = useTranslation();
   const location = useLocation();
-  const navigate = useNavigate();
 
   const [theme, setTheme] = useState(getInitialTheme);
 
@@ -92,12 +91,6 @@ export default function App() {
     return () => query.removeEventListener("change", follow);
   }, []);
 
-  const navActive = location.pathname === "/" ? "home" : "projects";
-
-  function goTo(path) {
-    navigate(path);
-  }
-
   function toggleTheme() {
     setTheme((current) => {
       const next = nextTheme(current);
@@ -116,13 +109,7 @@ export default function App() {
     <div className={`app ${theme}`}>
       <RouteMeta />
 
-      <Navbar
-        theme={theme}
-        active={navActive}
-        onToggleTheme={toggleTheme}
-        onGoHome={() => goTo("/")}
-        onGoProjects={() => goTo("/projects")}
-      />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="container">
         {/* Keyed by path so a failed route recovers on navigation and each
@@ -131,89 +118,19 @@ export default function App() {
           <Suspense fallback={routeFallback}>
             <RouteScroll />
             <Routes>
-              <Route
-                path="/"
-                element={<Home onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects"
-                element={
-                  <Projects
-                    onOpenAuth={() => goTo("/projects/auth-api")}
-                    onOpenJarvis={() => goTo("/projects/jarvis-ai-environment")}
-                    onOpenJarvisArchitecture={() => goTo("/projects/jarvis-ai-environment#architecture")}
-                    onOpenNova={() => goTo("/projects/nova-market")}
-                    onOpenNordicHearth={() => goTo("/projects/nordic-hearth")}
-                    onOpenLiving={() => goTo("/projects/living-startpakke")}
-                    onOpenLivingPrototype={() => goTo("/projects/living-startpakke#prototype")}
-                    onOpenPwned={() => goTo("/projects/password-checker")}
-                    onOpenImageEditor={() => goTo("/projects/image-editor")}
-                    onOpenImageClassifier={() => goTo("/projects/image-classifier")}
-                    onOpenHandTracking={() => goTo("/projects/hand-tracking")}
-                  />
-                }
-              />
-
-              <Route
-                path="/projects/auth-api"
-                element={<ProjectAuth onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/jarvis-ai-environment"
-                element={<ProjectJarvis onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/living-startpakke"
-                element={<ProjectLivingStartpakke onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/hospitality-wordpress"
-                element={<ProjectHospitalityWordpress />}
-              />
-
-              <Route
-                path="/projects/nova-market"
-                element={<ProjectNovaMarket onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/nordic-hearth"
-                element={<ProjectNordicHearth onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/password-checker"
-                element={<ProjectPwned onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/image-editor"
-                element={<ProjectImageEditor onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/image-classifier"
-                element={<ProjectImageClassifier onGoProjects={() => goTo("/projects")} />}
-              />
-
-              <Route
-                path="/projects/hand-tracking"
-                element={<ProjectHandTracking />}
-              />
-
-              <Route
-                path="*"
-                element={
-                  <NotFound
-                    onGoHome={() => goTo("/")}
-                    onGoProjects={() => goTo("/projects")}
-                  />
-                }
-              />
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/auth-api" element={<ProjectAuth />} />
+              <Route path="/projects/jarvis-ai-environment" element={<ProjectJarvis />} />
+              <Route path="/projects/living-startpakke" element={<ProjectLivingStartpakke />} />
+              <Route path="/projects/hospitality-wordpress" element={<ProjectHospitalityWordpress />} />
+              <Route path="/projects/nova-market" element={<ProjectNovaMarket />} />
+              <Route path="/projects/nordic-hearth" element={<ProjectNordicHearth />} />
+              <Route path="/projects/password-checker" element={<ProjectPwned />} />
+              <Route path="/projects/image-editor" element={<ProjectImageEditor />} />
+              <Route path="/projects/image-classifier" element={<ProjectImageClassifier />} />
+              <Route path="/projects/hand-tracking" element={<ProjectHandTracking />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </RouteErrorBoundary>

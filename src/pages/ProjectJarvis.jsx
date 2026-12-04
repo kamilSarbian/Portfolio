@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import Card from "../components/Card";
 import TextList from "../components/TextList";
@@ -81,7 +82,7 @@ function ArchitectureDiagram({ architecture }) {
   );
 }
 
-export default function ProjectJarvis({ onGoProjects }) {
+export default function ProjectJarvis() {
   const { t } = useTranslation();
   const facts = t("jarvis.facts", { returnObjects: true });
   const sections = t("jarvis.sections", { returnObjects: true });
@@ -105,9 +106,9 @@ export default function ProjectJarvis({ onGoProjects }) {
     <div className="page jarvis-page">
       <div className="jarvis-page-inner">
         <Card>
-          <button type="button" className="project-back-link" onClick={onGoProjects}>
+          <Link className="project-back-link" to="/projects">
             ← {t("projects.title")}
-          </button>
+          </Link>
 
           <h1 className="h1 jarvis-title">{t("jarvis.title")}</h1>
           <p className="p jarvis-subtitle">{t("jarvis.subtitle")}</p>
@@ -143,9 +144,9 @@ export default function ProjectJarvis({ onGoProjects }) {
           <div className="divider" />
 
           <footer className="project-detail-footer">
-            <button type="button" className="inline-link" onClick={onGoProjects}>
+            <Link className="inline-link" to="/projects">
               {t("projects.backToCaseStudies")}
-            </button>
+            </Link>
             <span className="private-repository-badge">{t("jarvis.privateRepository")}</span>
           </footer>
         </Card>

@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "projects": "Projects",
+    "main": "Main navigation",
     "language": "Language",
     "langPl": "Polish",
     "langEn": "English",
@@ -18,12 +19,12 @@
     "imageAlt": "Kamil Sarbian — Software Developer specializing in backend systems, AI automation, and research-led digital products.",
     "routes": {
       "home": {
-        "title": "Kamil Sarbian | Software Developer — Backend & AI",
-        "description": "Software developer building backend systems, AI automation, API integrations, and research-led digital product concepts with a practical approach."
+        "title": "Kamil Sarbian | Backend & Full-stack Developer in Oslo",
+        "description": "Backend and full-stack developer in the Oslo area. Python, FastAPI, PostgreSQL and React, with live demos you can try: ordering, payments, logins and AI."
       },
       "projects": {
-        "title": "Software Development Case Studies | Kamil Sarbian",
-        "description": "Case studies covering backend APIs, authentication, AI automation, image processing, infrastructure, and research-led digital product discovery."
+        "title": "Case studies | Kamil Sarbian, software developer",
+        "description": "Projects I've built and shipped: restaurant ordering, an online shop with Stripe, a login API, AI tools and product research, most of them running live."
       },
       "auth": {
         "title": "Authentication & User Management API | Kamil Sarbian",
@@ -112,71 +113,146 @@
     "reload": "Reload page"
   },
   "home": {
-    "aboutLabel": "BACKEND · AI AUTOMATION · RESEARCH-LED DIGITAL PRODUCTS",
-    "headline": "Software developer building Python backends, web applications and API integrations",
-    "intro": "I build applications with FastAPI, Flask, PostgreSQL and React. My projects cover ordering, payments in test mode, reporting and AI integrations, with automated tests and cloud deployments.",
-    "heroTech": "Python · FastAPI · Flask · PostgreSQL · React / TypeScript",
-    "whyTitle": "What I Build",
-    "whyBody": "I work across backend engineering, AI automation, and early-stage digital products—starting with the problem, workflow, and available evidence before implementation.",
-    "seeProjects": "View case studies",
-    "heroContact": "Get in Touch",
-    "whatIBuild": {
-      "backendTitle": "Backends and Web Applications",
-      "backendBody": "I build APIs and web apps for authentication, ordering and reporting. I model data, validate inputs and test key flows.",
-      "automationTitle": "AI Integrations and Automation",
-      "automationBody": "I connect applications to language model APIs and set up scheduled workflows for daily summaries and resource monitoring.",
-      "productTitle": "User Research and Prototyping",
-      "productBody": "I use surveys and interviews to understand user needs, then build prototypes to test ideas and gather feedback."
+    "hero": {
+      "title": "I spent 13 years keeping restaurants running. Now I build the software behind them.",
+      "lede": "I'm Kamil, a software developer in the Oslo area. I build backends and web apps with Python, FastAPI, PostgreSQL and React: ordering, payments, reporting, logins and AI integrations. Everything on this site runs live, so you can try it instead of taking my word for it.",
+      "ctaWork": "See my work",
+      "ctaContact": "Contact me",
+      "photoAlt": "Kamil Sarbian",
+      "facts": {
+        "focus": "Backend · full-stack · AI automation",
+        "place": "Oslo area or remote",
+        "norway": "In Norway since 2016",
+        "languages": "English, Polish, Norwegian (A2–B1)"
+      }
     },
-    "howIWork": {
-      "title": "How I Work",
-      "steps": [
-        "I clarify the problem, the people involved, and the operational context.",
-        "I map the current workflow, information flow, dependencies, and bottlenecks.",
-        "I use product discovery and targeted research to test assumptions before choosing a solution.",
-        "I synthesize findings into patterns, priorities, constraints, and open questions.",
-        "I create lightweight prototypes to turn the direction into something concrete and testable.",
-        "I collect feedback and validate the direction before defining the implementation scope.",
-        "I implement the solution with clear APIs, validation, data models, and a maintainable structure.",
-        "I iteratively improve reliability, deployment, monitoring, and maintainability."
+    "story": {
+      "title": "From the bar to the backend",
+      "timelineLabel": "My path so far",
+      "timeline": [
+        {
+          "year": "2013",
+          "text": "Start in hospitality"
+        },
+        {
+          "year": "2016",
+          "text": "Move to Norway, first job as a runner"
+        },
+        {
+          "year": "Later",
+          "text": "Bar manager"
+        },
+        {
+          "year": "2021",
+          "text": "Start studying computer science"
+        },
+        {
+          "year": "2024",
+          "text": "Computer science degree"
+        },
+        {
+          "year": "Today",
+          "text": "Building and shipping full projects"
+        }
+      ],
+      "paragraphs": [
+        "I've been into computers since I was a kid, but life took me into restaurants. I've worked in hospitality for 13 years, since 2016 in Norway, where my brother brought me. I started as a runner and worked my way up to managing a bar.",
+        "During COVID I realised I wanted to change direction, so I started studying computer science and graduated in 2024. Since then I've built and deployed the projects on this site: ordering and payments, reporting, user accounts and AI tools, the kind of systems I used to depend on behind the bar.",
+        "Hospitality taught me things I use every day: a busy Friday doesn't wait for a fix, so software has to be reliable, simple for the people using it, and easy to repair when something breaks."
       ]
     },
-    "stackSection": {
-      "title": "Technologies Across Projects",
-      "backend": "Backend",
-      "backendValue": "Python · FastAPI · Flask · REST APIs · Pydantic",
-      "data": "Data and Databases",
-      "dataValue": "PostgreSQL · SQL · SQLAlchemy · Alembic",
-      "frontend": "Frontend",
-      "frontendValue": "React · TypeScript · JavaScript · Vite",
-      "integrations": "Integrations and Security",
-      "integrationsValue": "Stripe Sandbox · Webhooks · JWT · RBAC",
-      "automation": "AI and Automation",
-      "automationValue": "OpenClaw · LLM APIs · OpenCLIP / PyTorch · Scheduled tasks",
-      "quality": "Testing and CI",
-      "qualityValue": "pytest · Vitest · Playwright · GitHub Actions",
-      "infrastructure": "Infrastructure and Deployment",
-      "infrastructureValue": "Linux / VPS · Docker Compose · Render · Vercel · Neon",
-      "methodsTitle": "Methods",
-      "methods": [
-        "API design",
-        "Data modeling",
-        "Automated testing",
-        "Product discovery",
-        "Prototyping"
-      ]
+    "work": {
+      "title": "Selected work",
+      "intro": "Three projects I'd show first. Each one runs live and is tested.",
+      "featured": {
+        "nordicHearth": {
+          "why": "A restaurant ordering and analytics system, built by someone who has carried the plates.",
+          "body": "Guests order from the menu, staff follow orders as they come in, and the owner gets sales reports and CSV exports. A payment goes through once, even if the button is pressed twice."
+        },
+        "nova": {
+          "why": "An online shop where the server, not the browser, decides what things cost.",
+          "body": "Accounts, cart, delivery options and Stripe test checkout. An order is marked paid only after a signed webhook confirms the payment, and 40 tests run against a real PostgreSQL."
+        },
+        "auth": {
+          "why": "The login every internal tool needs, done properly instead of copied.",
+          "body": "Registration, login, roles and an admin-only user list. Expired tokens end the session, and the tests run against a real PostgreSQL on every change."
+        }
+      },
+      "links": {
+        "caseStudy": "Case study",
+        "liveDemo": "Live demo",
+        "code": "Code",
+        "tryIt": "Try it live",
+        "apiDocs": "API docs"
+      },
+      "moreTitle": "More projects",
+      "more": {
+        "classifier": {
+          "title": "Image classifier",
+          "body": "Upload a photo and an AI model labels it, with no training needed."
+        },
+        "jarvis": {
+          "title": "JARVIS",
+          "body": "My private AI assistant on my own server, reachable from Telegram."
+        },
+        "imageEditor": {
+          "title": "Image editor",
+          "body": "Resize, rotate and convert images through an upload API."
+        },
+        "living": {
+          "title": "Living Startpakke",
+          "body": "Product research: interviews, a survey and a clickable prototype."
+        },
+        "passwordChecker": {
+          "title": "Password checker",
+          "body": "Checks whether a password has leaked, without sending the password anywhere."
+        },
+        "hospitality": {
+          "title": "Hospitality website",
+          "body": "A self-initiated WordPress prototype for a hospitality business, shown to the owners for feedback."
+        },
+        "handTracking": {
+          "title": "Hand tracking",
+          "body": "Draw and take screenshots with hand gestures in front of a webcam."
+        }
+      },
+      "actions": {
+        "try": "Try it",
+        "read": "Read"
+      },
+      "allProjects": "All case studies"
     },
-    "contactSection": {
-      "title": "Start a Conversation",
-      "detailsTitle": "Have a project, workflow, or technical challenge?",
-      "body": "Describe what you are trying to build, improve, or automate. I’ll reply with a practical technical direction.",
-      "formTitle": "Send a Message",
-      "topicsTitle": "You can contact me about",
-      "topics": [
-        "Backend APIs and integrations",
-        "AI automation and workflow improvements",
-        "Software development opportunities"
-      ]
+    "how": {
+      "title": "How I work",
+      "items": [
+        {
+          "figure": "Live",
+          "title": "I ship it",
+          "body": "Everything here is deployed: frontend on Vercel, APIs on Render, databases on Neon and my own Linux server. A project isn't done until someone else can use it."
+        },
+        {
+          "figure": "140+",
+          "title": "I test it",
+          "body": "Backend tests run on every change in GitHub Actions, including tests against a real PostgreSQL and a check that the database migrations match the code."
+        },
+        {
+          "figure": "13 yrs",
+          "title": "I think about the people using it",
+          "body": "Years of busy service taught me to notice where people get stuck. I'd rather make one screen clear than add three features nobody finds."
+        }
+      ],
+      "toolsLabel": "Tools I use most:",
+      "tools": "Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, React, TypeScript, Docker, GitHub Actions, pytest, Playwright, LLM APIs."
+    },
+    "contact": {
+      "title": "Looking for a developer who shows up on a Friday night?",
+      "lede": "I'm looking for a backend, full-stack or AI-automation role in the Oslo area or remote. If something here fits your team, I'd be glad to talk.",
+      "formTitle": "Send a message",
+      "detailsTitle": "Or reach me directly",
+      "basedIn": "Based in",
+      "basedInValue": "Oslo area, Norway",
+      "languagesLabel": "Languages",
+      "languagesValue": "English, Polish, Norwegian (A2–B1, improving)"
     },
     "footer": {
       "location": "Oslo area, Norway — open to remote / hybrid opportunities",
@@ -184,14 +260,12 @@
     },
     "email": "Email",
     "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "location": "Location",
-    "typeOfWork": "remote work"
+    "linkedin": "LinkedIn"
   },
   "projects": {
     "label": "PROJECTS",
     "title": "Case studies",
-    "subtitle": "Backend, AI automation, and product discovery case studies focused on reliable systems, practical workflows, and evidence-led decisions.",
+    "subtitle": "What I've built, why, and what I learned on the way. Most of it runs live, so you can try it.",
     "backToCaseStudies": "Back to case studies",
     "viewProject": "View project →",
     "viewArchitecture": "View architecture →",
@@ -213,6 +287,7 @@
       "auth": {
         "kicker": "Backend Authentication & Access Control",
         "title": "Authentication & User Management API",
+        "summary": "Registration, login, roles and an admin-only user list in FastAPI, tested against a real PostgreSQL. You can try it live on the page.",
         "problem": "Many internal tools need secure user access without relying on large external identity systems.",
         "solution": "A FastAPI authentication service with JWT login, protected user access, role-based permissions, validation, and PostgreSQL persistence.",
         "businessValue": "Reusable authentication backend for dashboards, admin panels, and internal tools where secure access control matters.",
@@ -223,6 +298,7 @@
       "jarvis": {
         "kicker": "Private AI Automation Environment",
         "title": "JARVIS — Private AI Automation Environment",
+        "summary": "My private AI assistant on a Linux server I manage myself: Telegram access, scheduled monitoring and memory between sessions.",
         "problem": "Technical research, job analysis, infrastructure notes, and project decisions were spread across separate tools and sessions.",
         "solution": "An OpenClaw environment installed through npm and running as a systemd user service on a self-managed Hetzner ARM64 VPS with Ubuntu 24.04, DeepSeek V4 Pro, persistent memory, scheduled monitoring, and Telegram access.",
         "businessValue": "Keeps technical context, research outputs, and repeatable operational workflows in one private environment.",
@@ -232,6 +308,7 @@
       "nova": {
         "kicker": "Flask E-commerce Case Study",
         "title": "NOVA Market",
+        "summary": "A Flask online shop with accounts, a cart and Stripe test checkout. Prices are calculated on the server and payments are confirmed by signed webhooks.",
         "problem": "A visual storefront alone does not demonstrate the trust boundaries, persistence, and failure handling behind a checkout journey.",
         "solution": "A Flask and PostgreSQL storefront with customer accounts, prices and totals calculated on the server, and checkout through Stripe Sandbox.",
         "businessValue": "Demonstrates an end-to-end customer journey and the backend controls required to keep totals, payments, and order state reliable.",
@@ -241,6 +318,7 @@
       "nordicHearth": {
         "kicker": "Restaurant Ordering & Analytics",
         "title": "Nordic Hearth",
+        "summary": "Ordering, order handling and sales reports for a restaurant, built with React, FastAPI and PostgreSQL. Payments go through once, even on a double click.",
         "problem": "A restaurant needs a clear ordering journey and reliable operational data without mixing customer activity with historical reporting.",
         "solution": "A React and TypeScript interface for ordering, with FastAPI and PostgreSQL. Checkout processes payments transactionally and idempotently.",
         "businessValue": "Administrators can track order fulfilment, analyse paid orders and export SQL-backed reports as CSV.",
@@ -250,6 +328,7 @@
       "living": {
         "kicker": "Research-led Digital Product Concept",
         "title": "Living Startpakke",
+        "summary": "Product research into how families and staff share everyday knowledge: a survey, interviews and a clickable prototype. Still in discovery.",
         "problem": "Critical everyday knowledge can be fragmented across families, documents, routines, and experienced staff.",
         "discovery": "45 survey responses, qualitative interviews, expert input, and anonymized summaries of stakeholder outreach and landscape mapping inform the concept.",
         "currentDirection": "A living, maintainable knowledge concept focused on prioritization, recency, and controlled access.",
@@ -265,6 +344,7 @@
       "hospitalityWordpress": {
         "kicker": "Independent WordPress Prototype",
         "title": "Hospitality Website Modernization",
+        "summary": "A self-initiated WordPress redesign prototype for a hospitality business, in Norwegian and English, shown to the owners for feedback.",
         "problem": "Make menus and visitor information easier to maintain in Norwegian and English without replacing the existing booking workflow.",
         "solution": "A local WordPress block theme with reusable blocks, native Gutenberg editing, and responsive, keyboard-friendly navigation.",
         "businessValue": "Editors can update menu descriptions, prices, and allergens without changing theme code.",
@@ -274,6 +354,7 @@
       "classifier": {
         "kicker": "AI-assisted Backend Service",
         "title": "AI-assisted Image Classification API",
+        "summary": "Upload a photo and OpenCLIP matches it against 250 built-in labels or your own, with no training. It runs live on the API.",
         "problem": "Teams often need a fast way to classify uploaded visual content without investing in dedicated ML infrastructure.",
         "solution": "FastAPI integrates a pretrained OpenCLIP model running in PyTorch. It classifies uploaded images zero-shot against labels from a preset or supplied by the user.",
         "businessValue": "Suggests labels and helps with initial image sorting.",
@@ -284,6 +365,7 @@
       "handTracking": {
         "kicker": "Desktop Computer Vision Project",
         "title": "Hand Tracking Effects",
+        "summary": "A Python desktop app that lets you draw, take screenshots and record video with hand gestures in front of a webcam.",
         "problem": "How can webcam input control drawing and capture without clicking a mouse?",
         "solution": "A Python desktop app turns MediaPipe hand landmarks into actions using gesture rules. It supports drawing, screenshots and recording.",
         "businessValue": "One gesture-driven interface for drawing on the camera view and capturing short demos.",
@@ -298,6 +380,7 @@
       "imageProcessing": {
         "kicker": "Backend Image Processing Service",
         "title": "Image Processing API",
+        "summary": "Resize, rotate and grayscale images through an upload API built on Pillow, with checks that reject unsafe files.",
         "problem": "Teams waste time manually resizing, converting, or rotating images using desktop tools or scattered scripts.",
         "solution": "A FastAPI service that accepts image uploads and applies resizing, grayscale conversion, or rotation through API-driven processing and downloadable PNG output.",
         "businessValue": "Automates repetitive image operations, improves output consistency, and enables integration with internal workflows or content pipelines.",

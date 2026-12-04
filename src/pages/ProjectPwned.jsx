@@ -2,16 +2,17 @@ import Card from "../components/Card";
 import PasswordChecker from "../components/PasswordChecker";
 import { API_DOCS_URL } from "../content/links";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
-export default function ProjectPwned({ onGoProjects }) {
+export default function ProjectPwned() {
   const { t } = useTranslation();
 
   return (
     <div className="grid">
       <Card>
-        <button type="button" className="project-back-link" onClick={onGoProjects}>
+        <Link className="project-back-link" to="/projects">
           ← {t("projects.label")}
-        </button>
+        </Link>
 
         <h1 className="h1" style={{ fontSize: 30 }}>
           {t("pwnedProject.title")}
