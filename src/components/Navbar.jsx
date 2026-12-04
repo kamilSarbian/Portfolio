@@ -1,29 +1,68 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoProjects }) {
+const LANGUAGES = [
+  { code: "en", labelKey: "nav.langEn" },
+  { code: "pl", labelKey: "nav.langPl" },
+  { code: "no", labelKey: "nav.langNo" },
+];
+
+function LanguageSwitch({ onChosen }) {
   const { t, i18n } = useTranslation();
-  const [langOpen, setLangOpen] = useState(false);
+  const current = (i18n.resolvedLanguage || i18n.language || "en").slice(0, 2);
+
+  return (
+    <div className="lang-switch" role="group" aria-label={t("nav.language")}>
+      {LANGUAGES.map(({ code, labelKey }) => (
+        <button
+          key={code}
+          type="button"
+          lang={code === "no" ? "nb" : code}
+          aria-pressed={current === code}
+          aria-label={t(labelKey)}
+          title={t(labelKey)}
+          onClick={() => {
+            i18n.changeLanguage(code);
+            onChosen?.();
+          }}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ThemeButton({ theme, onToggleTheme }) {
+  const { t } = useTranslation();
+  // The button shows the theme it switches to.
+  const target = theme === "dark" ? t("nav.light") : t("nav.dark");
+
+  return (
+    <button
+      type="button"
+      className="theme-btn"
+      aria-label={`${t("nav.toggleTheme")}: ${target}`}
+      title={target}
+      onClick={onToggleTheme}
+    >
+      <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+    </button>
+  );
+}
+
+export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoProjects }) {
+  const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const navbarRef = useRef(null);
-  const langRef = useRef(null);
 
   useEffect(() => {
     function onDocClick(e) {
-      if (navbarRef.current && !navbarRef.current.contains(e.target)) {
-        setLangOpen(false);
-        setMenuOpen(false);
-        return;
-      }
-
-      if (langRef.current && !langRef.current.contains(e.target)) setLangOpen(false);
+      if (navbarRef.current && !navbarRef.current.contains(e.target)) setMenuOpen(false);
     }
 
     function onEsc(e) {
-      if (e.key === "Escape") {
-        setLangOpen(false);
-        setMenuOpen(false);
-      }
+      if (e.key === "Escape") setMenuOpen(false);
     }
 
     document.addEventListener("mousedown", onDocClick);
@@ -38,10 +77,7 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
     const desktopQuery = window.matchMedia("(min-width: 721px)");
 
     function closeMobileMenuOnDesktop(e) {
-      if (e.matches) {
-        setMenuOpen(false);
-        setLangOpen(false);
-      }
+      if (e.matches) setMenuOpen(false);
     }
 
     desktopQuery.addEventListener("change", closeMobileMenuOnDesktop);
@@ -50,11 +86,9 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
     };
   }, []);
 
-  const lang = i18n.language || "en";
-
-  function chooseLanguage(nextLang) {
-    i18n.changeLanguage(nextLang);
-    setLangOpen(false);
+  function go(handler) {
+    setMenuOpen(false);
+    handler();
   }
 
   return (
@@ -75,8 +109,7 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
 
         <div className="brand-text">
           <div className="title">Kamil Sarbian</div>
-          <div className="subtitle subtitle--desktop">{t("nav.openTo")}</div>
-          <div className="subtitle subtitle--mobile">{t("nav.openToMobile")}</div>
+          <div className="subtitle">{t("nav.openTo")}</div>
         </div>
       </button>
 
@@ -101,133 +134,23 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
           {t("nav.projects")}
         </button>
 
-        <div className="lang" ref={langRef}>
-          <button
-            type="button"
-            className="btn ghost"
-            aria-haspopup="menu"
-            aria-expanded={langOpen}
-            onClick={() => setLangOpen((value) => !value)}
-          >
-            {t("nav.language")}
-          </button>
-
-          {langOpen && (
-            <div className="lang-menu" role="menu">
-              <button
-                type="button"
-                className={`lang-item ${lang === "pl" ? "active" : ""}`}
-                role="menuitem"
-                onClick={() => chooseLanguage("pl")}
-              >
-                {t("nav.langPl")}
-              </button>
-
-              <button
-                type="button"
-                className={`lang-item ${lang === "en" ? "active" : ""}`}
-                role="menuitem"
-                onClick={() => chooseLanguage("en")}
-              >
-                {t("nav.langEn")}
-              </button>
-
-              <button
-                type="button"
-                className={`lang-item ${lang === "no" ? "active" : ""}`}
-                role="menuitem"
-                onClick={() => chooseLanguage("no")}
-              >
-                {t("nav.langNo")}
-              </button>
-            </div>
-          )}
-        </div>
-
-        <button
-          type="button"
-          className="theme-btn"
-          aria-label={t("nav.toggleTheme")}
-          aria-pressed={theme === "light"}
-          onClick={onToggleTheme}
-        >
-          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
-          <span>{t(theme === "dark" ? "nav.light" : "nav.dark")}</span>
-        </button>
+        <LanguageSwitch />
+        <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
       </div>
 
       {menuOpen && (
         <div className="nav-drawer">
-          <button type="button" className={active === "home" ? "btn primary" : "btn"} onClick={() => { setMenuOpen(false); onGoHome(); }}>
+          <button type="button" className={active === "home" ? "btn primary" : "btn"} onClick={() => go(onGoHome)}>
             {t("nav.home")}
           </button>
 
-          <button type="button" className={active === "projects" ? "btn primary" : "btn"} onClick={() => { setMenuOpen(false); onGoProjects(); }}>
+          <button type="button" className={active === "projects" ? "btn primary" : "btn"} onClick={() => go(onGoProjects)}>
             {t("nav.projects")}
           </button>
 
           <div className="nav-drawer-row">
-            <div className="lang" ref={langRef}>
-              <button
-                type="button"
-                className="btn ghost"
-                aria-haspopup="menu"
-                aria-expanded={langOpen}
-                onClick={() => setLangOpen((value) => !value)}
-              >
-                {t("nav.language")}
-              </button>
-
-              {langOpen && (
-                <div className="lang-menu" role="menu">
-                  <button
-                    type="button"
-                    className={`lang-item ${lang === "pl" ? "active" : ""}`}
-                    role="menuitem"
-                    onClick={() => {
-                      chooseLanguage("pl");
-                      setMenuOpen(false);
-                    }}
-                  >
-                    {t("nav.langPl")}
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`lang-item ${lang === "en" ? "active" : ""}`}
-                    role="menuitem"
-                    onClick={() => {
-                      chooseLanguage("en");
-                      setMenuOpen(false);
-                    }}
-                  >
-                    {t("nav.langEn")}
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`lang-item ${lang === "no" ? "active" : ""}`}
-                    role="menuitem"
-                    onClick={() => {
-                      chooseLanguage("no");
-                      setMenuOpen(false);
-                    }}
-                  >
-                    {t("nav.langNo")}
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="theme-btn theme-btn--icon"
-              aria-label={t("nav.toggleTheme")}
-              aria-pressed={theme === "light"}
-              onClick={onToggleTheme}
-            >
-              <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
-            </button>
+            <LanguageSwitch onChosen={() => setMenuOpen(false)} />
+            <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
           </div>
         </div>
       )}

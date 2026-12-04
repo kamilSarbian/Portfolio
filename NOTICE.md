@@ -9,4 +9,6 @@ It does **not** cover the personal and editorial content, which remains © 2026 
 - project screenshots and images (`public/projects/`, `docs/images/`);
 - the name "Kamil Sarbian" and the personal branding of the site.
 
+The fonts in `public/fonts/` (Inter and Inter Tight) are third-party software under the SIL Open Font License 1.1; their licence texts sit next to them.
+
 You may read and link to this content, but please do not copy or republish it, or present it as your own, without permission.

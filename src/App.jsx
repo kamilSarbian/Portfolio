@@ -9,6 +9,29 @@ import RouteMeta from "./components/RouteMeta";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import { decodeHashTarget } from "./routeErrors";
+import {
+  THEME_COLORS,
+  isTheme,
+  nextTheme,
+  readStoredTheme,
+  resolveTheme,
+  writeStoredTheme,
+} from "./theme";
+
+function getLocalStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+// index.html already resolved the theme before the first paint; start from it.
+function getInitialTheme() {
+  const applied = document.documentElement.dataset.theme;
+  if (isTheme(applied)) return applied;
+  return resolveTheme(readStoredTheme(getLocalStorage()), window.matchMedia?.("(prefers-color-scheme: light)").matches);
+}
 
 const Projects = lazy(() => import("./pages/Projects"));
 const ProjectPwned = lazy(() => import("./pages/ProjectPwned"));
@@ -51,7 +74,23 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
+  }, [theme]);
+
+  // Until the visitor picks a theme, follow the operating system when it changes.
+  useEffect(() => {
+    const query = window.matchMedia?.("(prefers-color-scheme: light)");
+    if (!query) return undefined;
+    const follow = (event) => {
+      if (!readStoredTheme(getLocalStorage())) setTheme(event.matches ? "light" : "dark");
+    };
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  }, []);
 
   const navActive = location.pathname === "/" ? "home" : "projects";
 
@@ -60,7 +99,11 @@ export default function App() {
   }
 
   function toggleTheme() {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+    setTheme((current) => {
+      const next = nextTheme(current);
+      writeStoredTheme(getLocalStorage(), next);
+      return next;
+    });
   }
 
   const routeFallback = (
