@@ -345,7 +345,7 @@
         "title": "AI-assisted Image Classification API",
         "why": "I wanted to see how far a pretrained AI model gets on real photos without any training, and what it takes to run one behind an API.",
         "hard": "Keeping the server usable. The model is large, loads on first use and runs on a CPU, so requests wait in a short queue and get a clear busy answer instead of hanging. Uploads are checked before the image is decoded.",
-        "result": "Upload a photo above and OpenCLIP ranks it against 250 built-in labels or your own. The percentage compares the labels with each other; it is not a measure of the model's accuracy.",
+        "result": "Upload a photo above and OpenCLIP ranks it against 250 built-in labels or your own. The percentage only compares the labels with each other and does not measure the model's accuracy.",
         "summary": "Upload a photo and OpenCLIP matches it against 250 built-in labels or your own, with no training. It runs live on the API.",
         "stack": ["Python", "FastAPI", "OpenCLIP", "PyTorch"],
         "screenshot": "Interactive demo available in the project view."
@@ -416,7 +416,7 @@
         "Use Try admin demo to open the shared administrator workspace and review the order list with its available filters.",
         "Analytics and Exports start with NOK and offer All currencies. Reports and CSV files retain each order's original currency, while the dated ECB calculator provides approximate NOK-to-EUR and NOK-to-PLN reference values without changing orders, payments, analytics, or exports.",
         "In Menu sandbox, add a sample dish and preview a local JPEG, PNG, or WebP image. Changes stay in browser memory and disappear after refresh or logout.",
-        "Use the six-image homepage carousel with the dots or keyboard. Each displayed slide receives a fresh five-second cycle; reduced-motion mode keeps rotation manual."
+        "Use the six-image homepage carousel with the dots or the keyboard. Each slide gets a fresh five-second cycle, and in reduced-motion mode the rotation stays manual."
       ]
     },
     "backend": {
@@ -651,7 +651,7 @@
     }
   },
   "hospitalityWordpress": {
-    "overview": "I built a local WordPress prototype on my own initiative to explore bilingual content and easier editing for a hospitality website. I presented it for business feedback; it was not commissioned, approved for deployment, or published.",
+    "overview": "I built a local WordPress prototype on my own initiative to explore bilingual content and easier editing for a hospitality website. I presented it for business feedback, but it was not commissioned, approved for deployment or published.",
     "status": "Independent Prototype / Not Deployed",
     "sections": {
       "context": {
@@ -874,12 +874,12 @@
       },
       "automation": {
         "title": "Automation",
-        "body": "The isolated daily-summary workflow runs every day at 23:55 local Oslo time using the Europe/Oslo time zone. Its deterministic pipeline collects events, performs a delta check, and makes at most one model call; with no new events it skips both the model and the memory write.",
+        "body": "The isolated daily-summary workflow runs every day at 23:55 local Oslo time using the Europe/Oslo time zone. Its deterministic pipeline collects events, performs a delta check and makes at most one model call. When there are no new events, it skips both the model and the memory write.",
         "items": [
-          "A separate monitor runs every six hours and checks RAM, disk, swap, and load average; it does not measure CPU percentage directly.",
+          "A separate monitor runs every six hours and checks RAM, disk, swap and load average. It does not measure CPU percentage directly.",
           "RAM, disk, and swap use warning and critical thresholds of 80% and 90%, respectively.",
           "Load thresholds scale with available cores: warning at cores × 0.8 and critical at cores × 1.5.",
-          "Warning and critical events are written to logs; Telegram alert delivery has not been confirmed end to end."
+          "Warning and critical events are written to logs, but Telegram alert delivery has not been confirmed end to end."
         ],
         "note": "The whole daily-summary job has a 180-second timeout, while its HTTP request uses urlopen(timeout=90). These are execution safeguards, not measured or guaranteed model latency."
       },
@@ -889,7 +889,7 @@
           "SSH key access and UFW firewall rules.",
           "OpenClaw installed through npm on Ubuntu 24.04 and run as a systemd user service on the Hetzner ARM64 VPS.",
           "Restart=always and RestartSec=5 provide process-level restart handling.",
-          "Docker and Compose are installed on the host but run no JARVIS services; OpenClaw is not containerized.",
+          "Docker and Compose are installed on the host but run no JARVIS services, and OpenClaw is not containerized.",
           "Resource monitoring and scheduled maintenance workflows.",
           "Cloudflare Tunnel for the portfolio integration path.",
           "Manual operational review remains necessary because full health-probe/watchdog recovery is not yet implemented."
@@ -910,8 +910,8 @@
         "items": [
           "systemd restarts the process after exits, but full health-probe/watchdog recovery is not implemented.",
           "Automated backups are not implemented.",
-          "The model path intentionally performs no immediate retry; failures are recorded as DEFERRED and receive a six-hour backoff, without a guarantee of retry exactly six hours later.",
-          "The complete automated E2E/CI scope for the private project remains unconfirmed; test hooks alone are not evidence of a passing suite."
+          "The model path intentionally performs no immediate retry. Failures are recorded as DEFERRED and get a six-hour backoff, without a guarantee that the retry happens exactly six hours later.",
+          "The complete automated E2E/CI scope for the private project remains unconfirmed. Test hooks alone are not evidence of a passing suite."
         ]
       },
       "outsideScope": {
@@ -926,7 +926,7 @@
       },
       "results": {
         "title": "Operational Results",
-        "body": "The outcomes are qualitative and operational; no SLA, ROI, or time-saving claim is presented without measured evidence.",
+        "body": "The outcomes are qualitative and operational. No SLA, ROI or time-saving claim is made without measured evidence.",
         "items": [
           "Competitive research and the KnowMe benchmark remain accessible in one workspace.",
           "Persistent project context can be retrieved across sessions.",
@@ -998,7 +998,7 @@
       },
       "limits": {
         "title": "Run from Source",
-        "body": "Install the dependencies from requirements.txt, run python scripts/download_model.py to fetch and verify the official model, then start with python main.py. A webcam is required for interaction. Lighting and hand position affect detection; compatibility across operating systems has not been verified."
+        "body": "Install the dependencies from requirements.txt, run python scripts/download_model.py to fetch and verify the official model, then start with python main.py. A webcam is required for interaction. Lighting and hand position affect detection, and compatibility across operating systems has not been verified."
       }
     }
   },

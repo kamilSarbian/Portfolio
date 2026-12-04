@@ -344,7 +344,7 @@
         "title": "AI-assisted Image Classification API",
         "why": "Jeg ville se hvor langt en ferdigtrent AI-modell kommer på ekte bilder uten ekstra trening, og hva som skal til for å kjøre den bak et API.",
         "hard": "Å holde serveren brukbar. Modellen er stor, lastes ved første bruk og kjører på CPU, så forespørsler venter i en kort kø og får et tydelig «opptatt»-svar i stedet for å henge. Filer sjekkes før bildet dekodes.",
-        "result": "Last opp et bilde over, så rangerer OpenCLIP det mot 250 innebygde merkelapper eller dine egne. Prosenten sammenligner merkelappene med hverandre; den måler ikke hvor treffsikker modellen er.",
+        "result": "Last opp et bilde over, så rangerer OpenCLIP det mot 250 innebygde merkelapper eller dine egne. Prosenten sammenligner bare merkelappene med hverandre og måler ikke hvor treffsikker modellen er.",
         "summary": "Last opp et bilde, så matcher OpenCLIP det mot 250 innebygde merkelapper eller dine egne, uten trening. Kjører live via API-et.",
         "stack": ["Python", "FastAPI", "OpenCLIP", "PyTorch"],
         "screenshot": "Interaktiv demo tilgjengelig i prosjektvisningen."
@@ -415,7 +415,7 @@
         "Bruk Try admin demo for å åpne det delte administratorområdet og se ordrelisten med tilgjengelige filtre.",
         "Analytics og Exports starter med NOK og tilbyr All currencies. Rapporter og CSV-filer beholder den opprinnelige valutaen for hver ordre, mens kalkulatoren med daterte ECB-kurser viser omtrentlige referanseverdier fra NOK til EUR og PLN uten å endre ordrer, betalinger, analyse eller eksport.",
         "I Menu sandbox kan du legge til en eksempelrett og forhåndsvise et lokalt JPEG-, PNG- eller WebP-bilde. Endringene blir i nettleserminnet og forsvinner ved oppdatering eller utlogging.",
-        "På forsiden kan du velge blant seks bilder med punktene eller tastaturet. Hvert viste bilde får en ny femsekunders syklus; ved redusert bevegelse er rotasjonen manuell."
+        "På forsiden kan du velge blant seks bilder med punktene eller tastaturet. Hvert viste bilde får en ny femsekunders syklus, og ved redusert bevegelse er rotasjonen manuell."
       ]
     },
     "backend": {
@@ -873,12 +873,12 @@
       },
       "automation": {
         "title": "Automatisering",
-        "body": "Den isolerte arbeidsflyten for daglig sammendrag kjører hver dag kl. 23:55 lokal tid i Oslo med tidssonen Europe/Oslo. Den deterministiske kjeden samler hendelser, utfører en delta-sjekk og gjør maksimalt ett modellkall; når det ikke finnes nye hendelser, hopper den over både modellen og skriving til minnet.",
+        "body": "Den isolerte arbeidsflyten for daglig sammendrag kjører hver dag kl. 23:55 lokal tid i Oslo med tidssonen Europe/Oslo. Den deterministiske kjeden samler hendelser, utfører en delta-sjekk og gjør maksimalt ett modellkall. Når det ikke finnes nye hendelser, hopper den over både modellen og skriving til minnet.",
         "items": [
-          "En separat monitor kjører hver sjette time og sjekker RAM, disk, swap og load average; den måler ikke CPU-prosent direkte.",
+          "En separat monitor kjører hver sjette time og sjekker RAM, disk, swap og load average. Den måler ikke CPU-prosent direkte.",
           "RAM, disk og swap bruker warning- og critical-terskler på henholdsvis 80 % og 90 %.",
           "Load-tersklene skaleres med antall kjerner: warning ved kjerner × 0,8 og critical ved kjerner × 1,5.",
-          "Warning- og critical-hendelser skrives til loggene; levering av Telegram-varsler er ikke bekreftet ende til ende."
+          "Warning- og critical-hendelser skrives til loggene, men levering av Telegram-varsler er ikke bekreftet ende til ende."
         ],
         "note": "Hele jobben for daglig sammendrag har en tidsgrense på 180 sekunder, mens HTTP-kallet bruker urlopen(timeout=90). Dette er sikkerhetsgrenser for kjøringen, ikke målt eller garantert modellresponstid."
       },
@@ -888,7 +888,7 @@
           "Tilgang med SSH-nøkler og UFW-brannmurregler.",
           "OpenClaw er installert via npm på Ubuntu 24.04 og kjører som en systemd-brukertjeneste på Hetzner ARM64-VPS-en.",
           "Restart=always og RestartSec=5 gir omstart på prosessnivå.",
-          "Docker og Compose er installert på verten, men kjører ingen JARVIS-tjenester; OpenClaw er ikke containerisert.",
+          "Docker og Compose er installert på verten, men kjører ingen JARVIS-tjenester, og OpenClaw er ikke containerisert.",
           "Ressursovervåking og planlagte vedlikeholdsprosesser.",
           "Cloudflare Tunnel for integrasjonsflyten fra porteføljen.",
           "Manuell driftskontroll er fortsatt nødvendig fordi full gjenoppretting basert på health probe/watchdog ikke er implementert."
@@ -909,8 +909,8 @@
         "items": [
           "systemd starter prosessen på nytt etter avslutning, men full gjenoppretting basert på health probe/watchdog er ikke implementert.",
           "Automatiserte sikkerhetskopier er ikke implementert.",
-          "Modellflyten gjør med hensikt ingen umiddelbare gjenforsøk; feil registreres som DEFERRED og får seks timers backoff, uten garanti for nytt forsøk nøyaktig seks timer senere.",
-          "Det fulle omfanget av automatisert E2E/CI for det private prosjektet er ikke bekreftet; testhooks alene dokumenterer ikke en bestått testpakke."
+          "Modellflyten gjør med hensikt ingen umiddelbare gjenforsøk. Feil registreres som DEFERRED og får seks timers backoff, uten garanti for nytt forsøk nøyaktig seks timer senere.",
+          "Det fulle omfanget av automatisert E2E/CI for det private prosjektet er ikke bekreftet. Testhooks alene dokumenterer ikke en bestått testpakke."
         ]
       },
       "outsideScope": {
@@ -925,7 +925,7 @@
       },
       "results": {
         "title": "Operative resultater",
-        "body": "Resultatene er kvalitative og operative; det oppgis ingen SLA, ROI eller tidsbesparelse uten målte data.",
+        "body": "Resultatene er kvalitative og operative. Det oppgis ingen SLA, ROI eller tidsbesparelse uten målte data.",
         "items": [
           "Konkurrentresearch og KnowMe-benchmarken er tilgjengelige i ett arbeidsområde.",
           "Vedvarende prosjektkontekst kan hentes frem på tvers av økter.",
