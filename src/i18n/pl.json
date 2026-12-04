@@ -2,6 +2,7 @@
   "nav": {
     "home": "Główna",
     "projects": "Projekty",
+    "main": "Główna nawigacja",
     "language": "Język",
     "langPl": "Polski",
     "langEn": "English",
@@ -17,12 +18,12 @@
     "imageAlt": "Kamil Sarbian — Software Developer specjalizujący się w systemach backendowych, automatyzacji AI i produktach cyfrowych rozwijanych na podstawie badań.",
     "routes": {
       "home": {
-        "title": "Kamil Sarbian | Software Developer — Backend i AI",
-        "description": "Programista tworzący systemy backendowe, automatyzacje AI, integracje API oraz koncepcje produktów cyfrowych rozwijane na podstawie badań."
+        "title": "Kamil Sarbian | Programista backend i full-stack, Oslo",
+        "description": "Programista backend i full-stack z okolic Oslo. Python, FastAPI, PostgreSQL i React, z demami na żywo: zamówienia, płatności, logowanie i integracje AI."
       },
       "projects": {
-        "title": "Studia przypadków tworzenia oprogramowania | Kamil Sarbian",
-        "description": "Studia przypadków obejmujące backendowe API, uwierzytelnianie, automatyzację AI, przetwarzanie obrazów, infrastrukturę i product discovery."
+        "title": "Case studies | Kamil Sarbian, programista",
+        "description": "Projekty, które zbudowałem i wdrożyłem: zamówienia dla restauracji, sklep ze Stripe, API logowania, narzędzia AI i badania produktu, większość na żywo."
       },
       "auth": {
         "title": "API uwierzytelniania i zarządzania użytkownikami | Kamil Sarbian",
@@ -111,71 +112,146 @@
     "reload": "Odśwież stronę"
   },
   "home": {
-    "aboutLabel": "BACKEND · AUTOMATYZACJA AI · PRODUKTY CYFROWE OPARTE NA BADANIACH",
-    "headline": "Tworzę backendy w Pythonie, aplikacje webowe i integracje API",
-    "intro": "Tworzę aplikacje z użyciem FastAPI, Flask, PostgreSQL i Reacta. Moje projekty obejmują obsługę zamówień, płatności w trybie testowym, raportowanie i integracje AI. Piszę testy automatyczne i wdrażam aplikacje w chmurze.",
-    "heroTech": "Python · FastAPI · Flask · PostgreSQL · React / TypeScript",
-    "whyTitle": "Co buduję",
-    "whyBody": "Łączę backend, automatyzację AI i wczesne koncepcje produktów cyfrowych — zaczynając od problemu, procesu i dostępnych danych, zanim przejdę do implementacji.",
-    "seeProjects": "Zobacz studia przypadków",
-    "heroContact": "Skontaktuj się",
-    "whatIBuild": {
-      "backendTitle": "Backendy i aplikacje webowe",
-      "backendBody": "Tworzę API i aplikacje do logowania, obsługi zamówień oraz raportowania. Modeluję dane, waliduję dane wejściowe i testuję kluczowe scenariusze.",
-      "automationTitle": "Integracje AI i automatyzacja",
-      "automationBody": "Łączę aplikacje z API modeli językowych i ustawiam zadania cykliczne, takie jak dzienne podsumowania i monitoring zasobów.",
-      "productTitle": "Badania użytkowników i prototypowanie",
-      "productBody": "Badam potrzeby użytkowników za pomocą ankiet i wywiadów. Na tej podstawie tworzę prototypy, żeby sprawdzić pomysły i zebrać opinie."
+    "hero": {
+      "title": "Przez 13 lat pracowałem w restauracjach. Teraz buduję oprogramowanie, które je napędza.",
+      "lede": "Jestem Kamil, programista z okolic Oslo. Tworzę backendy i aplikacje webowe w Pythonie, FastAPI, PostgreSQL i React: zamówienia, płatności, raporty, logowanie i integracje z AI. Wszystko na tej stronie działa na żywo, więc możesz to sprawdzić, zamiast wierzyć mi na słowo.",
+      "ctaWork": "Zobacz projekty",
+      "ctaContact": "Napisz do mnie",
+      "photoAlt": "Kamil Sarbian",
+      "facts": {
+        "focus": "Backend · full-stack · automatyzacja AI",
+        "place": "Okolice Oslo lub zdalnie",
+        "norway": "W Norwegii od 2016",
+        "languages": "Angielski, polski, norweski (A2–B1)"
+      }
     },
-    "howIWork": {
+    "story": {
+      "title": "Z baru do backendu",
+      "timelineLabel": "Moja droga",
+      "timeline": [
+        {
+          "year": "2013",
+          "text": "Początek pracy w gastronomii"
+        },
+        {
+          "year": "2016",
+          "text": "Przeprowadzka do Norwegii, pierwsza praca jako runner"
+        },
+        {
+          "year": "Później",
+          "text": "Manager baru"
+        },
+        {
+          "year": "2021",
+          "text": "Początek studiów informatycznych"
+        },
+        {
+          "year": "2024",
+          "text": "Dyplom z informatyki"
+        },
+        {
+          "year": "Dziś",
+          "text": "Buduję i wdrażam pełne projekty"
+        }
+      ],
+      "paragraphs": [
+        "Komputery interesowały mnie od dziecka, ale życie poprowadziło mnie do gastronomii. Pracuję w niej od 13 lat, od 2016 roku w Norwegii, dokąd ściągnął mnie brat. Zaczynałem jako runner, a doszedłem do stanowiska managera baru.",
+        "W czasie pandemii zrozumiałem, że chcę coś zmienić, więc zacząłem studia informatyczne i skończyłem je w 2024 roku. Od tego czasu zbudowałem i wdrożyłem projekty z tej strony: zamówienia i płatności, raporty, konta użytkowników i narzędzia AI, czyli systemy, na których sam polegałem za barem.",
+        "Gastronomia nauczyła mnie rzeczy, z których korzystam codziennie: w piątkowy wieczór nikt nie czeka na poprawkę, więc oprogramowanie musi być niezawodne, proste dla ludzi, którzy z niego korzystają, i łatwe do naprawy, gdy coś się zepsuje."
+      ]
+    },
+    "work": {
+      "title": "Wybrane projekty",
+      "intro": "Trzy projekty, które pokazałbym najpierw. Każdy działa na żywo i jest przetestowany.",
+      "featured": {
+        "nordicHearth": {
+          "why": "System zamówień i analityki dla restauracji, zbudowany przez kogoś, kto sam nosił talerze.",
+          "body": "Goście zamawiają z menu, obsługa śledzi spływające zamówienia, a właściciel dostaje raporty sprzedaży i eksport do CSV. Płatność przechodzi tylko raz, nawet jeśli ktoś kliknie przycisk dwa razy."
+        },
+        "nova": {
+          "why": "Sklep internetowy, w którym o cenie decyduje serwer, a nie przeglądarka.",
+          "body": "Konta, koszyk, opcje dostawy i testowa płatność Stripe. Zamówienie jest oznaczane jako opłacone dopiero po podpisanym webhooku, a 40 testów działa na prawdziwej bazie PostgreSQL."
+        },
+        "auth": {
+          "why": "Logowanie, którego potrzebuje każde narzędzie wewnętrzne, zrobione porządnie, a nie skopiowane.",
+          "body": "Rejestracja, logowanie, role i lista użytkowników tylko dla admina. Wygasły token kończy sesję, a testy na prawdziwej bazie PostgreSQL uruchamiają się przy każdej zmianie."
+        }
+      },
+      "links": {
+        "caseStudy": "Case study",
+        "liveDemo": "Demo na żywo",
+        "code": "Kod",
+        "tryIt": "Wypróbuj na żywo",
+        "apiDocs": "Dokumentacja API"
+      },
+      "moreTitle": "Więcej projektów",
+      "more": {
+        "classifier": {
+          "title": "Klasyfikator obrazów",
+          "body": "Wgraj zdjęcie, a model AI je opisze, bez żadnego trenowania."
+        },
+        "jarvis": {
+          "title": "JARVIS",
+          "body": "Mój prywatny asystent AI na własnym serwerze, dostępny z Telegrama."
+        },
+        "imageEditor": {
+          "title": "Edytor obrazów",
+          "body": "Zmiana rozmiaru, obracanie i konwersja obrazów przez API."
+        },
+        "living": {
+          "title": "Living Startpakke",
+          "body": "Badanie produktu: wywiady, ankieta i klikalny prototyp."
+        },
+        "passwordChecker": {
+          "title": "Sprawdzanie haseł",
+          "body": "Sprawdza, czy hasło wyciekło, bez wysyłania go gdziekolwiek."
+        },
+        "hospitality": {
+          "title": "Strona dla gastronomii",
+          "body": "Samodzielny prototyp w WordPressie dla firmy gastronomicznej, pokazany właścicielom do oceny."
+        },
+        "handTracking": {
+          "title": "Śledzenie dłoni",
+          "body": "Rysowanie i zrzuty ekranu gestami dłoni przed kamerą."
+        }
+      },
+      "actions": {
+        "try": "Wypróbuj",
+        "read": "Czytaj"
+      },
+      "allProjects": "Wszystkie case studies"
+    },
+    "how": {
       "title": "Jak pracuję",
-      "steps": [
-        "Doprecyzowuję problem, zaangażowane osoby i kontekst operacyjny.",
-        "Mapuję obecny workflow, przepływ informacji, zależności i wąskie gardła.",
-        "Prowadzę product discovery i ukierunkowane badania, aby sprawdzić założenia przed wyborem rozwiązania.",
-        "Porządkuję wnioski w powtarzające się wzorce, priorytety, ograniczenia i otwarte pytania.",
-        "Tworzę proste prototypy, aby przekształcić kierunek w konkretną formę możliwą do przetestowania.",
-        "Zbieram informacje zwrotne i weryfikuję kierunek przed określeniem zakresu implementacji.",
-        "Implementuję rozwiązanie z przejrzystymi API, walidacją, modelami danych i łatwą w utrzymaniu strukturą.",
-        "Iteracyjnie poprawiam niezawodność, wdrażanie, monitoring i łatwość utrzymania rozwiązania."
-      ]
+      "items": [
+        {
+          "figure": "Live",
+          "title": "Wdrażam",
+          "body": "Wszystko tutaj działa na produkcji: frontend na Vercelu, API na Renderze, bazy danych na Neonie i moim własnym serwerze Linux. Projekt nie jest skończony, dopóki ktoś inny nie może z niego skorzystać."
+        },
+        {
+          "figure": "140+",
+          "title": "Testuję",
+          "body": "Testy backendu uruchamiają się przy każdej zmianie w GitHub Actions, także na prawdziwej bazie PostgreSQL, razem ze sprawdzeniem, czy migracje bazy zgadzają się z kodem."
+        },
+        {
+          "figure": "13 lat",
+          "title": "Myślę o ludziach, którzy z tego korzystają",
+          "body": "Lata pracy w gorącym serwisie nauczyły mnie zauważać, gdzie ludzie się gubią. Wolę dopracować jeden ekran, niż dodać trzy funkcje, których nikt nie znajdzie."
+        }
+      ],
+      "toolsLabel": "Narzędzia, których używam najczęściej:",
+      "tools": "Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, React, TypeScript, Docker, GitHub Actions, pytest, Playwright, LLM APIs."
     },
-    "stackSection": {
-      "title": "Technologie w moich projektach",
-      "backend": "Backend",
-      "backendValue": "Python · FastAPI · Flask · API REST · Pydantic",
-      "data": "Dane i bazy danych",
-      "dataValue": "PostgreSQL · SQL · SQLAlchemy · Alembic",
-      "frontend": "Frontend",
-      "frontendValue": "React · TypeScript · JavaScript · Vite",
-      "integrations": "Integracje i bezpieczeństwo",
-      "integrationsValue": "Stripe Sandbox · Webhooki · JWT · RBAC",
-      "automation": "AI i automatyzacja",
-      "automationValue": "OpenClaw · API modeli językowych · OpenCLIP / PyTorch · Zadania cykliczne",
-      "quality": "Testowanie i CI",
-      "qualityValue": "pytest · Vitest · Playwright · GitHub Actions",
-      "infrastructure": "Infrastruktura i wdrażanie",
-      "infrastructureValue": "Linux / VPS · Docker Compose · Render · Vercel · Neon",
-      "methodsTitle": "Metody pracy",
-      "methods": [
-        "Projektowanie API",
-        "Modelowanie danych",
-        "Testy automatyczne",
-        "Badanie potrzeb i pomysłów",
-        "Prototypowanie"
-      ]
-    },
-    "contactSection": {
-      "title": "Rozpocznij rozmowę",
-      "detailsTitle": "Masz projekt, proces lub wyzwanie techniczne?",
-      "body": "Opisz, co chcesz zbudować, usprawnić lub zautomatyzować. Odpowiem z praktyczną propozycją kierunku technicznego.",
+    "contact": {
+      "title": "Szukasz programisty, który nie znika w piątkowy wieczór?",
+      "lede": "Szukam pracy w backendzie, full-stacku lub przy automatyzacjach AI, w okolicach Oslo lub zdalnie. Jeśli coś tutaj pasuje do Twojego zespołu, chętnie porozmawiam.",
       "formTitle": "Wyślij wiadomość",
-      "topicsTitle": "Możesz skontaktować się ze mną w sprawie",
-      "topics": [
-        "API backendowych i integracji",
-        "Automatyzacji AI i usprawniania procesów",
-        "Ofert pracy i współpracy przy tworzeniu oprogramowania"
-      ]
+      "detailsTitle": "Albo napisz bezpośrednio",
+      "basedIn": "Lokalizacja",
+      "basedInValue": "Okolice Oslo, Norwegia",
+      "languagesLabel": "Języki",
+      "languagesValue": "Angielski, polski, norweski (A2–B1, wciąż się uczę)"
     },
     "footer": {
       "location": "Okolice Oslo, Norwegia — otwarty na pracę zdalną lub hybrydową",
@@ -183,14 +259,12 @@
     },
     "email": "Email",
     "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "location": "Lokalizacja",
-    "typeOfWork": "praca zdalna"
+    "linkedin": "LinkedIn"
   },
   "projects": {
     "label": "PROJEKTY",
     "title": "Studia przypadków",
-    "subtitle": "Projekty backendowe, automatyzacyjne i produktowe skupione na niezawodności, integracjach oraz praktycznym projektowaniu systemów.",
+    "subtitle": "Co zbudowałem, dlaczego i czego się przy tym nauczyłem. Większość działa na żywo, więc możesz to wypróbować.",
     "backToCaseStudies": "Wróć do studiów przypadków",
     "viewProject": "Zobacz projekt →",
     "viewArchitecture": "Zobacz architekturę →",
@@ -212,6 +286,7 @@
       "auth": {
         "kicker": "Uwierzytelnianie backendowe i kontrola dostępu",
         "title": "Authentication & User Management API",
+        "summary": "Rejestracja, logowanie, role i lista użytkowników dla admina w FastAPI, testowane na prawdziwym PostgreSQL. Możesz to wypróbować na żywo na stronie.",
         "problem": "Wiele narzędzi wewnętrznych potrzebuje bezpiecznego dostępu użytkowników bez opierania się na dużych zewnętrznych systemach zarządzania tożsamością.",
         "solution": "Serwis FastAPI z logowaniem JWT, chronionym dostępem użytkownika, uprawnieniami opartymi o role, walidacją i trwałym zapisem w PostgreSQL.",
         "businessValue": "Powtarzalny backend uwierzytelniania dla dashboardów, paneli administracyjnych i narzędzi wewnętrznych, gdzie bezpieczna kontrola dostępu ma znaczenie.",
@@ -222,6 +297,7 @@
       "jarvis": {
         "kicker": "Prywatne środowisko automatyzacji AI",
         "title": "JARVIS — prywatne środowisko automatyzacji AI",
+        "summary": "Mój prywatny asystent AI na serwerze Linux, którym sam zarządzam: dostęp przez Telegram, zaplanowany monitoring i pamięć między sesjami.",
         "problem": "Research techniczny, analiza ofert pracy, notatki infrastrukturalne i decyzje projektowe były rozproszone między narzędziami i sesjami.",
         "solution": "Środowisko OpenClaw zainstalowane przez npm i uruchomione jako usługa użytkownika systemd na samodzielnie zarządzanym serwerze Hetzner ARM64 z Ubuntu 24.04, modelem DeepSeek V4 Pro, trwałą pamięcią, cyklicznym monitoringiem i dostępem przez Telegram.",
         "businessValue": "Utrzymuje kontekst techniczny, wyniki researchu i powtarzalne procesy operacyjne w jednym prywatnym środowisku.",
@@ -231,6 +307,7 @@
       "nova": {
         "kicker": "Case study e-commerce we Flasku",
         "title": "NOVA Market",
+        "summary": "Sklep internetowy we Flasku z kontami, koszykiem i testową płatnością Stripe. Ceny liczy serwer, a płatności potwierdzają podpisane webhooki.",
         "problem": "Sam interfejs sklepu nie pokazuje granic zaufania, trwałości danych ani obsługi błędów wymaganych w procesie zakupowym.",
         "solution": "Sklep we Flasku z PostgreSQL, kontami klientów, cenami i sumami wyliczanymi na serwerze oraz płatnościami przez Stripe Sandbox.",
         "businessValue": "Pokazuje pełną ścieżkę klienta oraz mechanizmy backendowe potrzebne do zachowania wiarygodnych kwot, płatności i statusów zamówień.",
@@ -240,6 +317,7 @@
       "nordicHearth": {
         "kicker": "Zamówienia i analityka restauracji",
         "title": "Nordic Hearth",
+        "summary": "Zamówienia, obsługa zamówień i raporty sprzedaży dla restauracji, w React, FastAPI i PostgreSQL. Płatność przechodzi tylko raz, nawet przy podwójnym kliknięciu.",
         "problem": "Restauracja potrzebuje przejrzystej ścieżki zamówienia i wiarygodnych danych operacyjnych bez mieszania aktywności klientów z danymi historycznymi.",
         "solution": "Interfejs do składania zamówień w React i TypeScript, z backendem FastAPI i bazą PostgreSQL. Checkout obsługuje płatności transakcyjnie i idempotentnie.",
         "businessValue": "Administratorzy mogą śledzić realizację, analizować opłacone zamówienia i eksportować raporty SQL do CSV.",
@@ -249,6 +327,7 @@
       "living": {
         "kicker": "Koncepcja produktu cyfrowego rozwijana na podstawie badań",
         "title": "Living Startpakke",
+        "summary": "Badanie produktu o tym, jak rodziny i personel dzielą się codzienną wiedzą: ankieta, wywiady i klikalny prototyp. Wciąż na etapie odkrywania.",
         "problem": "Istotna wiedza o codziennym funkcjonowaniu może być rozproszona między rodziną, dokumentami, rutynami i doświadczonym personelem.",
         "discovery": "45 odpowiedzi ankietowych, wywiady jakościowe, perspektywa ekspercka oraz zanonimizowane podsumowania kontaktów z interesariuszami i analizy otoczenia wyznaczają kierunek koncepcji.",
         "currentDirection": "Aktualizowana koncepcja wiedzy skupiona na priorytetyzacji, aktualności i kontrolowanym dostępie.",
@@ -264,6 +343,7 @@
       "hospitalityWordpress": {
         "kicker": "Niezależny prototyp WordPress",
         "title": "Modernizacja strony lokalu gastronomicznego",
+        "summary": "Samodzielny prototyp nowej strony w WordPressie dla firmy gastronomicznej, po norwesku i angielsku, pokazany właścicielom do oceny.",
         "problem": "Ułatwić aktualizację menu i informacji dla gości po norwesku i angielsku bez zastępowania dotychczasowego procesu rezerwacji.",
         "solution": "Lokalny motyw blokowy WordPress z blokami wielokrotnego użytku, edycją w Gutenbergu i responsywną nawigacją obsługiwaną klawiaturą.",
         "businessValue": "Redaktorzy mogą aktualizować opisy dań, ceny i alergeny bez zmian w kodzie motywu.",
@@ -273,6 +353,7 @@
       "classifier": {
         "kicker": "Backendowy serwis wspierany przez AI",
         "title": "AI-assisted Image Classification API",
+        "summary": "Wgraj zdjęcie, a OpenCLIP dopasuje je do 250 wbudowanych etykiet albo Twoich własnych, bez trenowania. Działa na żywo przez API.",
         "problem": "Zespoły często potrzebują szybkiej klasyfikacji przesyłanych treści wizualnych bez inwestowania w dedykowaną infrastrukturę ML.",
         "solution": "FastAPI integruje gotowy model OpenCLIP działający w PyTorch. Klasyfikuje obrazy metodą zero-shot wobec etykiet z zestawu lub podanych przez użytkownika.",
         "businessValue": "Sugeruje etykiety i pomaga we wstępnym porządkowaniu obrazów.",
@@ -283,6 +364,7 @@
       "handTracking": {
         "kicker": "Desktopowy projekt widzenia komputerowego",
         "title": "Hand Tracking Effects",
+        "summary": "Aplikacja desktopowa w Pythonie: rysowanie, zrzuty ekranu i nagrywanie wideo gestami dłoni przed kamerą.",
         "problem": "Jak sterować rysowaniem i zapisem obrazu z kamery bez klikania myszą?",
         "solution": "Aplikacja desktopowa w Pythonie wykorzystuje reguły, by przekładać punkty dłoni z MediaPipe na akcje: rysowanie, zrzuty i nagrywanie.",
         "businessValue": "Jeden interfejs do rysowania na podglądzie z kamery i nagrywania krótkich demonstracji za pomocą gestów.",
@@ -297,6 +379,7 @@
       "imageProcessing": {
         "kicker": "Backendowy serwis przetwarzania obrazów",
         "title": "Image Processing API",
+        "summary": "Zmiana rozmiaru, obracanie i odcienie szarości przez API oparte na Pillow, z kontrolą, która odrzuca niebezpieczne pliki.",
         "problem": "Zespoły tracą czas na ręczne resize, konwersję albo obracanie obrazów w narzędziach desktopowych lub rozproszonych skryptach.",
         "solution": "Serwis FastAPI, który przyjmuje upload obrazu i wykonuje resize, konwersję do grayscale albo rotation przez API-driven processing oraz zwraca PNG gotowy do pobrania.",
         "businessValue": "Automatyzuje powtarzalne operacje na obrazach, poprawia spójność outputu i umożliwia integrację z wewnętrznymi workflow albo content pipelines.",

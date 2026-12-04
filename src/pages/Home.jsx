@@ -1,179 +1,213 @@
-import Card from "../components/Card";
-import Button from "../components/Button";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+
 import ContactForm from "../components/ContactForm";
 import { CONTACT_EMAIL, GITHUB_PROFILE_URL, LINKEDIN_URL } from "../content/links";
-import { useTranslation } from "react-i18next";
+import { FEATURED_PROJECT_IDS, MORE_PROJECTS, getProject } from "../content/projects";
+import { asArray } from "../utils/asArray";
 
-const STACK_ROWS = [
-  ["backend", "backendValue"],
-  ["data", "dataValue"],
-  ["frontend", "frontendValue"],
-  ["integrations", "integrationsValue"],
-  ["automation", "automationValue"],
-  ["quality", "qualityValue"],
-  ["infrastructure", "infrastructureValue"],
-];
+const FACT_KEYS = ["focus", "place", "norway", "languages"];
 
-export default function Home({ onGoProjects }) {
+function Hero() {
   const { t } = useTranslation();
-  const howIWorkSteps = t("home.howIWork.steps", { returnObjects: true });
-  const methods = t("home.stackSection.methods", { returnObjects: true });
-  const contactTopics = t("home.contactSection.topics", {
-    returnObjects: true,
-  });
 
   return (
-    <div className="home-grid">
-      <Card>
-        <h1 className="h1">{t("home.headline")}</h1>
-
-        <p className="p">{t("home.intro")}</p>
-
-        <div className="tip hero-tech-line">
-          {t("home.heroTech")}
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="home-hero-copy">
+        <h1 id="home-title" className="home-title">{t("home.hero.title")}</h1>
+        <p className="home-lede">{t("home.hero.lede")}</p>
+        <div className="home-actions">
+          <Link className="btn primary btn-lg" to="/projects">{t("home.hero.ctaWork")}</Link>
+          <a className="btn ghost btn-lg" href="#contact">{t("home.hero.ctaContact")}</a>
         </div>
-
-        <div className="divider" />
-
-        <div className="actions hero-actions">
-          <Button variant="primary" onClick={onGoProjects}>
-            {t("home.seeProjects")}
-          </Button>
-
-          <a className="btn ghost" href="#contact">
-            {t("home.heroContact")}
-          </a>
-        </div>
-
-        <div className="divider hero-section-gap" />
-
-        <h2 className="section-heading">
-          {t("home.whyTitle")}
-        </h2>
-
-        <div className="what-build-grid">
-          <section className="what-build-item">
-            <h3>{t("home.whatIBuild.backendTitle")}</h3>
-            <p>{t("home.whatIBuild.backendBody")}</p>
-          </section>
-
-          <section className="what-build-item">
-            <h3>{t("home.whatIBuild.automationTitle")}</h3>
-            <p>{t("home.whatIBuild.automationBody")}</p>
-          </section>
-
-          <section className="what-build-item">
-            <h3>{t("home.whatIBuild.productTitle")}</h3>
-            <p>{t("home.whatIBuild.productBody")}</p>
-          </section>
-        </div>
-      </Card>
-
-      <Card data-home-panel="stack">
-        <h2 className="section-heading">{t("home.stackSection.title")}</h2>
-
-        <dl className="stack-summary">
-          {STACK_ROWS.map(([labelKey, valueKey]) => (
-            <div key={labelKey}>
-              <dt>{t(`home.stackSection.${labelKey}`)}</dt>
-              <dd>{t(`home.stackSection.${valueKey}`)}</dd>
-            </div>
+        <ul className="home-facts">
+          {FACT_KEYS.map((key) => (
+            <li key={key}>{t(`home.hero.facts.${key}`)}</li>
           ))}
-        </dl>
+        </ul>
+      </div>
+      <img
+        className="home-portrait"
+        src="/portrait-420.webp"
+        srcSet="/portrait-420.webp 420w, /portrait-840.webp 840w"
+        sizes="(max-width: 760px) 70vw, 380px"
+        width="420"
+        height="525"
+        alt={t("home.hero.photoAlt")}
+        fetchPriority="high"
+      />
+    </section>
+  );
+}
 
-        <section className="stack-methods">
-          <h3>{t("home.stackSection.methodsTitle")}</h3>
-          <ul className="method-chips" role="list">
-            {Array.isArray(methods) &&
-              methods.map((method) => <li key={method}>{method}</li>)}
-          </ul>
-        </section>
-      </Card>
+function Story() {
+  const { t } = useTranslation();
+  const timeline = asArray(t("home.story.timeline", { returnObjects: true }));
+  const paragraphs = asArray(t("home.story.paragraphs", { returnObjects: true }));
 
-      <div className="home-full-row">
-        <Card>
-          <h2 className="section-heading">
-            {t("home.howIWork.title")}
-          </h2>
+  return (
+    <section className="home-band home-story" aria-labelledby="story-title">
+      <div>
+        <h2 id="story-title" className="home-heading">{t("home.story.title")}</h2>
+        <ol className="home-timeline" aria-label={t("home.story.timelineLabel")}>
+          {timeline.map((step) => (
+            <li key={`${step.year}-${step.text}`}>
+              <span>{step.year}</span>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="home-story-text">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+  );
+}
 
-          <ol className="how-work-list" role="list">
-            {Array.isArray(howIWorkSteps) &&
-              howIWorkSteps.map((step, index) => (
-                <li key={step}>
-                  <span className="how-work-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-          </ol>
-        </Card>
+function FeaturedCard({ id }) {
+  const { t } = useTranslation();
+  const project = getProject(id);
+  const stack = asArray(t(`projects.caseStudies.${id}.stack`, { returnObjects: true }));
+  const title = t(`projects.caseStudies.${id}.title`);
+  const isDemo = id === "auth";
+
+  return (
+    <article className="work-card">
+      <Link to={project.path} className="work-card-media" tabIndex={-1} aria-hidden="true">
+        <img src={project.image} alt="" width="800" height="500" loading="lazy" />
+      </Link>
+      <div className="work-card-body">
+        <h3>
+          <Link to={project.path}>{title}</Link>
+        </h3>
+        <p className="work-card-why">{t(`home.work.featured.${id}.why`)}</p>
+        <p>{t(`home.work.featured.${id}.body`)}</p>
+        <p className="work-card-stack">{stack.join(" · ")}</p>
+        <div className="work-card-links">
+          <Link to={project.path}>{isDemo ? t("home.work.links.tryIt") : t("home.work.links.caseStudy")}</Link>
+          {project.liveUrl ? (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer">{t("home.work.links.liveDemo")} ↗</a>
+          ) : null}
+          {project.apiDocsUrl ? (
+            <a href={project.apiDocsUrl} target="_blank" rel="noreferrer">{t("home.work.links.apiDocs")} ↗</a>
+          ) : null}
+          {project.githubUrl ? (
+            <a href={project.githubUrl} target="_blank" rel="noreferrer">{t("home.work.links.code")} ↗</a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Work() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="home-section" aria-labelledby="work-title">
+      <div className="home-section-head">
+        <h2 id="work-title" className="home-heading">{t("home.work.title")}</h2>
+        <p>{t("home.work.intro")}</p>
+      </div>
+      <div className="work-grid">
+        {FEATURED_PROJECT_IDS.map((id) => (
+          <FeaturedCard key={id} id={id} />
+        ))}
       </div>
 
-      <div className="home-full-row">
-        <Card id="contact">
-          <h2 className="section-heading">{t("home.contactSection.title")}</h2>
+      <h3 className="home-subheading">{t("home.work.moreTitle")}</h3>
+      <ul className="more-list">
+        {MORE_PROJECTS.map((item) => (
+          <li key={item.id}>
+            <Link to={item.path}>
+              <strong>{t(`home.work.more.${item.id}.title`)}</strong>
+              <span>{t(`home.work.more.${item.id}.body`)}</span>
+              <em>{t(`home.work.actions.${item.action}`)} →</em>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link className="btn ghost" to="/projects">{t("home.work.allProjects")}</Link>
+    </section>
+  );
+}
 
-          <div className="home-contact-grid">
-            <section className="home-contact-details">
-              <h3 className="home-contact-subheading">
-                {t("home.contactSection.detailsTitle")}
-              </h3>
-              <p className="home-contact-copy">{t("home.contactSection.body")}</p>
+function HowIWork() {
+  const { t } = useTranslation();
+  const items = asArray(t("home.how.items", { returnObjects: true }));
 
-              <div className="info">
-                <ul className="contact-list">
-                  <li>
-                    <strong>{t("home.email")}:</strong>{" "}
-                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                  </li>
-
-                  <li>
-                    <strong>{t("home.github")}:</strong>{" "}
-                    <a
-                      href={GITHUB_PROFILE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      github.com/kamilSarbian
-                    </a>
-                  </li>
-
-                  <li>
-                    <strong>{t("home.linkedin")}:</strong>{" "}
-                    <a
-                      href={LINKEDIN_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      linkedin.com/in/kamil-sarbian
-                    </a>
-                  </li>
-
-                  <li>
-                    <strong>{t("home.location")}:</strong> Oslo / {t("home.typeOfWork")}
-                  </li>
-                </ul>
-              </div>
-
-              <div className="home-contact-topics">
-                <h4>{t("home.contactSection.topicsTitle")}</h4>
-                <ul>
-                  {Array.isArray(contactTopics) &&
-                    contactTopics.map((topic) => <li key={topic}>{topic}</li>)}
-                </ul>
-              </div>
-            </section>
-
-            <section className="home-contact-form">
-              <h3 className="home-contact-subheading">
-                {t("home.contactSection.formTitle")}
-              </h3>
-              <ContactForm />
-            </section>
+  return (
+    <section className="home-band" aria-labelledby="how-title">
+      <h2 id="how-title" className="home-heading">{t("home.how.title")}</h2>
+      <div className="how-grid">
+        {items.map((item) => (
+          <div key={item.title}>
+            <p className="how-figure">{item.figure}</p>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
           </div>
-        </Card>
+        ))}
       </div>
+      <p className="how-tools">
+        <strong>{t("home.how.toolsLabel")}</strong> {t("home.how.tools")}
+      </p>
+    </section>
+  );
+}
+
+function Contact() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="home-section home-contact" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
+      <div>
+        <h2 id="contact-title" className="home-heading">{t("home.contact.title")}</h2>
+        <p className="home-lede">{t("home.contact.lede")}</p>
+
+        <h3 className="home-subheading">{t("home.contact.detailsTitle")}</h3>
+        <dl className="contact-details">
+          <div>
+            <dt>{t("home.email")}</dt>
+            <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
+          </div>
+          <div>
+            <dt>{t("home.linkedin")}</dt>
+            <dd><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">linkedin.com/in/kamil-sarbian</a></dd>
+          </div>
+          <div>
+            <dt>{t("home.github")}</dt>
+            <dd><a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer">github.com/kamilSarbian</a></dd>
+          </div>
+          <div>
+            <dt>{t("home.contact.basedIn")}</dt>
+            <dd>{t("home.contact.basedInValue")}</dd>
+          </div>
+          <div>
+            <dt>{t("home.contact.languagesLabel")}</dt>
+            <dd>{t("home.contact.languagesValue")}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className="home-contact-form">
+        <h3 className="home-subheading">{t("home.contact.formTitle")}</h3>
+        <ContactForm />
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="home">
+      <Hero />
+      <Story />
+      <Work />
+      <HowIWork />
+      <Contact />
     </div>
   );
 }

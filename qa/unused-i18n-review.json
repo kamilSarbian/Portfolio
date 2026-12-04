@@ -1,7 +1,4 @@
 {
-  "intentionallyRetained": [
-    "home.aboutLabel",
-    "home.whyBody"
-  ],
+  "intentionallyRetained": [],
   "obsoleteLegacy": []
 }

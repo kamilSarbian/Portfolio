@@ -1,197 +1,58 @@
-import Card from "../components/Card";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-import {
-  API_DOCS_URL,
-  HAND_TRACKING_REPOSITORY_URL,
-  PORTFOLIO_REPOSITORY_URL,
-} from "../content/links";
-import { NOVA_MARKET_LINKS } from "../content/novaMarket";
-import { NORDIC_HEARTH_LINKS } from "../content/nordicHearth";
+import { PROJECTS } from "../content/projects";
 import { asArray } from "../utils/asArray";
 
-const PROJECT_LINKS = {
-  auth: {
-    projectPath: "/projects/auth-api",
-    githubUrl: PORTFOLIO_REPOSITORY_URL,
-    apiDocsUrl: API_DOCS_URL,
-  },
-  jarvis: {
-    projectPath: "/projects/jarvis-ai-environment",
-    architecture: true,
-    privateRepository: true,
-  },
-  nova: {
-    projectPath: "/projects/nova-market",
-    githubUrl: NOVA_MARKET_LINKS.repositoryUrl,
-    liveUrl: NOVA_MARKET_LINKS.liveUrl,
-  },
-  nordicHearth: {
-    projectPath: "/projects/nordic-hearth",
-    liveUrl: NORDIC_HEARTH_LINKS.liveUrl,
-  },
-  living: {
-    projectPath: "/projects/living-startpakke",
-    prototype: true,
-    privateResearch: true,
-  },
-  hospitalityWordpress: {
-    projectPath: "/projects/hospitality-wordpress",
-    statusKey: "hospitalityWordpress.status",
-    stackLimit: 5,
-  },
-  classifier: {
-    projectPath: "/projects/image-classifier",
-    githubUrl: PORTFOLIO_REPOSITORY_URL,
-    apiDocsUrl: API_DOCS_URL,
-  },
-  imageProcessing: {
-    projectPath: "/projects/image-editor",
-    githubUrl: PORTFOLIO_REPOSITORY_URL,
-    apiDocsUrl: API_DOCS_URL,
-  },
-  handTracking: {
-    projectPath: "/projects/hand-tracking",
-    githubUrl: HAND_TRACKING_REPOSITORY_URL,
-  },
-};
+const STATUS_KEYS = { hospitalityWordpress: "hospitalityWordpress.status" };
 
-const PROJECT_CASES = [
-  { id: "nordicHearth", onOpenKey: "nordicHearth" },
-  { id: "auth", onOpenKey: "auth" },
-  { id: "jarvis", onOpenKey: "jarvis", onArchitectureKey: "jarvisArchitecture" },
-  { id: "nova", onOpenKey: "nova" },
-  { id: "living", onOpenKey: "living", onPrototypeKey: "livingPrototype", productCase: true },
-  { id: "hospitalityWordpress" },
-  { id: "classifier", onOpenKey: "classifier" },
-  { id: "imageProcessing", onOpenKey: "imageProcessing", secondary: true },
-  { id: "handTracking", onOpenKey: "handTracking", secondary: true },
-];
-
-function CaseStudy({
-  id,
-  onOpen,
-  onOpenArchitecture,
-  onOpenPrototype,
-  featured = true,
-  productCase = false,
-}) {
+function ProjectCard({ project }) {
   const { t } = useTranslation();
-  const base = `projects.caseStudies.${id}`;
-  const links = PROJECT_LINKS[id];
-  const stack = asArray(t(`${base}.stack`, { returnObjects: true }));
-  const visibleStack = stack.slice(0, links.stackLimit ?? 4);
-  const kicker = t(`${base}.kicker`);
-  const fields = productCase
-    ? ["problem", "discovery", "currentDirection", "currentStage"]
-    : ["problem", "solution", "businessValue", "productionThinking"];
+  const base = `projects.caseStudies.${project.id}`;
+  const stack = asArray(t(`${base}.stack`, { returnObjects: true })).slice(0, 5);
+  const statusKey = STATUS_KEYS[project.id];
 
   return (
-    <article className={featured ? "case-study" : "case-study case-study--secondary"}>
-      <div className="case-study-header">
-        <div>
-          {kicker ? <p className="case-study-kicker">{kicker}</p> : null}
-          <h2>
-            <Link className="case-study-title-link" to={links.projectPath}>
-              {t(`${base}.title`)}
-              {!onOpen && <span aria-hidden="true"> →</span>}
-            </Link>
-          </h2>
-          {links.statusKey && (
-            <div className="living-status-row">
-              <span className="living-status">{t(links.statusKey)}</span>
-            </div>
-          )}
-        </div>
-      </div>
+    <article className="project-card">
+      <Link to={project.path} className="project-card-media" tabIndex={-1} aria-hidden="true">
+        {project.image ? (
+          <img src={project.image} alt="" width="800" height="500" loading="lazy" />
+        ) : (
+          <span className="project-card-tile">{project.tile}</span>
+        )}
+      </Link>
 
-      <div className="case-study-grid">
-        {fields.map((field) => (
-          <section key={field}>
-            <h3>
-              {productCase
-                ? t(`${base}.cardLabels.${field}`)
-                : t(`projects.caseLabels.${field}`)}
-            </h3>
-            <p>{t(`${base}.${field}`)}</p>
-          </section>
-        ))}
-      </div>
+      <div className="project-card-body">
+        <p className="project-card-kicker">{t(`${base}.kicker`)}</p>
+        <h2>
+          <Link to={project.path}>{t(`${base}.title`)}</Link>
+        </h2>
+        {statusKey ? <p className="project-card-status">{t(statusKey)}</p> : null}
+        <p>{t(`${base}.summary`)}</p>
+        <p className="project-card-stack">{stack.join(" · ")}</p>
 
-      <div className="case-study-footer">
-        <div className="case-study-stack-text">
-          {visibleStack.join(" · ")}
-        </div>
-
-        <div className="case-study-links">
-          {onOpen && (
-            <button type="button" className="inline-link" onClick={onOpen}>
-              {t("projects.viewProject")}
-            </button>
-          )}
-
-          {links.architecture ? (
-            <>
-              <span aria-hidden="true">|</span>
-              <button type="button" className="inline-link" onClick={onOpenArchitecture}>
-                {t("projects.viewArchitecture")}
-              </button>
-            </>
+        <div className="project-card-links">
+          <Link to={project.path}>{t("projects.viewProject")}</Link>
+          {project.id === "jarvis" ? (
+            <Link to={`${project.path}#architecture`}>{t("projects.viewArchitecture")}</Link>
           ) : null}
-
-          {links.prototype ? (
-            <>
-              <span aria-hidden="true">|</span>
-              <button type="button" className="inline-link" onClick={onOpenPrototype}>
-                {t("projects.viewPrototype")}
-              </button>
-            </>
+          {project.id === "living" ? (
+            <Link to={`${project.path}#prototype`}>{t("projects.viewPrototype")}</Link>
           ) : null}
-
-          {links.githubUrl ? (
-            <>
-              <span aria-hidden="true">|</span>
-              <a href={links.githubUrl} target="_blank" rel="noreferrer">
-                {t("projects.github")}
-              </a>
-            </>
+          {project.liveUrl ? (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer">{t("projects.liveDemo")} ↗</a>
           ) : null}
-
-          {links.liveUrl ? (
-            <>
-              <span aria-hidden="true">|</span>
-              <a
-                className="case-study-live-link"
-                href={links.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span aria-hidden="true">◷</span>
-                {t("projects.liveDemo")}
-              </a>
-            </>
+          {project.githubUrl ? (
+            <a href={project.githubUrl} target="_blank" rel="noreferrer">{t("projects.github")} ↗</a>
           ) : null}
-
-          {links.apiDocsUrl ? (
-            <>
-              <span aria-hidden="true">|</span>
-              <a href={links.apiDocsUrl} target="_blank" rel="noreferrer">
-                {t("projects.apiDocs")}
-              </a>
-            </>
+          {project.apiDocsUrl ? (
+            <a href={project.apiDocsUrl} target="_blank" rel="noreferrer">{t("projects.apiDocs")} ↗</a>
           ) : null}
-
-          {links.privateRepository ? (
-            <span className="private-repository-badge">
-              {t("projects.privateRepository")}
-            </span>
+          {project.privateRepository ? (
+            <span className="private-repository-badge">{t("projects.privateRepository")}</span>
           ) : null}
-
-          {links.privateResearch ? (
-            <span className="private-repository-badge">
-              {t("projects.privateResearch")}
-            </span>
+          {project.privateResearch ? (
+            <span className="private-repository-badge">{t("projects.privateResearch")}</span>
           ) : null}
         </div>
       </div>
@@ -199,58 +60,21 @@ function CaseStudy({
   );
 }
 
-export default function Projects({
-  onOpenAuth,
-  onOpenJarvis,
-  onOpenJarvisArchitecture,
-  onOpenNova,
-  onOpenNordicHearth,
-  onOpenLiving,
-  onOpenLivingPrototype,
-  onOpenImageEditor,
-  onOpenImageClassifier,
-  onOpenHandTracking,
-}) {
+export default function Projects() {
   const { t } = useTranslation();
-  const projectActions = {
-    auth: onOpenAuth,
-    jarvis: onOpenJarvis,
-    jarvisArchitecture: onOpenJarvisArchitecture,
-    nova: onOpenNova,
-    nordicHearth: onOpenNordicHearth,
-    living: onOpenLiving,
-    livingPrototype: onOpenLivingPrototype,
-    classifier: onOpenImageClassifier,
-    imageProcessing: onOpenImageEditor,
-    handTracking: onOpenHandTracking,
-  };
 
   return (
-    <div className="projects-layout">
-      <Card>
-        <h1 className="h1" style={{ fontSize: 30 }}>
-          {t("projects.title")}
-        </h1>
-
+    <div className="projects-page">
+      <header className="projects-head">
+        <h1 className="h1">{t("projects.title")}</h1>
         <p className="p">{t("projects.subtitle")}</p>
+      </header>
 
-        <div className="divider" />
-
-        <div className="case-study-list">
-          {PROJECT_CASES.map((project) => (
-            <CaseStudy
-              key={project.id}
-              id={project.id}
-              onOpen={projectActions[project.onOpenKey]}
-              onOpenArchitecture={projectActions[project.onArchitectureKey]}
-              onOpenPrototype={projectActions[project.onPrototypeKey]}
-              featured={!project.secondary}
-              productCase={project.productCase}
-            />
-          ))}
-        </div>
-      </Card>
+      <div className="project-grid">
+        {PROJECTS.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
     </div>
   );
 }
-

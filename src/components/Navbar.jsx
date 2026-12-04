@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, NavLink } from "react-router-dom";
+
+const navClass = ({ isActive }) => (isActive ? "btn primary" : "btn");
 
 const LANGUAGES = [
   { code: "en", labelKey: "nav.langEn" },
@@ -51,7 +54,7 @@ function ThemeButton({ theme, onToggleTheme }) {
   );
 }
 
-export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoProjects }) {
+export default function Navbar({ theme, onToggleTheme }) {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const navbarRef = useRef(null);
@@ -86,14 +89,11 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
     };
   }, []);
 
-  function go(handler) {
-    setMenuOpen(false);
-    handler();
-  }
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="navbar" ref={navbarRef}>
-      <button type="button" className="brand" onClick={onGoHome}>
+      <Link className="brand" to="/" onClick={closeMenu}>
         <div className="nav-avatar">
           <img
             src="/avatar-40.webp"
@@ -111,7 +111,7 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
           <div className="title">Kamil Sarbian</div>
           <div className="subtitle">{t("nav.openTo")}</div>
         </div>
-      </button>
+      </Link>
 
       <button
         type="button"
@@ -125,34 +125,34 @@ export default function Navbar({ theme, active, onToggleTheme, onGoHome, onGoPro
         <span aria-hidden="true"></span>
       </button>
 
-      <div className="nav-actions nav-actions--desktop">
-        <button type="button" className={active === "home" ? "btn primary" : "btn"} onClick={onGoHome}>
+      <nav className="nav-actions nav-actions--desktop" aria-label={t("nav.main")}>
+        <NavLink className={navClass} to="/" end>
           {t("nav.home")}
-        </button>
+        </NavLink>
 
-        <button type="button" className={active === "projects" ? "btn primary" : "btn"} onClick={onGoProjects}>
+        <NavLink className={navClass} to="/projects">
           {t("nav.projects")}
-        </button>
+        </NavLink>
 
         <LanguageSwitch />
         <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
-      </div>
+      </nav>
 
       {menuOpen && (
-        <div className="nav-drawer">
-          <button type="button" className={active === "home" ? "btn primary" : "btn"} onClick={() => go(onGoHome)}>
+        <nav className="nav-drawer" aria-label={t("nav.main")}>
+          <NavLink className={navClass} to="/" end onClick={closeMenu}>
             {t("nav.home")}
-          </button>
+          </NavLink>
 
-          <button type="button" className={active === "projects" ? "btn primary" : "btn"} onClick={() => go(onGoProjects)}>
+          <NavLink className={navClass} to="/projects" onClick={closeMenu}>
             {t("nav.projects")}
-          </button>
+          </NavLink>
 
           <div className="nav-drawer-row">
-            <LanguageSwitch onChosen={() => setMenuOpen(false)} />
+            <LanguageSwitch onChosen={closeMenu} />
             <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

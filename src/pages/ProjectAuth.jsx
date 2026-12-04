@@ -10,7 +10,7 @@ const ENDPOINTS = [
   ["GET", "/backend/users"],
 ];
 
-export default function ProjectAuth({ onGoProjects }) {
+export default function ProjectAuth() {
   const { t } = useTranslation();
 
   return (
@@ -18,7 +18,6 @@ export default function ProjectAuth({ onGoProjects }) {
       caseId="auth"
       descriptionKey="auth.desc"
       highlightPrimary
-      onGoProjects={onGoProjects}
     >
       <section className="endpoint-panel">
         <h2 className="endpoint-title">{t("auth.endpointsTitle")}</h2>
