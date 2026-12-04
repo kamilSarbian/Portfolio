@@ -17,7 +17,7 @@ export default function JsonViewer({ title, data }) {
           padding: 14,
           borderRadius: 12,
           border: "1px solid var(--border)",
-          background: "rgba(0,0,0,0.25)",
+          background: "var(--bg)",
           color: "var(--fg)",
           whiteSpace: "pre-wrap",
           wordBreak: "break-word",

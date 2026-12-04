@@ -1,8 +1,90 @@
+/* ===== Fonts (self-hosted, SIL Open Font License; see public/fonts) ===== */
+@font-face{
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/inter-tight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/inter-tight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ===== Theme tokens =====
+   Dark "Fjord night" is the default; light "Fjord morning" applies when the
+   root element carries data-theme="light". index.html sets the attribute
+   before the first paint, so the page never flashes the wrong theme. */
+:root{
+  color-scheme: dark;
+  --font-text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bg: #0d1a1d;
+  --bg1: #0d1a1d;
+  --bg2: #102226;
+  --fg: #eef3f0;
+  --text: #eef3f0;
+  --muted: #9db3b1;
+  --card: #13252a;
+  --card2: #152a30;
+  --border: #21393d;
+  --accent: #5ec4b6;
+  --accent-2: #7fd8cb;
+  --accent-ink: #062421;
+  --accent-hover: #8be0d4;
+  --link: #7fd8cb;
+  --warm: #f2a68d;
+  --ok: #7fe0b2;
+  --shadow: 0 18px 50px rgba(0,0,0,0.35);
+}
+
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg: #f5f8f8;
+  --bg1: #f5f8f8;
+  --bg2: #eaf2f3;
+  --fg: #13232a;
+  --text: #13232a;
+  --muted: #4c5f65;
+  --card: #ffffff;
+  --card2: #ffffff;
+  --border: #d0dfe2;
+  --accent: #0f6e66;
+  --accent-2: #138076;
+  --accent-ink: #ffffff;
+  --accent-hover: #0b5a53;
+  --link: #0f6e66;
+  --warm: #c0533d;
+  --ok: #1d7a4e;
+  --shadow: 0 18px 40px rgba(19,35,42,0.10);
+}
+
 /* ===== Reset (removes the default body margin, among others) ===== */
 * { box-sizing: border-box; }
 html, body, #root {
   min-height: 100%;
-  background: #070b14;
+  background: var(--bg);
 }
 html {
   min-height: 100%;
@@ -11,45 +93,14 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Lato', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-  background: #070b14;
+  font-family: var(--font-text);
+  line-height: 1.55;
+  background: var(--bg);
 }
 
-/* ===== Theme tokens ===== */
-:root{
-  --accent: #f7c400;
-  --accent-2: #ffdd55;
-  --bg1: #070b14;
-  --bg2: #091329;
-  --fg: #eaf0ff;
-  --card: rgba(255,255,255,0.06);
-  --card2: rgba(255,255,255,0.08);
-  --border: rgba(255,255,255,0.10);
-  --text: rgba(255,255,255,0.92);
-  --muted: rgba(234,240,255,0.75);
-  --shadow: 0 18px 60px rgba(0,0,0,0.55);
-}
-
-.app.dark{
-  --bg1: #070b14;
-  --bg2: #0b1833;
-  --card: rgba(255,255,255,0.06);
-  --card2: rgba(255,255,255,0.09);
-  --border: rgba(255,255,255,0.12);
-  --text: rgba(255,255,255,0.92);
-  --muted: rgba(255,255,255,0.70);
-}
-
-.app.light{
-  --bg1: #f6f7fb;
-  --bg2: #eef2ff;
-  --fg: #101828;
-  --card: rgba(16,24,40,0.05);
-  --card2: rgba(0,0,0,0.07);
-  --border: rgba(16,24,40,0.12);
-  --text: rgba(0,0,0,0.88);
-  --muted: rgba(16,24,40,0.70);
-  --shadow: 0 18px 60px rgba(16,24,40,0.18);
+h1, h2, h3, .h1{
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 /* ===== Layout background ===== */
@@ -59,9 +110,8 @@ body {
   min-height: 100svh;
   color: var(--text);
   background:
-    radial-gradient(800px 400px at 10% 10%, rgba(245,197,24,0.18), transparent 60%),
-    radial-gradient(700px 400px at 90% 0%, rgba(100,160,255,0.18), transparent 55%),
-    radial-gradient(900px 500px at 50% 110%, rgba(120,255,190,0.10), transparent 60%),
+    radial-gradient(900px 480px at 8% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+    radial-gradient(800px 420px at 95% 0%, color-mix(in srgb, var(--warm) 8%, transparent), transparent 58%),
     linear-gradient(180deg, var(--bg1), var(--bg2));
 }
 
@@ -121,18 +171,14 @@ body {
   line-height: 1.1;
 }
 .brand-text .title{
-  font-weight: 800;
+  font-weight: 650;
   letter-spacing: 0.2px;
 }
 .brand-text .subtitle{
   margin-top: 2px;
   font-size: 13px;
   color: var(--muted);
-  font-weight: 600;
-}
-
-.subtitle--mobile{
-  display: none;
+  font-weight: 500;
 }
 
 .nav-actions{
@@ -162,18 +208,23 @@ body {
   white-space: nowrap;
 }
 .btn:hover{
-  border-color: rgba(255,255,255,0.22);
-}
-.app.light .btn:hover{
-  border-color: rgba(0,0,0,0.22);
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
 }
 .btn.primary{
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border: 1px solid rgba(0,0,0,0.12);
-  color: #151515;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
 }
 .btn.primary:hover{
-  filter: brightness(1.03);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.btn:focus-visible,
+.theme-btn:focus-visible,
+.lang-switch button:focus-visible,
+.brand:focus-visible{
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
 }
 .btn.ghost{
   border-color: rgba(255,255,255,0.16);
@@ -184,31 +235,53 @@ body {
   background: rgba(0,0,0,0.035);
 }
 .btn.active{
-  outline: 2px solid rgba(245,197,24,0.35);
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
   outline-offset: 1px;
 }
 
-/* Theme toggle uses the accent gradient */
+/* Theme toggle: an icon button in the navbar */
 .theme-btn{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  width: 38px;
   height: 34px;
-  padding: 0 12px;
+  padding: 0;
   border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.14);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #151515;
-  font-weight: 700;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
   cursor: pointer;
 }
-.theme-btn:hover{ filter: brightness(1.03); }
+.theme-btn:hover{ border-color: color-mix(in srgb, var(--text) 30%, transparent); }
 
-.theme-btn--icon{
-  width: 38px;
-  padding: 0;
-  font-size: 16px;
+/* Language switch: EN / PL / NO as one segmented control */
+.lang-switch{
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.lang-switch button{
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang-switch button:hover{ color: var(--text); }
+.lang-switch button[aria-pressed="true"]{
+  background: var(--card2);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 /* ===== Grid + Cards ===== */
@@ -267,7 +340,7 @@ body {
   margin-bottom: 12px;
   color: var(--accent);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 650;
   letter-spacing: 0.12em;
   line-height: normal;
 }
@@ -279,8 +352,9 @@ body {
   margin: 0;
   font-size: 36px;
   line-height: 1.12;
-  letter-spacing: 0;
-  color: var(--accent);
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-wrap: balance;
 }
 
 .section-heading{
@@ -288,7 +362,7 @@ body {
   color: var(--accent);
   font-size: 18px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -306,12 +380,12 @@ body {
   font: inherit;
   font-size: 18px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .project-back-link:hover{
-  color: #ffd84a;
+  color: var(--accent-hover);
   filter: none;
 }
 h3 {
@@ -320,9 +394,10 @@ h3 {
 }
 .p{
   margin-top: 7px;
+  max-width: 70ch;
   color: var(--muted);
   line-height: 1.68;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .chips{
@@ -333,7 +408,7 @@ h3 {
 }
 .chip{
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 650;
   color: var(--text);
   border: 1px solid var(--border);
   background: rgba(255,255,255,0.04);
@@ -396,7 +471,7 @@ h3 {
   color: var(--accent);
   font-size: 15px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .what-build-item p{
@@ -404,7 +479,7 @@ h3 {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .how-work-list{
@@ -426,7 +501,7 @@ h3 {
   color: var(--muted);
   line-height: 1.55;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 
@@ -438,7 +513,7 @@ h3 {
 .how-work-number{
   color: var(--accent);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
   line-height: 1.8;
   letter-spacing: 0.06em;
 }
@@ -483,7 +558,7 @@ h3 {
 .stack-summary dt{
   color: var(--accent);
   font-size: 15px;
-  font-weight: 850;
+  font-weight: 650;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -492,7 +567,7 @@ h3 {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -507,7 +582,7 @@ h3 {
   margin: 0 0 10px;
   color: var(--text);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 650;
 }
 
 .method-chips{
@@ -521,12 +596,12 @@ h3 {
 
 .method-chips li{
   padding: 6px 9px;
-  border: 1px solid rgba(245,197,24,0.26);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
   border-radius: 999px;
-  background: rgba(245,197,24,0.09);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
   color: var(--text);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -556,7 +631,7 @@ h3 {
   color: var(--text);
   font-size: 18px;
   line-height: 1.35;
-  font-weight: 800;
+  font-weight: 650;
 }
 
 .home-contact-copy{
@@ -585,7 +660,7 @@ h3 {
   margin: 0 0 12px;
   color: var(--text);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1.4;
 }
 
@@ -602,7 +677,7 @@ h3 {
   padding-left: 16px;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.45;
 }
 
@@ -673,7 +748,7 @@ h3 {
   margin: 0;
   color: var(--accent);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.14em;
 }
 
@@ -728,8 +803,8 @@ h3 {
   background: rgba(0,0,0,0.03);
 }
 .input:focus{
-  border-color: rgba(245,197,24,0.55);
-  box-shadow: 0 0 0 4px rgba(245,197,24,0.18);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .textarea{
@@ -750,8 +825,8 @@ h3 {
   background: rgba(0,0,0,0.03);
 }
 .textarea:focus{
-  border-color: rgba(245,197,24,0.55);
-  box-shadow: 0 0 0 4px rgba(245,197,24,0.18);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 /* Honeypot: a field hidden from people that only bots fill in */
@@ -777,10 +852,10 @@ h3 {
   border-radius: 14px;
   border: 1px solid var(--border);
   background: rgba(255,255,255,0.03);
-  font-weight: 800;
+  font-weight: 650;
 }
 .app.light .result{ background: rgba(0,0,0,0.03); }
-.result.ok{ border-color: rgba(120,255,190,0.35); }
+.result.ok{ border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
 .result.bad{ border-color: rgba(255,120,120,0.35); }
 
 .case-study-list{
@@ -813,7 +888,7 @@ h3 {
 .case-study-kicker{
   color: var(--accent);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -875,7 +950,7 @@ h3 {
   margin: 0;
   font-size: 13px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -884,7 +959,7 @@ h3 {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
-  font-weight: 650;
+  font-weight: 400;
 }
 
 .case-study-footer{
@@ -894,7 +969,7 @@ h3 {
 .case-study-stack-text{
   color: var(--muted);
   font-size: 13px;
-  font-weight: 850;
+  font-weight: 650;
   line-height: 1.5;
   margin-bottom: 10px;
 }
@@ -906,7 +981,7 @@ h3 {
   align-items: center;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 850;
+  font-weight: 650;
 }
 
 .case-study-links a{
@@ -915,7 +990,7 @@ h3 {
 }
 
 .case-study-links a:hover{
-  color: #ffd84a;
+  color: var(--accent-hover);
 }
 
 .case-study-live-link{
@@ -936,12 +1011,12 @@ h3 {
   color: var(--accent);
   cursor: pointer;
   font: inherit;
-  font-weight: 900;
+  font-weight: 700;
   padding: 0;
 }
 
 .inline-link:hover{
-  color: #ffd84a;
+  color: var(--accent-hover);
   text-decoration: none;
 }
 
@@ -961,7 +1036,7 @@ h3 {
   color: var(--accent);
   font-size: 18px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -990,7 +1065,7 @@ h3 {
   min-width: 42px;
   color: var(--accent);
   font-size: 12px;
-  font-weight: 950;
+  font-weight: 700;
 }
 
 .endpoint-pill code{
@@ -998,7 +1073,7 @@ h3 {
   color: var(--text);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 650;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1019,14 +1094,14 @@ h3 {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
-  font-weight: 750;
+  font-weight: 400;
 }
 
 .demo-credentials-note{
   margin: -4px 0 2px;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 500;
 }
 
 .project-detail-footer{
@@ -1039,14 +1114,14 @@ h3 {
   color: var(--accent);
   font-size: 18px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .project-detail-footer p{
   margin: 6px 0 0;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 850;
+  font-weight: 400;
 }
 
 .project-detail-links{
@@ -1055,7 +1130,7 @@ h3 {
   gap: 8px;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 850;
+  font-weight: 650;
 }
 
 .project-detail-links a{
@@ -1064,7 +1139,7 @@ h3 {
 }
 
 .project-detail-links a:hover{
-  color: #ffd84a;
+  color: var(--accent-hover);
 }
 
 .classifier-demo{
@@ -1104,7 +1179,7 @@ h3 {
   margin-left: 8px;
   color: var(--accent);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
@@ -1166,7 +1241,7 @@ h3 {
   color: var(--text);
   font-size: 13px;
   line-height: 1.25;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .image-editor-button-row{
@@ -1222,7 +1297,7 @@ h3 {
 
 .small-link{
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 650;
   text-decoration: none;
 }
 .small-link:hover{ color: var(--text); }
@@ -1259,7 +1334,7 @@ a.btn:active {
   padding: 0 14px;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #151515;
+  color: var(--accent-ink);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -1321,7 +1396,7 @@ a.btn:active {
 }
 
 .contact-list a:hover {
-  color: #ffd84a;
+  color: var(--accent-hover);
 }
 
 .footer{
@@ -1350,7 +1425,7 @@ a.btn:active {
 }
 
 .footer a:hover{
-  color: #ffd84a;
+  color: var(--accent-hover);
 }
 
 .footer-icon-link{
@@ -1370,8 +1445,8 @@ a.btn:active {
 }
 
 .footer-icon-link:hover{
-  border-color: rgba(245,197,24,0.42);
-  background: rgba(245,197,24,0.08);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   text-decoration: none;
 }
 
@@ -1411,7 +1486,7 @@ a.btn:active {
 .field-label{
   color: var(--muted);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -1424,7 +1499,7 @@ a.btn:active {
 
 .field-error{
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 650;
   color: rgb(255, 120, 120);
   padding-left: 2px;
 }
@@ -1467,7 +1542,7 @@ a.btn:active {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
-  font-weight: 650;
+  font-weight: 400;
 }
 
 /* Form-level status, e.g. a 429 or 502 from the API */
@@ -1475,7 +1550,7 @@ a.btn:active {
   margin-top: 2px;
   padding: 12px 14px;
   border-radius: 12px;
-  font-weight: 800;
+  font-weight: 650;
   border: 1px solid var(--border);
   background: rgba(255,255,255,0.03);
 }
@@ -1483,7 +1558,7 @@ a.btn:active {
 .contact-status small{
   display: block;
   margin-top: 4px;
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.45;
 }
 .app.light .contact-status{ background: rgba(0,0,0,0.03); }
@@ -1495,53 +1570,9 @@ a.btn:active {
 }
 
 .contact-status--ok{
-  border-color: rgba(120, 255, 190, 0.30);
-  color: rgb(120, 255, 190);
-  background: rgba(120, 255, 190, 0.08);
-}
-
-/* Language dropdown */
-.lang {
-  position: relative;
-  display: inline-block;
-}
-
-.lang-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  padding: 8px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
-  /* Above the sticky navbar (z-index 100) */
-  z-index: 110;
-}
-
-.lang-item {
-  width: 100%;
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.lang-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.app.light .lang-item:hover {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.lang-item.active {
-  border-color: rgba(255, 213, 79, 0.35);
-  box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.12);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 8%, transparent);
 }
 
 /* JARVIS case study */
@@ -1555,7 +1586,7 @@ a.btn:active {
   background: rgba(255,255,255,0.04);
   color: var(--muted);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
   line-height: 1.2;
   cursor: default;
   user-select: none;
@@ -1597,12 +1628,12 @@ a.btn:active {
   display: inline-flex;
   align-items: center;
   padding: 6px 10px;
-  border: 1px solid rgba(120,255,190,0.28);
+  border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent);
   border-radius: 999px;
-  background: rgba(120,255,190,0.07);
+  background: color-mix(in srgb, var(--ok) 7%, transparent);
   color: var(--text);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
 }
 
 .jarvis-meta-grid{
@@ -1627,7 +1658,7 @@ a.btn:active {
 .jarvis-meta-item dt{
   color: var(--accent);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1636,7 +1667,7 @@ a.btn:active {
   margin: 5px 0 0;
   color: var(--text);
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -1658,7 +1689,7 @@ a.btn:active {
 }
 
 .jarvis-section:focus{
-  outline: 2px solid rgba(245,197,24,0.5);
+  outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
   outline-offset: 4px;
 }
 
@@ -1679,7 +1710,7 @@ a.btn:active {
   margin: 9px 0 0;
   color: var(--muted);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.65;
 }
 
@@ -1697,7 +1728,7 @@ a.btn:active {
 .jarvis-section-note{
   padding: 10px 12px;
   border-left: 3px solid var(--accent);
-  background: rgba(245,197,24,0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .jarvis-architecture-panel,
@@ -1706,7 +1737,7 @@ a.btn:active {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(7,11,20,0.3);
+  background: rgba(4,14,16,0.3);
 }
 
 .app.light .jarvis-architecture-panel,
@@ -1733,14 +1764,14 @@ a.btn:active {
   background: var(--card2);
   color: var(--text);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
   line-height: 1.35;
   text-align: center;
 }
 
 .jarvis-architecture-node--gateway{
-  border-color: rgba(245,197,24,0.48);
-  box-shadow: 0 0 0 3px rgba(245,197,24,0.08);
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .jarvis-architecture-arrow{
@@ -1749,14 +1780,14 @@ a.btn:active {
   flex: 0 0 auto;
   color: var(--accent);
   font-size: 19px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .jarvis-architecture-branch-arrow{
   margin: 8px 0;
   color: var(--accent);
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 700;
   text-align: center;
 }
 
@@ -1802,7 +1833,7 @@ a.btn:active {
   margin: 4px 0 8px;
   color: var(--accent);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.09em;
 }
 
@@ -1822,7 +1853,7 @@ a.btn:active {
   margin: 14px 0 0;
   padding: 12px 14px;
   border-left: 3px solid var(--accent);
-  background: rgba(245,197,24,0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
@@ -1840,18 +1871,18 @@ a.btn:active {
 .living-status{
   display: inline-flex;
   padding: 6px 10px;
-  border: 1px solid rgba(120,255,190,0.28);
+  border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent);
   border-radius: 999px;
-  background: rgba(120,255,190,0.07);
+  background: color-mix(in srgb, var(--ok) 7%, transparent);
   color: var(--text);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
 }
 
 .living-updated{
   color: var(--muted);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .living-facts-grid{
@@ -1876,7 +1907,7 @@ a.btn:active {
 .living-fact dt{
   color: var(--accent);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1885,7 +1916,7 @@ a.btn:active {
   margin: 5px 0 0;
   color: var(--text);
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -1907,7 +1938,7 @@ a.btn:active {
 }
 
 .living-section:focus{
-  outline: 2px solid rgba(245,197,24,0.5);
+  outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
   outline-offset: 4px;
 }
 
@@ -1922,7 +1953,7 @@ a.btn:active {
   margin: 9px 0 0;
   color: var(--muted);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.65;
 }
 
@@ -1950,7 +1981,7 @@ a.btn:active {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(7,11,20,0.22);
+  background: rgba(4,14,16,0.22);
 }
 
 .app.light .living-content-card,
@@ -1965,7 +1996,7 @@ a.btn:active {
   margin: 0;
   color: var(--text);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.35;
 }
 
@@ -1991,7 +2022,7 @@ a.btn:active {
   margin-top: 8px;
   color: var(--text);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -2005,7 +2036,7 @@ a.btn:active {
   margin-top: 14px;
   padding: 13px 14px;
   border-left: 3px solid var(--accent);
-  background: rgba(245,197,24,0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .living-note{
@@ -2019,12 +2050,12 @@ a.btn:active {
   display: inline-flex;
   margin-top: 12px;
   padding: 6px 10px;
-  border: 1px solid rgba(100,160,255,0.3);
+  border: 1px solid color-mix(in srgb, var(--link) 30%, transparent);
   border-radius: 999px;
-  background: rgba(100,160,255,0.08);
+  background: color-mix(in srgb, var(--link) 8%, transparent);
   color: var(--text);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
 }
 
 .living-subheading{
@@ -2085,7 +2116,7 @@ a.btn:active {
   margin: 0 0 10px;
   color: var(--accent);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -2121,12 +2152,12 @@ a.btn:active {
   padding: 6px 10px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
 }
 
 .nova-status{
-  border: 1px solid rgba(120,255,190,0.3);
-  background: rgba(120,255,190,0.07);
+  border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+  background: color-mix(in srgb, var(--ok) 7%, transparent);
   color: var(--text);
 }
 
@@ -2157,7 +2188,7 @@ a.btn:active {
   margin: 0;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -2178,17 +2209,17 @@ a.btn:active {
   height: auto;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #050a14;
+  background: #061214;
   box-shadow: 0 18px 44px rgba(0,0,0,0.24);
 }
 
 .nova-disclaimer{
   margin: 20px 0 0;
   padding: 12px 14px;
-  border: 1px solid rgba(245,197,24,0.34);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
   border-left: 3px solid var(--accent);
   border-radius: 8px;
-  background: rgba(245,197,24,0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
   color: var(--muted);
   font-size: 13px;
   font-weight: 700;
@@ -2217,7 +2248,7 @@ a.btn:active {
 .nova-fact dt{
   color: var(--accent);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -2226,7 +2257,7 @@ a.btn:active {
   margin: 5px 0 0;
   color: var(--text);
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -2256,7 +2287,7 @@ a.btn:active {
 }
 
 .nova-section:focus{
-  outline: 2px solid rgba(245,197,24,0.5);
+  outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
   outline-offset: 4px;
 }
 
@@ -2277,7 +2308,7 @@ a.btn:active {
   margin: 9px 0 0;
   color: var(--muted);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.65;
 }
 
@@ -2305,7 +2336,7 @@ a.btn:active {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(7,11,20,0.3);
+  background: rgba(4,14,16,0.3);
 }
 
 .app.light .nova-architecture-card{
@@ -2343,7 +2374,7 @@ a.btn:active {
   background: var(--card2);
   color: var(--text);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
   line-height: 1.35;
   text-align: center;
 }
@@ -2354,13 +2385,13 @@ a.btn:active {
   place-items: center;
   color: var(--accent);
   font-size: 18px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .nova-note{
   padding: 10px 12px;
   border-left: 3px solid var(--accent);
-  background: rgba(245,197,24,0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .nova-feature-grid{
@@ -2374,7 +2405,7 @@ a.btn:active {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(7,11,20,0.24);
+  background: rgba(4,14,16,0.24);
 }
 
 .app.light .nova-feature-card{
@@ -2398,7 +2429,7 @@ a.btn:active {
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(7,11,20,0.28);
+  background: rgba(4,14,16,0.28);
 }
 
 .app.light .nova-gallery-item{
@@ -2416,7 +2447,7 @@ a.btn:active {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #050a14;
+  background: #061214;
 }
 
 .nova-gallery-frame img{
@@ -2431,7 +2462,7 @@ a.btn:active {
   margin-top: 9px;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -2621,13 +2652,5 @@ a.btn:active {
 
   .brand-text .subtitle {
     font-size: 11px;
-  }
-
-  .subtitle--desktop {
-    display: none;
-  }
-
-  .subtitle--mobile {
-    display: block;
   }
 }
