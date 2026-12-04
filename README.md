@@ -185,6 +185,10 @@ The v1.0.0 QA and deployment reports are archived in [`docs/releases/v1.0.0`](do
 - **[Hospitality WordPress](https://www.kamilsarbian.dev/projects/hospitality-wordpress)**: an independent block-theme modernisation prototype.
 - **[Hand Tracking Effects](https://www.kamilsarbian.dev/projects/hand-tracking)**: gesture-controlled drawing and capture with OpenCV and MediaPipe. [Source](https://github.com/kamilSarbian/Hand-Tracking-Project)
 
+## License
+
+The source code is available under the [MIT License](LICENSE). Texts, photographs, screenshots and other personal content are not covered and remain all rights reserved; see [NOTICE.md](NOTICE.md).
+
 ## Author
 
 **Kamil Sarbian**, software developer: Python backends, web applications and API integrations.
