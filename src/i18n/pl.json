@@ -335,7 +335,7 @@
         "title": "Modernizacja strony lokalu gastronomicznego",
         "why": "Chciałem sprawdzić, czy firma gastronomiczna może aktualizować menu i informacje dla gości po norwesku i angielsku bez dzwonienia do programisty.",
         "hard": "Poprawić treści, nie psując tego, co działa. Istniejący system rezerwacji zostaje bez zmian, a właściciele woleli zachować obecny wygląd zamiast przebudowy.",
-        "result": "Lokalny prototyp na motywie blokowym WordPressa z edytowalnym menu, cenami i alergenami. Został pokazany do oceny; nie był zamówiony ani opublikowany.",
+        "result": "Lokalny prototyp na motywie blokowym WordPressa z edytowalnym menu, cenami i alergenami. Został pokazany do oceny, ale nie był zamówiony ani opublikowany.",
         "summary": "Samodzielny prototyp nowej strony w WordPressie dla firmy gastronomicznej, po norwesku i angielsku, pokazany właścicielom do oceny.",
         "stack": ["WordPress", "PHP", "Gutenberg", "JavaScript", "Wielojęzyczny UX"]
       },
@@ -344,7 +344,7 @@
         "title": "AI-assisted Image Classification API",
         "why": "Chciałem sprawdzić, jak daleko zajdzie wytrenowany model AI na prawdziwych zdjęciach bez żadnego douczania i czego wymaga uruchomienie go za API.",
         "hard": "Utrzymanie serwera w działaniu. Model jest duży, ładuje się przy pierwszym użyciu i działa na CPU, więc zapytania czekają w krótkiej kolejce i dostają jasną odpowiedź „zajęte”, zamiast wisieć. Pliki są sprawdzane, zanim obraz zostanie zdekodowany.",
-        "result": "Wgraj zdjęcie powyżej, a OpenCLIP dopasuje je do 250 wbudowanych etykiet albo Twoich własnych. Procent porównuje etykiety ze sobą; nie jest miarą trafności modelu.",
+        "result": "Wgraj zdjęcie powyżej, a OpenCLIP dopasuje je do 250 wbudowanych etykiet albo Twoich własnych. Procent tylko porównuje etykiety ze sobą i nie jest miarą trafności modelu.",
         "summary": "Wgraj zdjęcie, a OpenCLIP dopasuje je do 250 wbudowanych etykiet albo Twoich własnych, bez trenowania. Działa na żywo przez API.",
         "stack": ["Python", "FastAPI", "OpenCLIP", "PyTorch"],
         "screenshot": "Interaktywne demo dostępne w widoku projektu."
@@ -415,7 +415,7 @@
         "Użyj Try admin demo, aby otworzyć współdzielony panel administratora oraz przejrzeć listę zamówień i dostępne filtry.",
         "Analytics i Exports startują od NOK i oferują All currencies. Raporty oraz pliki CSV zachowują oryginalną walutę każdego zamówienia, a kalkulator z datowanymi kursami ECB pokazuje orientacyjne przeliczenia NOK na EUR i PLN bez zmiany zamówień, płatności, analityki ani eksportów.",
         "W Menu sandbox dodaj przykładowe danie i podejrzyj lokalny obraz JPEG, PNG lub WebP. Zmiany pozostają w pamięci przeglądarki i znikają po odświeżeniu lub wylogowaniu.",
-        "Na stronie głównej wybieraj spośród sześciu zdjęć kropkami lub klawiaturą. Każdy wyświetlony slajd otrzymuje pełne pięć sekund; tryb ograniczonego ruchu pozostawia rotację ręczną."
+        "Na stronie głównej wybieraj spośród sześciu zdjęć kropkami lub klawiaturą. Każdy wyświetlony slajd dostaje pełne pięć sekund, a w trybie ograniczonego ruchu rotacja pozostaje ręczna."
       ]
     },
     "backend": {
@@ -873,12 +873,12 @@
       },
       "automation": {
         "title": "Automatyzacja",
-        "body": "Izolowany proces dziennego podsumowania działa codziennie o 23:55 czasu lokalnego Oslo, w strefie Europe/Oslo. Deterministyczny potok zbiera zdarzenia, wykonuje delta-check i najwyżej jedno wywołanie modelu; gdy nie ma nowych zdarzeń, pomija model oraz zapis do pamięci.",
+        "body": "Izolowany proces dziennego podsumowania działa codziennie o 23:55 czasu lokalnego Oslo, w strefie Europe/Oslo. Deterministyczny potok zbiera zdarzenia, wykonuje delta-check i najwyżej jedno wywołanie modelu. Gdy nie ma nowych zdarzeń, pomija model oraz zapis do pamięci.",
         "items": [
-          "Osobny monitor działa co sześć godzin i sprawdza RAM, dysk, swap oraz load average; nie mierzy bezpośrednio procentowego użycia CPU.",
+          "Osobny monitor działa co sześć godzin i sprawdza RAM, dysk, swap oraz load average. Nie mierzy bezpośrednio procentowego użycia CPU.",
           "Dla RAM, dysku i swapu progi warning i critical wynoszą odpowiednio 80% i 90%.",
           "Progi load average zależą od liczby rdzeni: warning przy rdzenie × 0,8 i critical przy rdzenie × 1,5.",
-          "Zdarzenia warning i critical są zapisywane w logach; dostarczenie alertów do Telegrama nie zostało potwierdzone od początku do końca."
+          "Zdarzenia warning i critical są zapisywane w logach, ale dostarczenie alertów do Telegrama nie zostało potwierdzone od początku do końca."
         ],
         "note": "Całe zadanie dziennego podsumowania ma limit 180 s, a żądanie HTTP używa urlopen(timeout=90). Są to zabezpieczenia wykonania, nie zmierzona ani gwarantowana latencja modelu."
       },
@@ -888,7 +888,7 @@
           "Dostęp przez klucze SSH i reguły zapory UFW.",
           "OpenClaw zainstalowany przez npm na Ubuntu 24.04 i uruchomiony jako usługa użytkownika systemd na VPS Hetzner ARM64.",
           "Restart=always i RestartSec=5 zapewniają ponowne uruchomienie procesu.",
-          "Docker i Compose są zainstalowane na hoście, ale nie obsługują żadnych usług JARVIS; OpenClaw nie działa w kontenerze.",
+          "Docker i Compose są zainstalowane na hoście, ale nie obsługują żadnych usług JARVIS, a OpenClaw nie działa w kontenerze.",
           "Monitoring zasobów i zaplanowane zadania utrzymaniowe.",
           "Cloudflare Tunnel dla ścieżki integracji z portfolio.",
           "Ręczna kontrola operacyjna pozostaje potrzebna, ponieważ nie wdrożono pełnego odzyskiwania opartego na health-probe/watchdogu."
@@ -909,8 +909,8 @@
         "items": [
           "systemd uruchamia proces ponownie po zakończeniu, ale nie wdrożono pełnego odzyskiwania opartego na health-probe/watchdogu.",
           "Brak automatycznych kopii zapasowych.",
-          "Ścieżka modelu celowo nie wykonuje natychmiastowych ponowień; błąd zapisuje stan DEFERRED i uruchamia sześciogodzinny backoff, bez gwarancji ponowienia dokładnie po sześciu godzinach.",
-          "Pełny zakres automatycznych testów E2E/CI prywatnego projektu pozostaje niepotwierdzony; same hooki testowe nie są dowodem zaliczonego zestawu."
+          "Ścieżka modelu celowo nie wykonuje natychmiastowych ponowień. Błąd zapisuje stan DEFERRED i uruchamia sześciogodzinny backoff, bez gwarancji ponowienia dokładnie po sześciu godzinach.",
+          "Pełny zakres automatycznych testów E2E/CI prywatnego projektu pozostaje niepotwierdzony. Same hooki testowe nie są dowodem zaliczonego zestawu."
         ]
       },
       "outsideScope": {
@@ -925,7 +925,7 @@
       },
       "results": {
         "title": "Rezultaty operacyjne",
-        "body": "Rezultaty mają charakter jakościowy i operacyjny; bez pomiarów nie przedstawiam deklaracji dotyczących SLA, ROI ani oszczędności czasu.",
+        "body": "Rezultaty mają charakter jakościowy i operacyjny. Bez pomiarów nie przedstawiam deklaracji dotyczących SLA, ROI ani oszczędności czasu.",
         "items": [
           "Analiza konkurencji i benchmark KnowMe pozostają dostępne w jednym środowisku.",
           "Trwały kontekst projektów można wyszukiwać między sesjami.",
