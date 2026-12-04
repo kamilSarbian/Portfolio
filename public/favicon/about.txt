@@ -1,3 +1,5 @@
 The "KS" monogram favicons are rendered from the Inter Tight typeface
-(SIL Open Font License 1.1, see public/fonts/OFL-InterTight.txt) on the
-site's turquoise accent (#5ec4b6) with dark ink (#062421).
+(SIL Open Font License 1.1, see public/fonts/OFL-InterTight.txt) in the
+site's turquoise accent (#5ec4b6) on the dark fjord background (#0d1a1d),
+framed by a deep teal ring (#2a5b59). The apple-touch-icon is a full square
+without the ring, because iOS rounds the corners itself.
