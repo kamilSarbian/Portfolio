@@ -16,11 +16,11 @@
 
   },
   "seo": {
-    "imageAlt": "Kamil Sarbian, backend and full-stack developer in Oslo: 13 years in restaurants, now building the software behind them.",
+    "imageAlt": "Kamil Sarbian, backend and full-stack developer who builds APIs and business applications around the way people work.",
     "routes": {
       "home": {
-        "title": "Kamil Sarbian | Backend & Full-stack Developer in Oslo",
-        "description": "Backend and full-stack developer in the Oslo area. Python, FastAPI, PostgreSQL and React, with live demos you can try: ordering, payments, logins and AI."
+        "title": "Kamil Sarbian | Backend & Full-stack Developer",
+        "description": "Backend and full-stack developer building APIs and business applications with Python, FastAPI, PostgreSQL and React. Live demos you can try: ordering, payments, logins and AI."
       },
       "projects": {
         "title": "Case studies | Kamil Sarbian, software developer",
@@ -117,15 +117,15 @@
   },
   "home": {
     "hero": {
-      "title": "I spent 13 years keeping restaurants running. Now I build the software behind them.",
-      "lede": "I'm Kamil, a software developer in the Oslo area. I build backends and web apps with Python, FastAPI, PostgreSQL and React: ordering, payments, reporting, logins and AI integrations. Everything on this site runs live, so you can try it instead of taking my word for it.",
+      "title": "I build APIs and business applications around the way people work.",
+      "titleNote": "13 years in hospitality taught me what keeps a business running.",
+      "lede": "I'm Kamil, a backend and full-stack developer working with Python, FastAPI, PostgreSQL and React. I build ordering, payments, reporting, logins and AI integrations. Everything on this site runs live, so you can try it instead of taking my word for it.",
       "ctaWork": "See my work",
       "ctaContact": "Contact me",
       "photoAlt": "Kamil Sarbian",
       "facts": {
         "focus": "Backend · full-stack · AI automation",
-        "place": "Oslo area or remote",
-        "norway": "In Norway since 2016",
+        "workMode": "Remote, hybrid or on-site",
         "languages": "English, Polish, Norwegian (A2–B1)"
       }
     },
@@ -249,16 +249,16 @@
     },
     "contact": {
       "title": "Looking for a developer who shows up on a Friday night?",
-      "lede": "I'm looking for a backend, full-stack or AI-automation role in the Oslo area or remote. If something here fits your team, I'd be glad to talk.",
+      "lede": "I'm looking for a backend, full-stack or AI-automation role. Remote, hybrid or on-site all work for me. If something here fits your team, I'd be glad to talk.",
       "formTitle": "Send a message",
       "detailsTitle": "Or reach me directly",
-      "basedIn": "Based in",
-      "basedInValue": "Oslo area, Norway",
+      "workMode": "Work mode",
+      "workModeValue": "Remote, hybrid or on-site",
       "languagesLabel": "Languages",
       "languagesValue": "English, Polish, Norwegian (A2–B1, improving)"
     },
     "footer": {
-      "location": "Oslo area, Norway — open to remote / hybrid opportunities",
+      "workMode": "Open to remote, hybrid or on-site work",
       "linksLabel": "Footer links"
     },
     "email": "Email",

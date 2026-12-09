@@ -30,7 +30,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div>{t("home.footer.location")}</div>
+      <div>{t("home.footer.workMode")}</div>
 
       <nav className="footer-links" aria-label={t("home.footer.linksLabel")}>
         <a className="footer-icon-link" href={`mailto:${CONTACT_EMAIL}`} aria-label={t("home.email")}>

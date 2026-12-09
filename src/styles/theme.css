@@ -2186,6 +2186,23 @@ a.brand{ color: inherit; }
   text-wrap: balance;
 }
 
+.home-title-main,
+.home-title-note{
+  display: block;
+  overflow-wrap: break-word;
+}
+
+/* The second sentence of the headline supports the first one, so it is
+   quieter: smaller, lighter and in the muted colour. */
+.home-title-note{
+  margin-top: 16px;
+  font-size: clamp(20px, 2.1vw, 26px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
 .home-lede{
   margin: 20px 0 0;
   max-width: 38em;

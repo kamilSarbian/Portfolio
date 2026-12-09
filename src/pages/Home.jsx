@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, GITHUB_PROFILE_URL, LINKEDIN_URL } from "../content/link
 import { FEATURED_PROJECT_IDS, MORE_PROJECTS, getProject } from "../content/projects";
 import { asArray } from "../utils/asArray";
 
-const FACT_KEYS = ["focus", "place", "norway", "languages"];
+const FACT_KEYS = ["focus", "workMode", "languages"];
 
 function Hero() {
   const { t } = useTranslation();
@@ -14,7 +14,10 @@ function Hero() {
   return (
     <section className="home-hero" aria-labelledby="home-title">
       <div className="home-hero-copy">
-        <h1 id="home-title" className="home-title">{t("home.hero.title")}</h1>
+        <h1 id="home-title" className="home-title">
+          <span className="home-title-main">{t("home.hero.title")}</span>
+          <span className="home-title-note">{t("home.hero.titleNote")}</span>
+        </h1>
         <p className="home-lede">{t("home.hero.lede")}</p>
         <div className="home-actions">
           <Link className="btn primary btn-lg" to="/projects">{t("home.hero.ctaWork")}</Link>
@@ -182,8 +185,8 @@ function Contact() {
             <dd><a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer">github.com/kamilSarbian</a></dd>
           </div>
           <div>
-            <dt>{t("home.contact.basedIn")}</dt>
-            <dd>{t("home.contact.basedInValue")}</dd>
+            <dt>{t("home.contact.workMode")}</dt>
+            <dd>{t("home.contact.workModeValue")}</dd>
           </div>
           <div>
             <dt>{t("home.contact.languagesLabel")}</dt>
