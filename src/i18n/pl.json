@@ -15,11 +15,11 @@
     "openTo": "Backend · Full-stack · Automatyzacja AI"
   },
   "seo": {
-    "imageAlt": "Kamil Sarbian, programista backend i full-stack z Oslo: 13 lat w restauracjach, teraz tworzy oprogramowanie, które je napędza.",
+    "imageAlt": "Kamil Sarbian, programista backend i full-stack, który tworzy API i aplikacje biznesowe dopasowane do tego, jak pracują ludzie.",
     "routes": {
       "home": {
-        "title": "Kamil Sarbian | Programista backend i full-stack, Oslo",
-        "description": "Programista backend i full-stack z okolic Oslo. Python, FastAPI, PostgreSQL i React, z demami na żywo: zamówienia, płatności, logowanie i integracje AI."
+        "title": "Kamil Sarbian | Programista backend i full-stack",
+        "description": "Programista backend i full-stack. Tworzę API i aplikacje biznesowe w Pythonie, FastAPI, PostgreSQL i React, z demami na żywo: zamówienia, płatności, logowanie i integracje AI."
       },
       "projects": {
         "title": "Case studies | Kamil Sarbian, programista",
@@ -116,15 +116,15 @@
   },
   "home": {
     "hero": {
-      "title": "Przez 13 lat pracowałem w restauracjach. Teraz buduję oprogramowanie, które je napędza.",
-      "lede": "Jestem Kamil, programista z okolic Oslo. Tworzę backendy i aplikacje webowe w Pythonie, FastAPI, PostgreSQL i React: zamówienia, płatności, raporty, logowanie i integracje z AI. Wszystko na tej stronie działa na żywo, więc możesz to sprawdzić, zamiast wierzyć mi na słowo.",
+      "title": "Tworzę API i aplikacje biznesowe dopasowane do tego, jak pracują ludzie.",
+      "titleNote": "13 lat w gastronomii nauczyło mnie, co sprawia, że firma działa bez przestojów.",
+      "lede": "Jestem Kamil, programista backend i full-stack. Pracuję z Pythonem, FastAPI, PostgreSQL i React, a tworzę zamówienia, płatności, raporty, logowanie i integracje z\u00a0AI. Wszystko na tej stronie działa na żywo, więc możesz to sprawdzić, zamiast wierzyć mi na słowo.",
       "ctaWork": "Zobacz projekty",
       "ctaContact": "Napisz do mnie",
       "photoAlt": "Kamil Sarbian",
       "facts": {
         "focus": "Backend · full-stack · automatyzacja AI",
-        "place": "Okolice Oslo lub zdalnie",
-        "norway": "W Norwegii od 2016",
+        "workMode": "Zdalnie, hybrydowo lub stacjonarnie",
         "languages": "Angielski, polski, norweski (A2–B1)"
       }
     },
@@ -248,16 +248,16 @@
     },
     "contact": {
       "title": "Szukasz programisty, który nie znika w piątkowy wieczór?",
-      "lede": "Szukam pracy w backendzie, full-stacku lub przy automatyzacjach AI, w okolicach Oslo lub zdalnie. Jeśli coś tutaj pasuje do Twojego zespołu, chętnie porozmawiam.",
+      "lede": "Szukam pracy w backendzie, full-stacku lub przy automatyzacjach AI. Odpowiada mi praca zdalna, hybrydowa lub stacjonarna. Jeśli coś tutaj pasuje do Twojego zespołu, chętnie porozmawiam.",
       "formTitle": "Wyślij wiadomość",
       "detailsTitle": "Albo napisz bezpośrednio",
-      "basedIn": "Lokalizacja",
-      "basedInValue": "Okolice Oslo, Norwegia",
+      "workMode": "Tryb pracy",
+      "workModeValue": "Zdalnie, hybrydowo lub stacjonarnie",
       "languagesLabel": "Języki",
       "languagesValue": "Angielski, polski, norweski (A2–B1, wciąż się uczę)"
     },
     "footer": {
-      "location": "Okolice Oslo, Norwegia — otwarty na pracę zdalną lub hybrydową",
+      "workMode": "Otwarty na pracę zdalną, hybrydową lub stacjonarną",
       "linksLabel": "Linki w stopce"
     },
     "email": "Email",
