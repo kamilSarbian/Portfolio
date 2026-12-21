@@ -38,6 +38,14 @@ export default defineConfig({
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
+      // The Nordic Hearth Close demo runs against its deployed API, which holds
+      // only synthetic data. The proxy is needed because its CORS policy admits
+      // the production site alone.
+      "/close-api": {
+        target: "https://close.kamilsarbian.dev",
+        changeOrigin: true,
+        rewrite: (requestPath) => requestPath.replace(/^\/close-api/, ""),
+      },
     },
   },
 });

@@ -41,6 +41,10 @@
         "title": "Nordic Hearth — bestilling og analyse | Kamil Sarbian",
         "description": "Utforsk Nordic Hearth, en fungerende restaurantdemo med React, FastAPI, PostgreSQL, rollebasert tilgang, betalte ordreanalyser og CSV-rapporter."
       },
+      "nordicHearthClose": {
+        "title": "Nordic Hearth Close: dagsoppgjør i .NET | Kamil Sarbian",
+        "description": "ASP.NET Core-demo av dagsoppgjør for en restaurant: signerte webhooks, mva. per linje, låste Z-rapporter og SAF-T-eksport kontrollert mot offisiell XSD."
+      },
       "living": {
         "title": "Living Startpakke — innsiktsdrevet produktarbeid | Kamil Sarbian",
         "description": "Et innsiktsdrevet og brukerorientert digitalt produktkonsept formet gjennom kontakt med interessenter, innsiktsanalyse, prototyping og iterativ testing."
@@ -96,6 +100,8 @@
     "hibpUnavailable": "Tjenesten for kontroll av passordlekkasjer er midlertidig utilgjengelig.",
     "emailServiceUnavailable": "E-posttjenesten er midlertidig utilgjengelig. Prøv igjen senere.",
     "rateLimitExceeded": "For mange forespørsler. Prøv igjen senere.",
+    "sendOrderFirst": "Det finnes ingen bestilling å sende på nytt. Send en bestilling først.",
+    "demoCapacityReached": "Demoen har nådd grensen for antall bestillinger. Den tømmes ved neste nullstilling.",
     "validationError": "Kontroller opplysningene og prøv igjen.",
     "badRequest": "Forespørselen kunne ikke behandles.",
     "forbidden": "Du har ikke tilgang til å utføre denne handlingen.",
@@ -189,6 +195,10 @@
       },
       "moreTitle": "Flere prosjekter",
       "more": {
+        "nordicHearthClose": {
+          "title": "Nordic Hearth Close",
+          "body": "Gjør opp dagen for en restaurant i .NET: signerte webhooks, Z-rapport og SAF-T-fil."
+        },
         "classifier": {
           "title": "Bildeklassifisering",
           "body": "Last opp et bilde, så setter en AI-modell merkelapper på det, uten trening."
@@ -323,6 +333,15 @@
         "result": "En live demo med gjestebestillinger, administratorpanel, salgsanalyse og CSV-eksport, testet på backend-, frontend- og nettlesernivå.",
         "summary": "Bestillinger, ordrehåndtering og salgsrapporter for en restaurant, laget med React, FastAPI og PostgreSQL. Betalinger går bare gjennom én gang, selv ved dobbeltklikk.",
         "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL"]
+      },
+      "nordicHearthClose": {
+        "kicker": "Dagsoppgjør for restaurant i .NET",
+        "title": "Nordic Hearth Close",
+        "why": "Som barsjef gjorde jeg opp kassen på slutten av mange kvelder. I dagsoppgjøret møtes betalinger, mva. og rapportering, og en feil der blir stående i regnskapet. Jeg ville bygge akkurat den delen nøye, som en egen tjeneste.",
+        "hard": "Tilfellene som kommer på feil tidspunkt: samme webhook to ganger, en betaling etter at dagen er avsluttet, og en natt da serveren sov da dagen skulle avsluttes.",
+        "result": "Et API i drift med over 290 automatiske tester. Databasetestene kjører mot ekte PostgreSQL i containere, og du kan prøve hovedflyten over.",
+        "summary": "Dagsoppgjør for en restaurant i ASP.NET Core og PostgreSQL: signerte webhooks, låste Z-rapporter og SAF-T-eksport. Du kan prøve det live på siden.",
+        "stack": ["ASP.NET Core", ".NET 10", "EF Core", "PostgreSQL", "Docker", "GitHub Actions"]
       },
       "living": {
         "kicker": "Innsiktsdrevet digitalt produktkonsept",
@@ -460,6 +479,119 @@
     "limitations": {
       "title": "Rammene for demoen",
       "body": "Den offentlige demoen kjører på gratis hosting, med delte syntetiske data og simulerte betalinger. Stripe i testmodus er en egen variant. Demoen tar ikke imot ekte bestillinger eller betalinger og omfatter ikke personlige kontoer eller superadmin-funksjoner."
+    }
+  },
+  "nordicHearthClose": {
+    "desc": "På slutten av dagen må en restaurant gjøre opp: telle hver betalte bestilling én gang, fordele mva., låse tallene i en Z-rapport og kunne eksportere dem i formatet Skatteetaten har definert. Denne demoen gjør det for en fiktiv restaurant.",
+    "intro": "Mitt første .NET-prosjekt, laget i desember 2026. Jeg valgte .NET fordi mange norske team bruker det.",
+    "demo": {
+      "lead": "Hver knapp kaller API-et som er i drift. Serveren signerer en testbestilling og sender den gjennom de samme kontrollene som alle andre webhooks. Alle besøkende deler én demo, så andre besøkende kan endre tallene mens du er her.",
+      "actions": {
+        "sendOrder": "Send bestilling",
+        "resend": "Send på nytt (duplikat)",
+        "sendBadSignature": "Feil signatur",
+        "closeToday": "Avslutt dagen",
+        "export": "Last ned SAF-T"
+      },
+      "cancel": "Avbryt",
+      "waking": "Serveren våkner. Den sover når ingen bruker den, og det første svaret kan ta opptil ett minutt.",
+      "outcomes": {
+        "recorded": "Signaturen stemte, og bestillingen ble lagret.",
+        "duplicate": "Gjenkjent som duplikat. Samme bestilling ble sendt på nytt, og ingenting ble lagret to ganger.",
+        "rejected": "Avvist, slik det skal være. Signaturen stemte ikke, så bestillingen ble ikke lagret.",
+        "closed": "Dagen er avsluttet, og Z-rapporten er lagret. Nye bestillinger i dag havner i neste rapport.",
+        "alreadyClosed": "Dagen var allerede avsluttet. API-et returnerte den samme Z-rapporten igjen.",
+        "exported": "SAF-T-filen ble laget og lastet ned.",
+        "unexpected": "API-et ga et svar denne demoen ikke forventet. Hele svaret vises under."
+      },
+      "resetSoon": "Demoen nullstilles 15 minutter etter den første avslutningen, {{time}} norsk tid.",
+      "xsd": {
+        "valid": "Validert mot offisiell XSD",
+        "invalid": "Stemmer ikke med offisiell XSD",
+        "unavailable": "XSD-kontrollen er ikke tilgjengelig nå"
+      },
+      "retryIn": "For mange forespørsler. Prøv igjen om {{seconds}} sekunder.",
+      "failed": "Forespørselen mislyktes. Prøv igjen.",
+      "networkError": "Fikk ikke kontakt med demoserveren. Prøv igjen om litt.",
+      "response": "API-svar",
+      "statusTitle": "Demostatus",
+      "statusLoading": "Laster demostatus…",
+      "statusFailed": "Demostatusen er ikke tilgjengelig nå.",
+      "transactions": "Bestillinger siden siste nullstilling",
+      "nextReset": "Neste nullstilling (norsk tid)",
+      "reportsTitle": "Z-rapporter",
+      "noReports": "Ingen Z-rapporter ennå.",
+      "reportNumber": "Nr.",
+      "reportDate": "Dato",
+      "reportOrders": "Bestillinger",
+      "reportTotal": "Sum inkl. mva."
+    },
+    "example": {
+      "title": "Slik ser det ut.",
+      "caption": "Demoen rett etter at dagen er avsluttet, og API-dokumentasjonen i Swagger.",
+      "closedAlt": "Demopanelet etter at dagen er avsluttet, med close_status 201, tidspunkt for nullstilling og API-svaret med Z-rapporten",
+      "swaggerAlt": "Swagger-siden for Nordic Hearth Close API med listen over endepunkter"
+    },
+    "architecture": {
+      "title": "Arkitektur",
+      "body": "Én ASP.NET Core-tjeneste og én PostgreSQL-database. Databasen håndhever selv to regler: en bestilling lagres bare én gang, og en lagret Z-rapport kan ikke endres. Applikasjonens databaserolle kan ikke endre en lagret rapport eller lagre en bestilling to ganger. Den nattlige nullstillingen av demoen lager hele instansen på nytt og redigerer aldri en rapport.",
+      "origin": "Webhook-formatet følger bestillingsmodellen fra <projectLink>Nordic Hearth-prosjektet</projectLink> mitt.",
+      "steps": [
+        "Webhook signert med HMAC",
+        "Idempotent lagring",
+        "Dagsoppgjør",
+        "Z-rapport",
+        "SAF-T-eksport"
+      ]
+    },
+    "decisions": {
+      "title": "Viktige tekniske valg",
+      "whyLabel": "Hvorfor:",
+      "items": [
+        {
+          "title": "Signerte webhooks",
+          "decision": "Hver webhook har en HMAC-signatur over tidsstempelet og den rå meldingen. Meldinger som avviker mer enn 300 sekunder fra serverens klokke, blir avvist.",
+          "why": "Endepunktet er offentlig. Signaturen viser at avsenderen kjenner hemmeligheten og at innholdet ikke er endret, og tidsgrensen gjør at en gammel melding ikke kan brukes på nytt."
+        },
+        {
+          "title": "Databasen avgjør hva som er duplikat",
+          "decision": "Bestillinger lagres med ON CONFLICT sammen med en hash av innholdet. Samme hendelse med samme innhold ignoreres, og samme hendelse med annet innhold avvises.",
+          "why": "Avsendere prøver på nytt, noen ganger i samme øyeblikk. En sjekk i applikasjonskoden kan gå glipp av det, men det kan ikke en unik nøkkel i databasen."
+        },
+        {
+          "title": "Mva. lagres på linjen",
+          "decision": "Satsen, 15 % for takeaway eller 25 % for servering på stedet, lagres på hver bestillingslinje sammen med de beregnede beløpene.",
+          "why": "Hvis en sats endres senere, må gamle bestillinger og rapporter beholde tallene de ble laget med."
+        },
+        {
+          "title": "En Z-rapport endres aldri",
+          "decision": "En trigger i databasen blokkerer endringer i en lagret rapport. Dager avsluttes bare fremover, og en betaling som kommer for sent, havner i neste rapport.",
+          "why": "En avsluttet dag må forbli avsluttet, men en sen betaling må ikke forsvinne. Slik havner hver bestilling i nøyaktig én rapport."
+        },
+        {
+          "title": "Nattlig avslutning tar igjen det tapte",
+          "decision": "Dagen avsluttes automatisk om natten. Hvis serveren sov, avslutter den dagene den gikk glipp av når den våkner.",
+          "why": "Demoen kjører på en tjeneste som sover uten trafikk, så en klokke alene ville hoppet over netter."
+        }
+      ]
+    },
+    "notes": {
+      "title": "Tekniske notater",
+      "ciLink": "Se CI-kjøringene på GitHub",
+      "paragraphs": [
+        "CI feilet én gang, med 1 av 128 tester. Da jeg undersøkte det, fant jeg to uavhengige årsaker til ustabile resultater, begge i testene.",
+        "Den første var en kappløpssituasjon i WebApplicationFactory. Når appen nektet å starte på grunn av ugyldige innstillinger, ble testverten frigjort i en annen tråd, og testen så noen ganger en ObjectDisposedException i stedet for valideringsfeilen. Den andre var en test av signaturgrensen på 300 sekunder som brukte den ekte klokken, slik at tiden kunne passere grensen mens testen kjørte.",
+        "Testene av oppstartsvalidering bruker nå sin egen vert, og grensen testes med FakeTimeProvider, en klokke testen styrer selv. Jeg kjørte testene 30 ganger i løkke før og etter rettelsen: 2 kjøringer feilet før og 0 etter."
+      ]
+    },
+    "limits": {
+      "title": "Hva dette ikke er",
+      "items": [
+        "Det er en demo. Selskapet er fiktivt, og betalingene er simulert.",
+        "Det er ikke et kassasystem.",
+        "SAF-T-filen har ingen digital signatur og skal ikke sendes inn til Skatteetaten.",
+        "At XSD-kontrollen er bestått, betyr at filens struktur er riktig. Det er ikke en godkjenning."
+      ]
     }
   },
   "novaMarket": {

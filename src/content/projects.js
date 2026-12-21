@@ -4,6 +4,7 @@ import {
   PORTFOLIO_REPOSITORY_URL,
 } from "./links";
 import { NORDIC_HEARTH_LINKS } from "./nordicHearth";
+import { NORDIC_HEARTH_CLOSE_LINKS } from "./nordicHearthClose";
 import { NOVA_MARKET_LINKS } from "./novaMarket";
 
 // One entry per case study. `id` is the key under projects.caseStudies in the
@@ -29,6 +30,13 @@ export const PROJECTS = Object.freeze([
     image: "/projects/thumbs/auth-api.webp",
     githubUrl: PORTFOLIO_REPOSITORY_URL,
     apiDocsUrl: API_DOCS_URL,
+  },
+  {
+    id: "nordicHearthClose",
+    path: "/projects/nordic-hearth-close",
+    image: "/projects/thumbs/nordic-hearth-close.webp",
+    githubUrl: NORDIC_HEARTH_CLOSE_LINKS.repositoryUrl,
+    apiDocsUrl: NORDIC_HEARTH_CLOSE_LINKS.apiDocsUrl,
   },
   {
     id: "jarvis",
@@ -75,6 +83,7 @@ export const FEATURED_PROJECT_IDS = Object.freeze(["nordicHearth", "nova", "auth
 // Shorter entries for the home page list, including the password checker,
 // which is a small tool rather than a case study.
 export const MORE_PROJECTS = Object.freeze([
+  { id: "nordicHearthClose", path: "/projects/nordic-hearth-close", action: "try" },
   { id: "classifier", path: "/projects/image-classifier", action: "try" },
   { id: "jarvis", path: "/projects/jarvis-ai-environment", action: "read" },
   { id: "imageEditor", path: "/projects/image-editor", action: "try" },

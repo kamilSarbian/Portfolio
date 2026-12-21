@@ -16,6 +16,8 @@ export const API_ERROR_KEYS = Object.freeze({
   hibp_unavailable: "apiErrors.hibpUnavailable",
   email_service_unavailable: "apiErrors.emailServiceUnavailable",
   rate_limit_exceeded: "apiErrors.rateLimitExceeded",
+  send_order_first: "apiErrors.sendOrderFirst",
+  demo_capacity_reached: "apiErrors.demoCapacityReached",
   validation_error: "apiErrors.validationError",
   bad_request: "apiErrors.badRequest",
   forbidden: "apiErrors.forbidden",

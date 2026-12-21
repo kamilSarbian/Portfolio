@@ -11,7 +11,18 @@ export function resolveApiBase(env) {
   return (configured || fallback).replace(/\/+$/, "");
 }
 
+// Nordic Hearth Close is a separate service. Its API answers cross-origin
+// requests only from the production site, so development goes through the
+// /close-api proxy in vite.config.js.
+export const PRODUCTION_CLOSE_API_BASE = "https://close.kamilsarbian.dev";
+export const DEVELOPMENT_CLOSE_API_BASE = "/close-api";
+
+export function resolveCloseApiBase(env) {
+  return env?.DEV ? DEVELOPMENT_CLOSE_API_BASE : PRODUCTION_CLOSE_API_BASE;
+}
+
 const API_BASE = resolveApiBase(import.meta.env);
+const CLOSE_API_BASE = resolveCloseApiBase(import.meta.env);
 
 export const API = {
   auth: {
@@ -41,6 +52,15 @@ export const API = {
     info: `${API_BASE}/backend/ml/info`,
     examples: `${API_BASE}/backend/ml/examples`,
   },
+
+  close: {
+    status: `${CLOSE_API_BASE}/api/demo/status`,
+    sendOrder: `${CLOSE_API_BASE}/api/demo/send-order`,
+    resend: `${CLOSE_API_BASE}/api/demo/resend`,
+    sendBadSignature: `${CLOSE_API_BASE}/api/demo/send-bad-signature`,
+    closeToday: `${CLOSE_API_BASE}/api/demo/close-today`,
+    export: `${CLOSE_API_BASE}/api/demo/export`,
+  },
 };
 
 export const DEFAULT_TIMEOUT_MS = 15_000;
@@ -50,9 +70,10 @@ export const DEFAULT_TIMEOUT_MS = 15_000;
  * "http" (non-2xx response, body in `data`), "network" (no response),
  * "timeout", "aborted" (the caller's signal fired) or "invalid_response"
  * (a successful response whose body was not the expected JSON).
+ * `retryAfter` is the Retry-After header, or null when it is missing or hidden by CORS.
  */
 export class ApiRequestError extends Error {
-  constructor(kind, { status = 0, data = null, cause } = {}) {
+  constructor(kind, { status = 0, data = null, retryAfter = null, cause } = {}) {
     super(status ? `API request failed: ${kind} ${status}` : `API request failed: ${kind}`, {
       cause,
     });
@@ -60,6 +81,7 @@ export class ApiRequestError extends Error {
     this.kind = kind;
     this.status = status;
     this.data = data;
+    this.retryAfter = retryAfter;
   }
 }
 
@@ -117,7 +139,11 @@ export async function apiRequest(url, options = {}) {
 
     if (!response.ok) {
       const data = await readJsonBody(response).catch(() => null);
-      throw new ApiRequestError("http", { status: response.status, data });
+      throw new ApiRequestError("http", {
+        status: response.status,
+        data,
+        retryAfter: response.headers.get("Retry-After"),
+      });
     }
 
     if (responseType === "blob") return await response.blob();

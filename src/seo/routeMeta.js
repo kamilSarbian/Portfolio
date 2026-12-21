@@ -51,6 +51,13 @@ export const ROUTE_META = Object.freeze({
     schemaType: "CreativeWork",
     ogType: "article",
   },
+  "/projects/nordic-hearth-close": {
+    key: "nordicHearthClose",
+    canonicalPath: "/projects/nordic-hearth-close",
+    indexable: true,
+    schemaType: "CreativeWork",
+    ogType: "article",
+  },
   "/projects/living-startpakke": {
     key: "living",
     canonicalPath: "/projects/living-startpakke",
