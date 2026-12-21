@@ -2870,6 +2870,8 @@ a.brand{ color: inherit; }
   margin: 0 0 10px;
 }
 
+.close-section .close-origin{ margin: 14px 0 0; }
+
 .close-section ul{
   margin: 0;
   padding-left: 20px;

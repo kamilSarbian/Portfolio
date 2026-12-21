@@ -1,4 +1,5 @@
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import DemoCaseStudyPage from "../components/DemoCaseStudyPage";
 import NordicHearthCloseDemo from "../components/NordicHearthCloseDemo";
@@ -55,6 +56,12 @@ function Details() {
             </div>
           ))}
         </div>
+        <p className="close-origin">
+          <Trans
+            i18nKey="nordicHearthClose.architecture.origin"
+            components={{ projectLink: <Link className="inline-link" to="/projects/nordic-hearth" /> }}
+          />
+        </p>
       </section>
 
       <section className="close-section" aria-labelledby="close-decisions">

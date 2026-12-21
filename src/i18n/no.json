@@ -337,7 +337,7 @@
       "nordicHearthClose": {
         "kicker": "Dagsoppgjør for restaurant i .NET",
         "title": "Nordic Hearth Close",
-        "why": "I dagsoppgjøret møtes betalinger, mva. og rapportering, og en feil der blir stående i regnskapet. Jeg ville bygge akkurat den delen nøye, som en egen tjeneste.",
+        "why": "Som barsjef gjorde jeg opp kassen på slutten av mange kvelder. I dagsoppgjøret møtes betalinger, mva. og rapportering, og en feil der blir stående i regnskapet. Jeg ville bygge akkurat den delen nøye, som en egen tjeneste.",
         "hard": "Tilfellene som kommer på feil tidspunkt: samme webhook to ganger, en betaling etter at dagen er avsluttet, og en natt da serveren sov da dagen skulle avsluttes.",
         "result": "Et API i drift med over 290 automatiske tester. Databasetestene kjører mot ekte PostgreSQL i containere, og du kan prøve hovedflyten over.",
         "summary": "Dagsoppgjør for en restaurant i ASP.NET Core og PostgreSQL: signerte webhooks, låste Z-rapporter og SAF-T-eksport. Du kan prøve det live på siden.",
@@ -485,7 +485,7 @@
     "desc": "På slutten av dagen må en restaurant gjøre opp: telle hver betalte bestilling én gang, fordele mva., låse tallene i en Z-rapport og kunne eksportere dem i formatet Skatteetaten har definert. Denne demoen gjør det for en fiktiv restaurant.",
     "intro": "Mitt første .NET-prosjekt, laget i desember 2026. Jeg valgte .NET fordi mange norske team bruker det.",
     "demo": {
-      "lead": "Hver knapp kaller API-et som er i drift. Serveren signerer en testbestilling og sender den gjennom de samme kontrollene som alle andre webhooks. Alle besøkende deler én demo, så tallene under kan endre seg uten at du gjør noe.",
+      "lead": "Hver knapp kaller API-et som er i drift. Serveren signerer en testbestilling og sender den gjennom de samme kontrollene som alle andre webhooks. Alle besøkende deler én demo, så andre besøkende kan endre tallene mens du er her.",
       "actions": {
         "sendOrder": "Send bestilling",
         "resend": "Send på nytt (duplikat)",
@@ -534,7 +534,8 @@
     },
     "architecture": {
       "title": "Arkitektur",
-      "body": "Én ASP.NET Core-tjeneste og én PostgreSQL-database. Databasen håndhever selv to regler: en bestilling lagres bare én gang, og en lagret Z-rapport kan ikke endres. En feil i applikasjonskoden kan ikke omgå dem.",
+      "body": "Én ASP.NET Core-tjeneste og én PostgreSQL-database. Databasen håndhever selv to regler: en bestilling lagres bare én gang, og en lagret Z-rapport kan ikke endres. Applikasjonens databaserolle kan ikke endre en lagret rapport eller lagre en bestilling to ganger. Den nattlige nullstillingen av demoen lager hele instansen på nytt og redigerer aldri en rapport.",
+      "origin": "Webhook-formatet følger bestillingsmodellen fra <projectLink>Nordic Hearth-prosjektet</projectLink> mitt.",
       "steps": [
         "Webhook signert med HMAC",
         "Idempotent lagring",

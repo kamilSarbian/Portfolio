@@ -338,7 +338,7 @@
       "nordicHearthClose": {
         "kicker": "Restaurant Day Close in .NET",
         "title": "Nordic Hearth Close",
-        "why": "The day close is where payments, VAT and reporting meet, and a mistake there stays in the books. I wanted to build that one part carefully, as its own service.",
+        "why": "As a bar manager I closed the till at the end of many nights. The day close is where payments, VAT and reporting meet, and a mistake there stays in the books. I wanted to build that one part carefully, as its own service.",
         "hard": "The cases that arrive at the wrong moment: the same webhook twice, a payment that comes in after the day is closed, and a night when the server was asleep at closing time.",
         "result": "A live API with more than 290 automated tests. The database tests run against a real PostgreSQL in containers, and you can try the main flow above.",
         "summary": "A restaurant day close in ASP.NET Core and PostgreSQL: signed webhooks, Z reports that cannot be changed and a SAF-T export. You can try it live on the page.",
@@ -486,7 +486,7 @@
     "desc": "At the end of the day a restaurant has to close its books: count every paid order once, split the VAT, lock the numbers in a Z report and be able to export them in the format Skatteetaten, the Norwegian Tax Administration, defines. This demo does that for a fictitious restaurant.",
     "intro": "My first .NET project, built in December 2026. I chose .NET because many Norwegian teams use it.",
     "demo": {
-      "lead": "Each button calls the live API. The server signs a synthetic order and sends it through the same checks as any other webhook. All visitors share one demo, so the numbers below may change without you.",
+      "lead": "Each button calls the live API. The server signs a synthetic order and sends it through the same checks as any other webhook. All visitors share one demo, so other visitors can change the numbers while you are here.",
       "actions": {
         "sendOrder": "Send order",
         "resend": "Send again (duplicate)",
@@ -498,7 +498,7 @@
       "waking": "The server is waking up. It sleeps when nobody uses it, and the first answer can take up to a minute.",
       "outcomes": {
         "recorded": "The signature matched and the order was stored.",
-        "duplicate": "Recognised as a duplicate. The same order was sent again and nothing was stored twice.",
+        "duplicate": "Recognized as a duplicate. The same order was sent again and nothing was stored twice.",
         "rejected": "Rejected, as it should be. The signature did not match, so the order was not stored.",
         "closed": "The day is closed and its Z report is stored. New orders today go into the next report.",
         "alreadyClosed": "The day was already closed. The API returned the same Z report again.",
@@ -535,7 +535,8 @@
     },
     "architecture": {
       "title": "Architecture",
-      "body": "One ASP.NET Core service and one PostgreSQL database. The database itself enforces two rules: an order is stored once, and a stored Z report cannot change. A mistake in the application code cannot get around them.",
+      "body": "One ASP.NET Core service and one PostgreSQL database. The database itself enforces two rules: an order is stored once, and a stored Z report cannot change. The application's database role cannot change a stored report or store an order twice. The nightly demo reset recreates the whole instance, it never edits a report.",
+      "origin": "The webhook format follows the order model from my <projectLink>Nordic Hearth project</projectLink>.",
       "steps": [
         "Webhook signed with HMAC",
         "Idempotent write",

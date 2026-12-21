@@ -337,7 +337,7 @@
       "nordicHearthClose": {
         "kicker": "Zamknięcie dnia restauracji w .NET",
         "title": "Nordic Hearth Close",
-        "why": "Przy zamknięciu dnia spotykają się płatności, VAT i raporty, a błąd w tym miejscu zostaje w księgach. Chciałem starannie zbudować właśnie tę jedną część, jako osobną usługę.",
+        "why": "Jako manager baru wiele razy zamykałem kasę na koniec nocy. Przy zamknięciu dnia spotykają się płatności, VAT i raporty, a błąd w tym miejscu zostaje w księgach. Chciałem starannie zbudować właśnie tę jedną część, jako osobną usługę.",
         "hard": "Przypadki, które przychodzą w złym momencie: ten sam webhook dwa razy, płatność po zamknięciu dnia i noc, w której serwer spał w porze zamknięcia.",
         "result": "Działające API z ponad 290 automatycznymi testami. Testy bazy działają na prawdziwym PostgreSQL w kontenerach, a główny przebieg możesz wypróbować powyżej.",
         "summary": "Zamknięcie dnia restauracji w ASP.NET Core i PostgreSQL: podpisane webhooki, niezmienne raporty Z i eksport SAF-T. Możesz to wypróbować na żywo na stronie.",
@@ -485,7 +485,7 @@
     "desc": "Na koniec dnia restauracja musi zamknąć rozliczenie: policzyć każde opłacone zamówienie dokładnie raz, rozdzielić VAT, zablokować liczby w raporcie Z i móc je wyeksportować w formacie określonym przez Skatteetaten, norweski urząd podatkowy. To demo robi to dla fikcyjnej restauracji.",
     "intro": "Mój pierwszy projekt w .NET, zbudowany w grudniu 2026. Wybrałem .NET, bo używa go wiele norweskich zespołów.",
     "demo": {
-      "lead": "Każdy przycisk wywołuje działające API. Serwer podpisuje testowe zamówienie i przepuszcza je przez te same kontrole co każdy inny webhook. Wszyscy odwiedzający korzystają z jednego demo, więc liczby poniżej mogą zmieniać się bez Twojego udziału.",
+      "lead": "Każdy przycisk wywołuje działające API. Serwer podpisuje testowe zamówienie i przepuszcza je przez te same kontrole co każdy inny webhook. Wszyscy odwiedzający korzystają z jednego demo, więc inni mogą zmieniać liczby, gdy tu jesteś.",
       "actions": {
         "sendOrder": "Wyślij zamówienie",
         "resend": "Wyślij ponownie (duplikat)",
@@ -534,7 +534,8 @@
     },
     "architecture": {
       "title": "Architektura",
-      "body": "Jedna usługa ASP.NET Core i jedna baza PostgreSQL. Dwóch zasad pilnuje sama baza danych: zamówienie zapisuje się tylko raz, a zapisany raport Z nie może się zmienić. Błąd w kodzie aplikacji ich nie obejdzie.",
+      "body": "Jedna usługa ASP.NET Core i jedna baza PostgreSQL. Dwóch zasad pilnuje sama baza danych: zamówienie zapisuje się tylko raz, a zapisany raport Z nie może się zmienić. Rola bazodanowa aplikacji nie może zmienić zapisanego raportu ani zapisać zamówienia dwa razy. Nocny reset demo tworzy całą instancję od nowa i nigdy nie edytuje raportu.",
+      "origin": "Format webhooka odwzorowuje model zamówienia z mojego projektu <projectLink>Nordic Hearth</projectLink>.",
       "steps": [
         "Webhook podpisany HMAC",
         "Idempotentny zapis",
