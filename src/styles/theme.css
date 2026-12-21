@@ -2776,6 +2776,125 @@ a.brand{ color: inherit; }
 }
 
 /* ===============================
+   Nordic Hearth Close
+================================ */
+.close-demo,
+.close-live{
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.close-live:empty{ display: none; }
+
+.close-outcome,
+.close-status{ margin-top: 0; }
+
+.close-outcome p{ margin: 10px 0 0; }
+
+.close-http{ display: inline-block; }
+
+/* A full Z report is long, so it scrolls inside the panel. */
+.close-demo pre{ max-height: 360px; }
+
+.close-status h3{
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.close-status-facts{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin: 0 0 14px;
+}
+
+.close-status-facts dt,
+.close-reports caption,
+.close-reports th{
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.close-status-facts dd{ margin: 2px 0 0; }
+
+.close-reports{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.close-reports caption{ padding-bottom: 6px; }
+
+.close-reports th,
+.close-reports td{
+  padding: 7px 8px 7px 0;
+  border-top: 1px solid var(--border);
+}
+
+.close-reports td{
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.close-reports th:last-child,
+.close-reports td:last-child{
+  padding-right: 0;
+  text-align: right;
+}
+
+@media (max-width: 480px){
+  .close-reports{ font-size: 13px; }
+}
+
+.close-section{ padding: 0 clamp(4px, 1vw, 12px); }
+
+.close-section > h2{
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.close-section p,
+.close-section li{
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.close-section p{
+  max-width: 72ch;
+  margin: 0 0 10px;
+}
+
+.close-section ul{
+  margin: 0;
+  padding-left: 20px;
+}
+
+.close-decisions{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.close-decisions li{
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--border);
+}
+
+.close-decisions h3{
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.close-decisions strong{ color: var(--text); }
+
+/* ===============================
    Accessibility and layout stability
 ================================ */
 .skip-link{

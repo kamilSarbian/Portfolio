@@ -41,6 +41,10 @@
         "title": "Nordic Hearth — zamówienia i analityka | Kamil Sarbian",
         "description": "Zobacz działające demo restauracji zbudowane w React, FastAPI i PostgreSQL, z kontrolą dostępu i raportami CSV."
       },
+      "nordicHearthClose": {
+        "title": "Nordic Hearth Close: zamknięcie dnia | Kamil Sarbian",
+        "description": "Demo zamknięcia dnia w restauracji w ASP.NET Core: podpisane webhooki, VAT na każdej linii, niezmienne raporty Z i eksport SAF-T sprawdzany oficjalnym XSD."
+      },
       "living": {
         "title": "Living Startpakke — badania i product discovery | Kamil Sarbian",
         "description": "Koncepcja produktu cyfrowego rozwijana na podstawie badań, kontaktu z interesariuszami, analizy insightów, prototypowania i iteracyjnych testów."
@@ -96,6 +100,8 @@
     "hibpUnavailable": "Usługa sprawdzania wycieków haseł jest tymczasowo niedostępna.",
     "emailServiceUnavailable": "Usługa e-mail jest tymczasowo niedostępna. Spróbuj ponownie później.",
     "rateLimitExceeded": "Wysłano zbyt wiele żądań. Spróbuj ponownie później.",
+    "sendOrderFirst": "Nie ma zamówienia do ponownego wysłania. Najpierw wyślij zamówienie.",
+    "demoCapacityReached": "Demo osiągnęło limit zamówień. Zostanie wyczyszczone przy następnym resecie.",
     "validationError": "Sprawdź wprowadzone dane i spróbuj ponownie.",
     "badRequest": "Nie udało się przetworzyć żądania.",
     "forbidden": "Nie masz uprawnień do wykonania tej operacji.",
@@ -189,6 +195,10 @@
       },
       "moreTitle": "Więcej projektów",
       "more": {
+        "nordicHearthClose": {
+          "title": "Nordic Hearth Close",
+          "body": "Zamknij dzień restauracji w .NET: podpisane webhooki, raport Z i plik SAF-T."
+        },
         "classifier": {
           "title": "Klasyfikator obrazów",
           "body": "Wgraj zdjęcie, a model AI je opisze, bez żadnego trenowania."
@@ -323,6 +333,15 @@
         "result": "Działające demo z zamówieniami gości, panelem admina, analityką sprzedaży i eksportem CSV, testowane na poziomie backendu, frontendu i przeglądarki.",
         "summary": "Zamówienia, obsługa zamówień i raporty sprzedaży dla restauracji, w React, FastAPI i PostgreSQL. Płatność przechodzi tylko raz, nawet przy podwójnym kliknięciu.",
         "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL"]
+      },
+      "nordicHearthClose": {
+        "kicker": "Zamknięcie dnia restauracji w .NET",
+        "title": "Nordic Hearth Close",
+        "why": "Przy zamknięciu dnia spotykają się płatności, VAT i raporty, a błąd w tym miejscu zostaje w księgach. Chciałem starannie zbudować właśnie tę jedną część, jako osobną usługę.",
+        "hard": "Przypadki, które przychodzą w złym momencie: ten sam webhook dwa razy, płatność po zamknięciu dnia i noc, w której serwer spał w porze zamknięcia.",
+        "result": "Działające API z ponad 290 automatycznymi testami. Testy bazy działają na prawdziwym PostgreSQL w kontenerach, a główny przebieg możesz wypróbować powyżej.",
+        "summary": "Zamknięcie dnia restauracji w ASP.NET Core i PostgreSQL: podpisane webhooki, niezmienne raporty Z i eksport SAF-T. Możesz to wypróbować na żywo na stronie.",
+        "stack": ["ASP.NET Core", ".NET 10", "EF Core", "PostgreSQL", "Docker", "GitHub Actions"]
       },
       "living": {
         "kicker": "Koncepcja produktu cyfrowego rozwijana na podstawie badań",
@@ -460,6 +479,118 @@
     "limitations": {
       "title": "Granice demo",
       "body": "Publiczne demo działa na darmowym hostingu, używa współdzielonych danych syntetycznych i symulowanych płatności. Stripe w trybie testowym to osobny wariant. Demo nie przyjmuje prawdziwych zamówień ani płatności i nie obejmuje kont osobistych ani funkcji superadministratora."
+    }
+  },
+  "nordicHearthClose": {
+    "desc": "Na koniec dnia restauracja musi zamknąć rozliczenie: policzyć każde opłacone zamówienie dokładnie raz, rozdzielić VAT, zablokować liczby w raporcie Z i móc je wyeksportować w formacie określonym przez Skatteetaten, norweski urząd podatkowy. To demo robi to dla fikcyjnej restauracji.",
+    "intro": "Mój pierwszy projekt w .NET, zbudowany w grudniu 2026. Wybrałem .NET, bo używa go wiele norweskich zespołów.",
+    "demo": {
+      "lead": "Każdy przycisk wywołuje działające API. Serwer podpisuje testowe zamówienie i przepuszcza je przez te same kontrole co każdy inny webhook. Wszyscy odwiedzający korzystają z jednego demo, więc liczby poniżej mogą zmieniać się bez Twojego udziału.",
+      "actions": {
+        "sendOrder": "Wyślij zamówienie",
+        "resend": "Wyślij ponownie (duplikat)",
+        "sendBadSignature": "Zły podpis",
+        "closeToday": "Zamknij dzień",
+        "export": "Pobierz SAF-T"
+      },
+      "cancel": "Anuluj",
+      "waking": "Serwer się budzi. Zasypia, gdy nikt go nie używa, i pierwsza odpowiedź może zająć do minuty.",
+      "outcomes": {
+        "recorded": "Podpis się zgadza, a zamówienie zostało zapisane.",
+        "duplicate": "Rozpoznano duplikat. To samo zamówienie przyszło ponownie i nic nie zapisało się drugi raz.",
+        "rejected": "Odrzucone, tak jak powinno być. Podpis się nie zgadza, więc zamówienie nie zostało zapisane.",
+        "closed": "Dzień jest zamknięty, a raport Z zapisany. Nowe dzisiejsze zamówienia trafią do następnego raportu.",
+        "alreadyClosed": "Dzień był już zamknięty. API zwróciło ponownie ten sam raport Z.",
+        "exported": "Plik SAF-T został utworzony i pobrany.",
+        "unexpected": "API odpowiedziało inaczej, niż to demo się spodziewało. Pełna odpowiedź jest poniżej."
+      },
+      "resetSoon": "Demo zresetuje się 15 minut po pierwszym zamknięciu, o {{time}} czasu norweskiego.",
+      "xsd": {
+        "valid": "Sprawdzono oficjalnym XSD",
+        "invalid": "Niezgodny z oficjalnym XSD",
+        "unavailable": "Kontrola XSD chwilowo niedostępna"
+      },
+      "retryIn": "Zbyt wiele żądań. Spróbuj ponownie za {{seconds}} s.",
+      "failed": "Żądanie się nie powiodło. Spróbuj ponownie.",
+      "networkError": "Nie udało się połączyć z serwerem demo. Spróbuj ponownie za chwilę.",
+      "response": "Odpowiedź API",
+      "statusTitle": "Stan demo",
+      "statusLoading": "Wczytywanie stanu demo…",
+      "statusFailed": "Stan demo jest teraz niedostępny.",
+      "transactions": "Zamówienia od ostatniego resetu",
+      "nextReset": "Następny reset (czas norweski)",
+      "reportsTitle": "Raporty Z",
+      "noReports": "Nie ma jeszcze raportów Z.",
+      "reportNumber": "Nr",
+      "reportDate": "Data",
+      "reportOrders": "Zamówienia",
+      "reportTotal": "Suma z VAT"
+    },
+    "example": {
+      "title": "Jak to wygląda.",
+      "caption": "Demo tuż po zamknięciu dnia oraz dokumentacja API w Swaggerze.",
+      "closedAlt": "Panel demo po zamknięciu dnia: close_status 201, godzina resetu i odpowiedź API z raportem Z",
+      "swaggerAlt": "Strona Swagger API Nordic Hearth Close z listą endpointów"
+    },
+    "architecture": {
+      "title": "Architektura",
+      "body": "Jedna usługa ASP.NET Core i jedna baza PostgreSQL. Dwóch zasad pilnuje sama baza danych: zamówienie zapisuje się tylko raz, a zapisany raport Z nie może się zmienić. Błąd w kodzie aplikacji ich nie obejdzie.",
+      "steps": [
+        "Webhook podpisany HMAC",
+        "Idempotentny zapis",
+        "Zamknięcie dnia",
+        "Raport Z",
+        "Eksport SAF-T"
+      ]
+    },
+    "decisions": {
+      "title": "Kluczowe decyzje techniczne",
+      "whyLabel": "Dlaczego:",
+      "items": [
+        {
+          "title": "Podpisane webhooki",
+          "decision": "Każdy webhook ma podpis HMAC liczony ze znacznika czasu i surowej treści. Wiadomości różniące się od zegara serwera o ponad 300 sekund są odrzucane.",
+          "why": "Endpoint jest publiczny. Podpis pokazuje, że nadawca zna sekret, a treść nie została zmieniona. Limit czasu sprawia, że starej wiadomości nie da się użyć ponownie."
+        },
+        {
+          "title": "O duplikatach decyduje baza",
+          "decision": "Zamówienia są zapisywane przez ON CONFLICT, razem z hashem treści. To samo zdarzenie z tą samą treścią jest ignorowane, a z inną treścią odrzucane.",
+          "why": "Nadawcy ponawiają wysyłkę, czasem w tej samej chwili. Sprawdzenie w kodzie aplikacji może to przeoczyć, a unikalny klucz w bazie nie."
+        },
+        {
+          "title": "VAT jest zapisany na linii",
+          "decision": "Stawka, 15% na wynos lub 25% na miejscu, jest zapisywana przy każdej linii zamówienia razem z wyliczonymi kwotami.",
+          "why": "Jeśli stawka kiedyś się zmieni, stare zamówienia i raporty muszą zachować liczby, z którymi powstały."
+        },
+        {
+          "title": "Raport Z nigdy się nie zmienia",
+          "decision": "Trigger w bazie blokuje zmiany zapisanego raportu. Dni zamykają się tylko do przodu, a spóźniona płatność trafia do następnego raportu.",
+          "why": "Zamknięty dzień musi pozostać zamknięty, ale spóźniona płatność nie może zniknąć. Dzięki temu każde zamówienie trafia do dokładnie jednego raportu."
+        },
+        {
+          "title": "Nocne zamknięcie nadrabia zaległości",
+          "decision": "Dzień zamyka się automatycznie w nocy. Jeśli serwer spał, po przebudzeniu zamyka pominięte dni.",
+          "why": "Demo działa na hostingu, który zasypia bez ruchu, więc sam zegar pomijałby noce."
+        }
+      ]
+    },
+    "notes": {
+      "title": "Notatki inżynierskie",
+      "ciLink": "Zobacz przebiegi CI na GitHubie",
+      "paragraphs": [
+        "CI raz padło, na 1 teście ze 128. Szukając powodu, znalazłem dwie niezależne przyczyny niestabilnych wyników, obie w testach.",
+        "Pierwsza to wyścig w WebApplicationFactory. Gdy aplikacja odmawiała startu z powodu błędnych ustawień, host testowy był zwalniany w innym wątku i test czasem widział ObjectDisposedException zamiast błędu walidacji. Druga to test limitu 300 sekund dla podpisu, który korzystał z prawdziwego zegara, więc czas mógł przekroczyć limit w trakcie testu.",
+        "Testy walidacji startu mają teraz osobny host, a limit jest testowany z FakeTimeProvider, czyli zegarem, którym steruje test. Uruchomiłem testy w pętli po 30 razy przed poprawką i po niej: przed nią 2 przebiegi się nie powiodły, po niej 0."
+      ]
+    },
+    "limits": {
+      "title": "Czym to nie jest",
+      "items": [
+        "To demo. Firma jest fikcyjna, a płatności symulowane.",
+        "To nie jest system kasowy (kassasystem).",
+        "Plik SAF-T nie ma podpisu cyfrowego i nie wolno go składać w Skatteetaten.",
+        "Pozytywna kontrola XSD oznacza, że struktura pliku jest poprawna. Nie jest to zatwierdzenie."
+      ]
     }
   },
   "novaMarket": {

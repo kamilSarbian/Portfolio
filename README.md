@@ -113,7 +113,7 @@ npm ci
 npm run dev
 ```
 
-The Vite dev server proxies `/backend/*` to the local API, so local work never reaches production; set `VITE_API_BASE` in `.env` only to point elsewhere. The first classification downloads the CLIP weights (several hundred MB). Contact email and JARVIS stay disabled until configured in `backend/.env`, and the language falls back to English locally because IP-based detection runs only on Vercel.
+The Vite dev server proxies `/backend/*` to the local API, so local work never reaches production, and `/close-api/*` to the deployed Nordic Hearth Close demo; set `VITE_API_BASE` in `.env` only to point elsewhere. The first classification downloads the CLIP weights (several hundred MB). Contact email and JARVIS stay disabled until configured in `backend/.env`, and the language falls back to English locally because IP-based detection runs only on Vercel.
 
 ## Tests and quality checks
 
@@ -180,6 +180,7 @@ The v1.0.0 QA and deployment reports are archived in [`docs/releases/v1.0.0`](do
 
 - **[Nordic Hearth](https://www.kamilsarbian.dev/projects/nordic-hearth)**: restaurant ordering and analytics with React, TypeScript, FastAPI and PostgreSQL. [Live demo](https://nordic.kamilsarbian.dev) · [Source](https://github.com/kamilSarbian/Restaurant_Ordering_Analytics)
 - **[NOVA Market](https://www.kamilsarbian.dev/projects/nova-market)**: Flask e-commerce with PostgreSQL, Stripe Sandbox Checkout and signed webhooks. [Live demo](https://nova.kamilsarbian.dev) · [Source](https://github.com/kamilSarbian/E-commerce_NOVA_Market)
+- **[Nordic Hearth Close](https://www.kamilsarbian.dev/projects/nordic-hearth-close)**: restaurant day close demo with signed webhooks, Z reports and SAF-T export in ASP.NET Core and PostgreSQL. [API docs](https://close.kamilsarbian.dev/swagger) · [Source](https://github.com/kamilSarbian/Nordic_Hearth_Close)
 - **[JARVIS](https://www.kamilsarbian.dev/projects/jarvis-ai-environment)**: a private OpenClaw-based AI automation environment on a Linux VPS.
 - **[Living Startpakke](https://www.kamilsarbian.dev/projects/living-startpakke)**: research-led product discovery with a concept prototype.
 - **[Hospitality WordPress](https://www.kamilsarbian.dev/projects/hospitality-wordpress)**: an independent block-theme modernisation prototype.

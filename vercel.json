@@ -32,6 +32,10 @@
       "destination": "/projects/jarvis-ai-environment/index.html"
     },
     {
+      "source": "/projects/nordic-hearth-close",
+      "destination": "/projects/nordic-hearth-close/index.html"
+    },
+    {
       "source": "/projects/nova-market",
       "destination": "/projects/nova-market/index.html"
     },

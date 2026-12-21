@@ -43,6 +43,7 @@ const ProjectLivingStartpakke = lazy(() => import("./pages/ProjectLivingStartpak
 const ProjectHospitalityWordpress = lazy(() => import("./pages/ProjectHospitalityWordpress"));
 const ProjectNovaMarket = lazy(() => import("./pages/ProjectNovaMarket"));
 const ProjectNordicHearth = lazy(() => import("./pages/ProjectNordicHearth"));
+const ProjectNordicHearthClose = lazy(() => import("./pages/ProjectNordicHearthClose"));
 const ProjectHandTracking = lazy(() => import("./pages/ProjectHandTracking"));
 
 // The last path whose heading received focus. Module-level because RouteScroll
@@ -211,6 +212,7 @@ export default function App() {
               <Route path="/projects/hospitality-wordpress" element={<ProjectHospitalityWordpress />} />
               <Route path="/projects/nova-market" element={<ProjectNovaMarket />} />
               <Route path="/projects/nordic-hearth" element={<ProjectNordicHearth />} />
+              <Route path="/projects/nordic-hearth-close" element={<ProjectNordicHearthClose />} />
               <Route path="/projects/password-checker" element={<ProjectPwned />} />
               <Route path="/projects/image-editor" element={<ProjectImageEditor />} />
               <Route path="/projects/image-classifier" element={<ProjectImageClassifier />} />
